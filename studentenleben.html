@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<!-- ==========================================================
+     STUDENTENLEBEN – studentenleben.html
+     Gleicher Aufbau wie nutrition.html und calculator.html
+========================================================== -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Studentenleben – UniBite</title>
+    <link rel="icon" type="image/png" href="Bilder/favicon.png">
+    <link rel="apple-touch-icon" href="Bilder/favicon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="global.css">
+</head>
+
+<body class="nutrition-body student-body">
+
+    <!-- ================= NAVIGATION ================= -->
+    <nav class="navbar subpage-nav" aria-label="Hauptnavigation">
+        <a href="index.html" class="logo">Uni<span>Bite.</span></a>
+
+        <button class="menu-toggle" type="button" aria-controls="main-menu" aria-expanded="false" aria-label="Menü öffnen">
+            <span></span>
+            <span></span>
+        </button>
+
+        <div class="nav-links" id="main-menu">
+            <a href="index.html">Startseite</a>
+
+            <!-- Ernährungsberater mit Dropdown (öffnet bei Hover und Tastatur-Fokus, auf dem Handy stehen die Unterpunkte direkt im Menü) -->
+            <div class="nav-dropdown">
+                <a href="nutrition.html" class="nav-dropdown-toggle">Ernährungsberater <span aria-hidden="true">▾</span></a>
+                <div class="nav-dropdown-menu">
+                    <div class="nav-dropdown-group">
+                        <a href="ernaehrungsgrundlagen.html" class="nav-dropdown-title"><span>01</span>Ernährungsgrundlagen</a>
+                        <p>Die Basis einer gesunden Ernährung verstehen</p>
+                        <ul>
+                            <li><a href="ernaehrungsgrundlagen.html#ernaehrungspyramide">Ernährungspyramide</a></li>
+                            <li><a href="ernaehrungsgrundlagen.html#makronaehrstoffe">Makronährstoffe</a></li>
+                            <li><a href="ernaehrungsgrundlagen.html#wasser">Wasser &amp; Flüssigkeit</a></li>
+                        </ul>
+                    </div>
+                    <div class="nav-dropdown-group">
+                        <a href="naehrstoffe.html" class="nav-dropdown-title"><span>02</span>Nährstoffe im Detail</a>
+                        <p>Was unser Körper wirklich braucht</p>
+                        <ul>
+                            <li><a href="naehrstoffe.html#vitamine">Vitamine</a></li>
+                            <li><a href="naehrstoffe.html#mineralstoffe">Mineralstoffe</a></li>
+                            <li><a href="naehrstoffe.html#ballaststoffe">Ballaststoffe</a></li>
+                        </ul>
+                    </div>
+                    <div class="nav-dropdown-group">
+                        <a href="ernaehrung-gesundheit.html" class="nav-dropdown-title"><span>03</span>Ernährung &amp; Gesundheit</a>
+                        <p>Lebensmittel verstehen und Mythen aufklären</p>
+                        <ul>
+                            <li><a href="ernaehrung-gesundheit.html#nutriscore">Nutri-Score</a></li>
+                            <li><a href="ernaehrung-gesundheit.html#darmgesundheit">Darmgesundheit</a></li>
+                            <li><a href="ernaehrung-gesundheit.html#mythen">Mythen &amp; Fakten</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <a href="calculator.html">Kalkulator</a>
+
+            <!-- Rezepte mit Dropdown: vier Mahlzeiten mit ihren Kategorien -->
+            <div class="nav-dropdown nav-dropdown--rezepte">
+                <a href="rezepte.html" class="nav-dropdown-toggle">Rezepte <span aria-hidden="true">▾</span></a>
+                <div class="nav-dropdown-menu">
+                    <div class="nav-dropdown-group">
+                        <a href="fruehstueck.html" class="nav-dropdown-title"><span>01</span>Frühstück</a>
+                        <p>Starte deinen Tag</p>
+                        <ul>
+                            <li><a href="fruehstueck.html#abnehmen">Abnehmen</a></li>
+                            <li><a href="fruehstueck.html#zunehmen">Zunehmen</a></li>
+                            <li><a href="fruehstueck.html#vegan">Vegan</a></li>
+                            <li><a href="fruehstueck.html#vegetarisch">Vegetarisch</a></li>
+                            <li><a href="fruehstueck.html#glutenfrei">Glutenfrei</a></li>
+                        </ul>
+                    </div>
+                    <div class="nav-dropdown-group">
+                        <a href="mittagessen.html" class="nav-dropdown-title"><span>02</span>Mittagessen</a>
+                        <p>Frisch und ausgewogen</p>
+                        <ul>
+                            <li><a href="mittagessen.html#abnehmen">Abnehmen</a></li>
+                            <li><a href="mittagessen.html#zunehmen">Zunehmen</a></li>
+                            <li><a href="mittagessen.html#vegan">Vegan</a></li>
+                            <li><a href="mittagessen.html#vegetarisch">Vegetarisch</a></li>
+                            <li><a href="mittagessen.html#glutenfrei">Glutenfrei</a></li>
+                        </ul>
+                    </div>
+                    <div class="nav-dropdown-group">
+                        <a href="abendessen.html" class="nav-dropdown-title"><span>03</span>Abendessen</a>
+                        <p>Ende deinen Tag gut</p>
+                        <ul>
+                            <li><a href="abendessen.html#abnehmen">Abnehmen</a></li>
+                            <li><a href="abendessen.html#zunehmen">Zunehmen</a></li>
+                            <li><a href="abendessen.html#vegan">Vegan</a></li>
+                            <li><a href="abendessen.html#vegetarisch">Vegetarisch</a></li>
+                            <li><a href="abendessen.html#glutenfrei">Glutenfrei</a></li>
+                        </ul>
+                    </div>
+                    <div class="nav-dropdown-group">
+                        <a href="snacks.html" class="nav-dropdown-title"><span>04</span>Snacks</a>
+                        <p>Kleine Bisse für zwischendurch</p>
+                        <ul>
+                            <li><a href="snacks.html#abnehmen">Abnehmen</a></li>
+                            <li><a href="snacks.html#zunehmen">Zunehmen</a></li>
+                            <li><a href="snacks.html#vegan">Vegan</a></li>
+                            <li><a href="snacks.html#vegetarisch">Vegetarisch</a></li>
+                            <li><a href="snacks.html#glutenfrei">Glutenfrei</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <a href="studentenleben.html" class="active" aria-current="page">Studentenleben</a>
+        </div>
+    </nav>
+
+
+    <main>
+
+        <!-- ================= SEITENKOPF + INHALTSVERZEICHNIS =================
+             Gleicher Aufbau wie auf calculator.html.
+             Bild im Hintergrund: global.css bei .student-body (--hero-image) -->
+        <section class="page-hero" id="top">
+            <div class="page-heading">
+                <h1>Studenten<span>leben</span></h1>
+                <p>Gesund durchs Studium: Meal Prep, günstig einkaufen, essen an der Uni und nachhaltig leben – mit Tipps für deinen Alltag.</p>
+            </div>
+
+            <ol class="page-steps page-steps--4">
+                <li>
+                    <a href="#meal-prep">
+                        <span class="page-step-number">01</span>
+                        <strong>Meal Prep</strong>
+                        <small>Einmal kochen, mehrmals essen</small>
+                    </a>
+                </li>
+                <li>
+                    <a href="#budget">
+                        <span class="page-step-number">02</span>
+                        <strong>Günstig einkaufen</strong>
+                        <small>Gesund essen ohne großes Budget</small>
+                    </a>
+                </li>
+                <li>
+                    <a href="#uni-alltag">
+                        <span class="page-step-number">03</span>
+                        <strong>Gesund essen an der Uni</strong>
+                        <small>Mensa, Vorlesung und Lernphase</small>
+                    </a>
+                </li>
+                <li>
+                    <a href="#nachhaltigkeit">
+                        <span class="page-step-number">04</span>
+                        <strong>Nachhaltig essen</strong>
+                        <small>Gut für dich und den Planeten</small>
+                    </a>
+                </li>
+            </ol>
+        </section>
+
+
+        <!-- =========================================
+             MEAL PREP
+        ========================================= -->
+        <section class="guide-section" id="meal-prep">
+
+            <div class="myths-intro">
+
+                <h2>Meal <span>Prep</span></h2>
+
+                <p>
+                    Meal Prep für Studierende: Einmal kochen, mehrmals essen – das spart Zeit, Geld und Nerven, besonders in der Prüfungsphase.
+                </p>
+
+            </div>
+
+            <div class="food-group-list">
+
+                <article class="food-group-card">
+
+                    <span class="food-group-number">01 / PLANEN</span>
+
+                    <h3>Planen</h3>
+
+                    <p>Rezepte für 3–5 Tage wählen und Einkaufsliste erstellen.</p>
+
+                </article>
+
+                <article class="food-group-card">
+
+                    <span class="food-group-number">02 / EINKAUFEN</span>
+
+                    <h3>Einkaufen</h3>
+
+                    <p>Einmal pro Woche, mit Liste. Saisonales und Tiefkühlware bevorzugen.</p>
+
+                </article>
+
+                <article class="food-group-card">
+
+                    <span class="food-group-number">03 / VORKOCHEN</span>
+
+                    <h3>Vorkochen</h3>
+
+                    <p>Basis kochen: Getreide, Hülsenfrüchte, Ofengemüse, Soße.</p>
+
+                </article>
+
+                <article class="food-group-card">
+
+                    <span class="food-group-number">04 / PORTIONIEREN</span>
+
+                    <h3>Portionieren</h3>
+
+                    <p>In Boxen füllen, beschriften, kühlen oder einfrieren.</p>
+
+                </article>
+
+                <article class="food-group-card">
+
+                    <span class="food-group-number">05 / SICHERHEIT</span>
+
+                    <h3>Richtig lagern</h3>
+
+                    <ul class="guide-list">
+                        <li>Gekochtes zügig abkühlen lassen und in luftdichte Boxen füllen.</li>
+                        <li>Kühlschrank höchstens 7 °C, besser 4–5 °C. Meist 3–4 Tage haltbar.</li>
+                        <li>Reis und Nudeln besonders schnell abkühlen und möglichst innerhalb eines Tages essen.</li>
+                        <li>Einfrieren bei –18 °C, Datum auf die Box schreiben.</li>
+                        <li>Beim Aufwärmen gut durcherhitzen (mind. 70 °C im Kern).</li>
+                    </ul>
+                    <p class="guide-note">Richtwerte, u. a. nach dem Bundesinstitut für Risikobewertung (BfR).</p>
+
+                </article>
+
+                <article class="food-group-card">
+
+                    <span class="food-group-number">06 / VORRAT</span>
+
+                    <h3>Gut zum Vorkochen</h3>
+
+                    <ul class="guide-list">
+                        <li>Eintöpfe, Currys, Chili sin carne.</li>
+                        <li>Ofengemüse, Hülsenfrüchte, Vollkornreis.</li>
+                        <li>Overnight Oats, Energy Balls.</li>
+                        <li>Suppen und Soßen portionsweise einfrieren.</li>
+                        <li>Frisches (Salat, Obst) erst am Tag selbst schneiden.</li>
+                    </ul>
+
+                </article>
+
+                <article class="food-group-card guide-wide">
+
+                    <span class="food-group-number">07 / TRICKS</span>
+
+                    <h3>Prep-Tricks</h3>
+
+                    <ul class="guide-list">
+                        <li><strong>„Eine Basis, drei Gerichte“:</strong> Linsen werden Curry, Salat und Wrap-Füllung.</li>
+                        <li>Sonntag 90 Minuten reichen für die Woche.</li>
+                        <li>Gläser statt Plastikboxen: spülmaschinenfest, mikrowellengeeignet.</li>
+                        <li>Etwas Abwechslung einplanen, sonst wird’s langweilig.</li>
+                    </ul>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================================
+             BUDGET
+        ========================================= -->
+        <section class="guide-section guide-section--sage" id="budget">
+
+            <div class="myths-intro">
+
+                <h2>Günstig <span>einkaufen</span></h2>
+
+                <p>
+                    Gesund essen muss nicht teuer sein: Die günstigsten Lebensmittel gehören oft zu den gesündesten.
+                </p>
+
+            </div>
+
+            <div class="food-group-list">
+
+                <article class="food-group-card">
+
+                    <span class="food-group-number">01 / BASIS</span>
+
+                    <h3>Günstige Grundnahrungsmittel</h3>
+
+                    <ul class="guide-list">
+                        <li>Haferflocken, Reis, Vollkornnudeln, Kartoffeln.</li>
+                        <li>Linsen, Kichererbsen und Bohnen (trocken oder Dose).</li>
+                        <li>TK-Gemüse und TK-Beeren.</li>
+                        <li>Saisonales Obst und Gemüse.</li>
+                        <li>Eigenmarken im Discounter.</li>
+                    </ul>
+
+                </article>
+
+                <article class="food-group-card">
+
+                    <span class="food-group-number">02 / EIWEISS</span>
+
+                    <h3>Günstige Proteinquellen</h3>
+
+                    <ul class="guide-list">
+                        <li>Hülsenfrüchte und Tofu.</li>
+                        <li>Eier, Quark, Skyr, Hüttenkäse.</li>
+                        <li>Haferflocken, Erdnussmus.</li>
+                        <li>Hering oder Thunfisch aus der Dose.</li>
+                        <li>Eine große Packung spart mehr als Proteinriegel.</li>
+                    </ul>
+
+                </article>
+
+                <article class="food-group-card guide-wide">
+
+                    <span class="food-group-number">03 / SPAREN</span>
+
+                    <h3>Sparen ohne Verzicht</h3>
+
+                    <ul class="guide-list">
+                        <li>Mit Einkaufsliste einkaufen, nie hungrig.</li>
+                        <li>Preis pro 100 g/kg vergleichen.</li>
+                        <li>Reduzierte Ware mit kurzem MHD nutzen oder einfrieren.</li>
+                        <li>Gemeinsam mit der WG kochen und große Packungen teilen.</li>
+                        <li>Wochenmarkt kurz vor Schluss, Mensa-Tage einplanen.</li>
+                    </ul>
+
+                </article>
+
+            </div>
+
+            <div class="food-group-heading">
+
+                <h2>Saison<span>kalender</span></h2>
+
+                <p>
+                    Frisch, günstig und regional: Das gehört in den Einkaufskorb.
+                </p>
+
+            </div>
+
+            <div class="food-group-list">
+
+                <article class="food-group-card">
+
+                    <span class="food-group-number">FRÜHLING</span>
+
+                    <h3>Frühling</h3>
+
+                    <div class="guide-tags"><span>Spargel</span><span>Radieschen</span><span>Rhabarber</span><span>Spinat</span><span>Bärlauch</span></div>
+
+                </article>
+
+                <article class="food-group-card">
+
+                    <span class="food-group-number">SOMMER</span>
+
+                    <h3>Sommer</h3>
+
+                    <div class="guide-tags"><span>Tomaten</span><span>Zucchini</span><span>Beeren</span><span>Gurken</span><span>Pfirsiche</span></div>
+
+                </article>
+
+                <article class="food-group-card">
+
+                    <span class="food-group-number">HERBST</span>
+
+                    <h3>Herbst</h3>
+
+                    <div class="guide-tags"><span>Kürbis</span><span>Äpfel</span><span>Birnen</span><span>Pilze</span><span>Weißkohl</span></div>
+
+                </article>
+
+                <article class="food-group-card">
+
+                    <span class="food-group-number">WINTER</span>
+
+                    <h3>Winter</h3>
+
+                    <div class="guide-tags"><span>Grünkohl</span><span>Rosenkohl</span><span>Möhren</span><span>Rote Bete</span><span>Lageräpfel</span></div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================================
+             UNI ALLTAG
+        ========================================= -->
+        <section class="guide-section" id="uni-alltag">
+
+            <div class="myths-intro">
+
+                <h2>Gesund essen <span>an der Uni</span></h2>
+
+                <p>
+                    Lange Tage, wenig Zeit, Mensa und Lernstress: So bleibt die Energie oben.
+                </p>
+
+            </div>
+
+            <div class="food-group-list">
+
+                <article class="food-group-card">
+
+                    <span class="food-group-number">01 / MENSA</span>
+
+                    <h3>Gesunde Alternativen in der Mensa</h3>
+
+                    <ul class="guide-list">
+                        <li>Gemüsegericht oder Salatbar als Basis.</li>
+                        <li>Vollkorn, Kartoffeln oder Reis als Beilage.</li>
+                        <li>Frittiertes und sehr fette Soßen seltener.</li>
+                        <li>Obst oder Joghurt als Nachtisch, Wasser statt Softdrink.</li>
+                    </ul>
+
+                </article>
+
+                <article class="food-group-card">
+
+                    <span class="food-group-number">02 / VORLESUNG</span>
+
+                    <h3>Pausenbrote &amp; Snacks für Vorlesungen</h3>
+
+                    <ul class="guide-list">
+                        <li>Vollkornbrot mit Hummus, Gurke und Tomate.</li>
+                        <li>Wrap mit Frischkäse, Salat und Hähnchen oder Falafel.</li>
+                        <li>Skyr mit Haferflocken und Obst im Glas.</li>
+                        <li>Reste vom Vortag als Lunchbox.</li>
+                    </ul>
+
+                </article>
+
+                <article class="food-group-card">
+
+                    <span class="food-group-number">03 / UNITAG</span>
+
+                    <h3>Essen für lange Unitage</h3>
+
+                    <ul class="guide-list">
+                        <li>Frühstück mit Ballaststoffen und Eiweiß.</li>
+                        <li>Alle 3–4 Stunden etwas Kleines essen.</li>
+                        <li>Immer Wasser, Nüsse und Obst im Rucksack.</li>
+                        <li>Warm essen, wenn möglich – das hebt die Stimmung.</li>
+                    </ul>
+
+                </article>
+
+                <article class="food-group-card">
+
+                    <span class="food-group-number">04 / LERNPHASE</span>
+
+                    <h3>Ernährung in der Lernphase</h3>
+
+                    <ul class="guide-list">
+                        <li>Regelmäßig essen, nicht nur Kaffee und Süßes.</li>
+                        <li>Eiweiß und Ballaststoffe sättigen und halten die Energie stabiler.</li>
+                        <li>Genug trinken: Schon leichter Flüssigkeitsmangel kann die Konzentration beeinträchtigen.</li>
+                        <li>Koffein ab nachmittags reduzieren, Schlaf schützt das Gedächtnis.</li>
+                    </ul>
+
+                </article>
+
+                <article class="food-group-card">
+
+                    <span class="food-group-number">05 / SNACKS</span>
+
+                    <h3>Snacks für lange Lernstunden</h3>
+
+                    <ul class="guide-list">
+                        <li>Nüsse und Trockenobst (kleine Handvoll).</li>
+                        <li>Apfel, Banane, Beeren, Karottensticks mit Hummus.</li>
+                        <li>Naturjoghurt oder Skyr mit Obst.</li>
+                        <li>Vollkorncracker, Popcorn ohne Zucker, 1–2 Stück dunkle Schokolade (ab 70 %).</li>
+                    </ul>
+
+                </article>
+
+                <article class="food-group-card">
+
+                    <span class="food-group-number">06 / ENERGIE</span>
+
+                    <h3>Müdigkeit und Energietiefs</h3>
+
+                    <ul class="guide-list">
+                        <li>Erst Schlaf, Wasser und Essen prüfen.</li>
+                        <li>10 Minuten frische Luft oder Bewegung wirken oft besser als der dritte Kaffee.</li>
+                        <li>Sehr zuckerreiche Snacks geben kurz Energie, danach folgt oft ein Tief.</li>
+                        <li>Bei dauerhafter Erschöpfung: Eisen-, Vitamin-D- und Schilddrüsenwerte ärztlich prüfen lassen.</li>
+                    </ul>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================================
+             NACHHALTIGKEIT
+        ========================================= -->
+        <section class="guide-section guide-section--sage" id="nachhaltigkeit">
+
+            <div class="myths-intro">
+
+                <h2>Nachhaltig <span>essen</span></h2>
+
+                <p>
+                    Was gut für dich ist, ist oft auch gut für den Planeten – und fürs Portemonnaie.
+                </p>
+
+            </div>
+
+            <div class="food-group-list">
+
+                <article class="food-group-card">
+
+                    <span class="food-group-number">01 / WENIGER WEGWERFEN</span>
+
+                    <h3>Lebensmittelverschwendung vermeiden</h3>
+
+                    <ul class="guide-list">
+                        <li>Vorräte einmal pro Woche prüfen: Was muss weg? Zuerst verbrauchen.</li>
+                        <li>Das Mindesthaltbarkeitsdatum (MHD) heißt nicht „giftig ab morgen“: Aussehen, Geruch und Geschmack prüfen.</li>
+                        <li>Das Verbrauchsdatum („zu verbrauchen bis“, z. B. bei Hackfleisch) unbedingt beachten.</li>
+                        <li>Reste verwerten: Gemüsereste werden Brühe, trockenes Brot wird Croutons oder Semmelknödel.</li>
+                        <li>Eigene Fächer „Heute essen“ im Kühlschrank anlegen.</li>
+                    </ul>
+
+                </article>
+
+                <article class="food-group-card">
+
+                    <span class="food-group-number">02 / BEWUSST EINKAUFEN</span>
+
+                    <h3>Nachhaltige Ernährung</h3>
+
+                    <ul class="guide-list">
+                        <li>Regional und saisonal einkaufen: kurze Transportwege, frischer Geschmack.</li>
+                        <li>Pflanzenbetont essen: viel Gemüse, Hülsenfrüchte, Vollkorn, Nüsse.</li>
+                        <li>Fleisch seltener und in kleineren Mengen – das entspricht auch den DGE-Empfehlungen.</li>
+                        <li>Mehrweg, Stoffbeutel, Leitungswasser statt Plastikflaschen.</li>
+                        <li>Containern und Foodsharing (z. B. Apps und Fair-Teiler) sind eine Option, kein Muss.</li>
+                    </ul>
+
+                </article>
+
+                <article class="food-group-card guide-wide">
+
+                    <span class="food-group-number">03 / ROUTINEN</span>
+
+                    <h3>Gesunde Routinen: fünf Mini-Gewohnheiten</h3>
+
+                    <ul class="guide-list">
+                        <li><strong>Regelmäßigkeit:</strong> Feste Essenszeiten geben Struktur.</li>
+                        <li><strong>Bewusst essen:</strong> Ohne Handy am Tisch.</li>
+                        <li><strong>Wasser zuerst:</strong> Ein Glas vor jedem Snack.</li>
+                        <li><strong>Bewegung:</strong> 10 Minuten Spaziergang nach dem Essen.</li>
+                        <li><strong>Schlaf:</strong> Der unterschätzte Nährstoff.</li>
+                    </ul>
+
+                </article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= FOOTER (wie Startseite) ================= -->
+    <footer class="footer">
+
+        <div class="footer-top">
+            <a href="index.html" class="footer-logo">
+                <img src="Bilder/favicon.png" alt="" class="footer-logo-icon">
+                <span class="footer-logo-text">Uni<span>Bite.</span></span>
+            </a>
+        </div>
+
+        <div class="footer-bottom">
+            <span>© <span id="year">2026</span> UNIBITE</span>
+            <div>
+                <a href="index.html">Zurück zum Start</a>
+            </div>
+        </div>
+
+    </footer>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+    <script src="nav.js"></script>
+    <script src="scroll.js"></script>
+
+</body>
+</html>

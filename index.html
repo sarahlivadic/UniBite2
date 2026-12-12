@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="de">
+<!-- ==========================================================
+     STARTSEITE – index.html
+========================================================== -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="UniBite – die Ernährungsplattform von Studierenden für Studierende: gesunde, günstige Rezepte, BMI- und Kalorienrechner, Ernährungswissen und Tipps für den Uni-Alltag.">
+    <meta name="keywords" content="UniBite, Ernährung Studium, gesunde Ernährung Studierende, Rezepte für Studenten, günstig gesund essen, Ernährungsberater, BMI-Rechner, Kalorienrechner, Studentenleben">
+
+    <title>UniBite – Eat better. Study better.</title>
+    <link rel="icon" type="image/png" href="Bilder/favicon.png">
+    <link rel="apple-touch-icon" href="Bilder/favicon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="global.css">
+</head>
+
+
+<body>
+
+    <!-- ================= NAVIGATION + HERO ================= -->
+    <header class="hero" id="home">
+
+        <nav class="navbar" aria-label="Hauptnavigation">
+            <a href="#home" class="logo">Uni<span>Bite.</span><img src="Bilder/favicon.png" alt="" class="logo-icon"></a>
+
+            <button class="menu-toggle"
+                    type="button"
+                    aria-label="Menü öffnen"
+                    aria-controls="main-menu"
+                    aria-expanded="false">
+                <span></span>
+                <span></span>
+            </button>
+
+            <div class="nav-links" id="main-menu">
+                <a href="index.html" class="active" aria-current="page">Startseite</a>
+
+                <!-- Ernährungsberater mit Dropdown (öffnet bei Hover und Tastatur-Fokus, auf dem Handy stehen die Unterpunkte direkt im Menü) -->
+                <div class="nav-dropdown">
+                    <a href="nutrition.html" class="nav-dropdown-toggle">Ernährungsberater <span aria-hidden="true">▾</span></a>
+                    <div class="nav-dropdown-menu">
+                        <div class="nav-dropdown-group">
+                            <a href="ernaehrungsgrundlagen.html" class="nav-dropdown-title"><span>01</span>Ernährungsgrundlagen</a>
+                            <p>Die Basis einer gesunden Ernährung verstehen</p>
+                            <ul>
+                                <li><a href="ernaehrungsgrundlagen.html#ernaehrungspyramide">Ernährungspyramide</a></li>
+                                <li><a href="ernaehrungsgrundlagen.html#makronaehrstoffe">Makronährstoffe</a></li>
+                                <li><a href="ernaehrungsgrundlagen.html#wasser">Wasser &amp; Flüssigkeit</a></li>
+                            </ul>
+                        </div>
+                        <div class="nav-dropdown-group">
+                            <a href="naehrstoffe.html" class="nav-dropdown-title"><span>02</span>Nährstoffe im Detail</a>
+                            <p>Was unser Körper wirklich braucht</p>
+                            <ul>
+                                <li><a href="naehrstoffe.html#vitamine">Vitamine</a></li>
+                                <li><a href="naehrstoffe.html#mineralstoffe">Mineralstoffe</a></li>
+                                <li><a href="naehrstoffe.html#ballaststoffe">Ballaststoffe</a></li>
+                            </ul>
+                        </div>
+                        <div class="nav-dropdown-group">
+                            <a href="ernaehrung-gesundheit.html" class="nav-dropdown-title"><span>03</span>Ernährung &amp; Gesundheit</a>
+                            <p>Lebensmittel verstehen und Mythen aufklären</p>
+                            <ul>
+                                <li><a href="ernaehrung-gesundheit.html#nutriscore">Nutri-Score</a></li>
+                                <li><a href="ernaehrung-gesundheit.html#darmgesundheit">Darmgesundheit</a></li>
+                                <li><a href="ernaehrung-gesundheit.html#mythen">Mythen &amp; Fakten</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="calculator.html">Kalkulator</a>
+
+                <!-- Rezepte mit Dropdown: vier Mahlzeiten mit ihren Kategorien -->
+                <div class="nav-dropdown nav-dropdown--rezepte">
+                    <a href="rezepte.html" class="nav-dropdown-toggle">Rezepte <span aria-hidden="true">▾</span></a>
+                    <div class="nav-dropdown-menu">
+                        <div class="nav-dropdown-group">
+                            <a href="fruehstueck.html" class="nav-dropdown-title"><span>01</span>Frühstück</a>
+                            <p>Starte deinen Tag</p>
+                            <ul>
+                                <li><a href="fruehstueck.html#abnehmen">Abnehmen</a></li>
+                                <li><a href="fruehstueck.html#zunehmen">Zunehmen</a></li>
+                                <li><a href="fruehstueck.html#vegan">Vegan</a></li>
+                                <li><a href="fruehstueck.html#vegetarisch">Vegetarisch</a></li>
+                                <li><a href="fruehstueck.html#glutenfrei">Glutenfrei</a></li>
+                            </ul>
+                        </div>
+                        <div class="nav-dropdown-group">
+                            <a href="mittagessen.html" class="nav-dropdown-title"><span>02</span>Mittagessen</a>
+                            <p>Frisch und ausgewogen</p>
+                            <ul>
+                                <li><a href="mittagessen.html#abnehmen">Abnehmen</a></li>
+                                <li><a href="mittagessen.html#zunehmen">Zunehmen</a></li>
+                                <li><a href="mittagessen.html#vegan">Vegan</a></li>
+                                <li><a href="mittagessen.html#vegetarisch">Vegetarisch</a></li>
+                                <li><a href="mittagessen.html#glutenfrei">Glutenfrei</a></li>
+                            </ul>
+                        </div>
+                        <div class="nav-dropdown-group">
+                            <a href="abendessen.html" class="nav-dropdown-title"><span>03</span>Abendessen</a>
+                            <p>Ende deinen Tag gut</p>
+                            <ul>
+                                <li><a href="abendessen.html#abnehmen">Abnehmen</a></li>
+                                <li><a href="abendessen.html#zunehmen">Zunehmen</a></li>
+                                <li><a href="abendessen.html#vegan">Vegan</a></li>
+                                <li><a href="abendessen.html#vegetarisch">Vegetarisch</a></li>
+                                <li><a href="abendessen.html#glutenfrei">Glutenfrei</a></li>
+                            </ul>
+                        </div>
+                        <div class="nav-dropdown-group">
+                            <a href="snacks.html" class="nav-dropdown-title"><span>04</span>Snacks</a>
+                            <p>Kleine Bisse für zwischendurch</p>
+                            <ul>
+                                <li><a href="snacks.html#abnehmen">Abnehmen</a></li>
+                                <li><a href="snacks.html#zunehmen">Zunehmen</a></li>
+                                <li><a href="snacks.html#vegan">Vegan</a></li>
+                                <li><a href="snacks.html#vegetarisch">Vegetarisch</a></li>
+                                <li><a href="snacks.html#glutenfrei">Glutenfrei</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="studentenleben.html">Studentenleben</a>
+            </div>
+        </nav>
+
+        <div class="hero-image">
+            <img src="Bilder/orange.jpg" alt="Frische Orangen und gesundes Essen">
+
+            <div class="hero-overlay"></div>
+
+            <div class="hero-content">
+                <span class="hero-tag">FRESH FOOD. FRESH MIND.</span>
+
+                <h1>
+                    Uni<br>
+                    <span>Bite</span>
+                </h1>
+
+                <a href="#nutrition" class="hero-link">
+                    UniBite entdecken <span>↘</span>
+                </a>
+            </div>
+
+            <div class="hero-side-text">
+                FRESH IDEAS FOR EVERYDAY LIFE
+            </div>
+        </div>
+    </header>
+
+
+    <main>
+
+        <!-- ================= INTRO: WILLKOMMEN ================= -->
+        <section class="intro">
+
+            <div class="intro-small">WILLKOMMEN ZU UNIBITE</div>
+
+            <h2>
+                Dein Studium.<br>
+                Deine Energie. <span>Dein Biss.</span>
+            </h2>
+
+            <div class="intro-bottom">
+                <p>
+                    Das Website-Konzept für eine Ernährungsplattform von Studierenden
+                    für Studierende: Rezepte, Rechner, Wissen und Alltagstipps – verständlich,
+                    fundiert und budgetfreundlich.
+                </p>
+
+                <a href="#recipes" class="round-link" aria-label="Zu den Rezepten">↗</a>
+            </div>
+
+        </section>
+
+
+        <!-- ================= NUTRITION-TEASER ================= -->
+        <section class="feature-section" id="nutrition">
+
+            <div class="feature-heading">
+                <h2>Verstehen,<br>was dich wirklich nährt</h2>
+            </div>
+
+            <div class="feature-grid">
+
+                <div class="feature-image">
+                    <img src="Bilder/waage.jpg" alt="Lebensmittel auf einer Küchenwaage">
+                </div>
+
+                <div class="feature-card">
+                    <h3>Was braucht <br>dein Körper wirklich?</h3>
+
+                    <p>
+                        Entdecke wichtige Nährstoffe, orientiere dich an der Ernährungspyramide
+                        und hinterfrage verbreitete Ernährungsmythen. Alles, was du über bewusste
+                        Ernährung wissen solltest.
+                    </p>
+
+                    <a href="nutrition.html">Ernährung entdecken ↗</a>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ================= ZIELE / MEAL PLANNER ================= -->
+        <section class="planner-section" id="planner">
+
+            <div class="planner-intro">
+                <h2>
+                    Finde deinen Weg.<br>
+                    <span>Erreiche dein Ziel.</span>
+                </h2>
+
+                <p>
+                    Jeder Körper ist anders. Ob du gesund abnehmen oder gezielt
+                    zunehmen möchtest – entdecke passende Rezepte und finde eine Ernährung,
+                    die zu deinen Bedürfnissen und deinem Alltag passt.
+                </p>
+            </div>
+
+            <div class="goal-heading">
+                <span>Wähle dein Ziel ↓</span>
+            </div>
+
+            <div class="goal-grid">
+
+                <!-- ABNEHMEN -->
+                <a href="calculator.html" class="goal-card">
+                    <img src="Bilder/abnhemen.jpg" alt="Leichte, ausgewogene Mahlzeit">
+
+                    <div class="goal-card-bottom">
+                        <div>
+                            <span class="goal-small">Fühle dich leichter</span>
+                            <h3>Nimm<br>ab.</h3>
+                        </div>
+                        <span class="goal-arrow">↗</span>
+                    </div>
+                </a>
+
+                <!-- SPEZIELLE DIÄTEN -->
+                <a href="rezepte.html" class="goal-card">
+                    <img src="Bilder/apfel.jpg" alt="Bunte, ausgewogene Bowl">
+
+                    <div class="goal-card-bottom">
+                        <div>
+                            <span class="goal-small">Vegan, Vegetarisch und Glutenfrei</span>
+                            <h3>Spezielle<br>Diäten.</h3>
+                        </div>
+                        <span class="goal-arrow">↗</span>
+                    </div>
+                </a>
+
+                <!-- ZUNEHMEN -->
+                <a href="calculator.html" class="goal-card">
+                    <img src="Bilder/sushi.jpg" alt="Nährstoffreiche Mahlzeit">
+
+                    <div class="goal-card-bottom">
+                        <div>
+                            <span class="goal-small">Gewinne an Gewicht</span>
+                            <h3>Nimm<br>zu.</h3>
+                        </div>
+                        <span class="goal-arrow">↗</span>
+                    </div>
+                </a>
+
+            </div>
+
+            <div class="planner-bottom">
+                <div class="planner-action">
+                    <span>FÜR ABNEHMEN UND ZUNEHMEN</span>
+                    <a href="calculator.html" class="planner-cta">
+                        MEINE WERTE ENTDECKEN <span>↗</span>
+                    </a>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- ================= REZEPTE-SLIDER ================= -->
+        <section class="recipes-section" id="recipes">
+
+            <div class="recipes-header">
+                <h2>ENTDECKE DEINE <span>REZEPTE.</span></h2>
+            </div>
+
+            <div class="recipes-slider">
+                <div class="recipes-track">
+
+                    <a href="fruehstueck.html" class="category-card">
+                        <img src="Bilder/fruehstueck.jpg" alt="Gesundes Frühstück">
+                        <div class="category-overlay">
+                            <span>STARTE DEINEN TAG</span>
+                            <h3>Frühstück</h3>
+                            <span class="category-arrow">↗</span>
+                        </div>
+                    </a>
+
+                    <a href="mittagessen.html" class="category-card">
+                        <img src="Bilder/mittagessen.jpg" alt="Gesundes Mittagessen">
+                        <div class="category-overlay">
+                            <span>FRISCH UND AUSGEWOGEN</span>
+                            <h3>Mittagessen</h3>
+                            <span class="category-arrow">↗</span>
+                        </div>
+                    </a>
+
+                    <a href="abendessen.html" class="category-card">
+                        <img src="Bilder/abendessen.jpg" alt="Gesundes Abendessen">
+                        <div class="category-overlay">
+                            <span>ENDE DEINEN TAG GUT</span>
+                            <h3>Abendessen</h3>
+                            <span class="category-arrow">↗</span>
+                        </div>
+                    </a>
+
+                    <a href="snacks.html" class="category-card">
+                        <img src="Bilder/snacks.jpg" alt="Gesunde Snacks">
+                        <div class="category-overlay">
+                            <span>KLEINE BISSE</span>
+                            <h3>Snacks</h3>
+                            <span class="category-arrow">↗</span>
+                        </div>
+                    </a>
+
+                    <!-- Kopie der Karten, damit der Slider ohne Lücke weiterläuft -->
+                    <a href="fruehstueck.html" class="category-card" aria-hidden="true" tabindex="-1">
+                        <img src="Bilder/fruehstueck.jpg" alt="">
+                        <div class="category-overlay">
+                            <span>STARTE DEINEN TAG</span>
+                            <h3>Frühstück</h3>
+                            <span class="category-arrow">↗</span>
+                        </div>
+                    </a>
+
+                    <a href="mittagessen.html" class="category-card" aria-hidden="true" tabindex="-1">
+                        <img src="Bilder/mittagessen.jpg" alt="">
+                        <div class="category-overlay">
+                            <span>FRISCH UND AUSGEWOGEN</span>
+                            <h3>Mittagessen</h3>
+                            <span class="category-arrow">↗</span>
+                        </div>
+                    </a>
+
+                    <a href="abendessen.html" class="category-card" aria-hidden="true" tabindex="-1">
+                        <img src="Bilder/abendessen.jpg" alt="">
+                        <div class="category-overlay">
+                            <span>ENDE DEINEN TAG GUT</span>
+                            <h3>Abendessen</h3>
+                            <span class="category-arrow">↗</span>
+                        </div>
+                    </a>
+
+                    <a href="snacks.html" class="category-card" aria-hidden="true" tabindex="-1">
+                        <img src="Bilder/snacks.jpg" alt="">
+                        <div class="category-overlay">
+                            <span>KLEINE BISSE</span>
+                            <h3>Snacks</h3>
+                            <span class="category-arrow">↗</span>
+                        </div>
+                    </a>
+
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- ================= JOURNAL / NEWS ================= -->
+        <section class="news-section" id="news">
+
+            <!-- INTRO -->
+            <div class="news-intro">
+                <h2>
+                    FRISCHES ESSEN.<br>
+                    <span>FRISCHE IDEEN.</span>
+                </h2>
+
+                <p>
+                    Entdecke die Wissenschaft hinter deinem Essen:
+                    aktuelle Ernährungsforschung, gesunde Gewohnheiten
+                    und neue Blickwinkel auf den Alltag.
+                </p>
+            </div>
+
+            <!-- NEWS-LEISTE -->
+            <div class="news-ticker" role="region" aria-label="Aktuelle Schlagzeilen">
+                <span class="news-ticker-label">AKTUELL</span>
+
+                <div class="news-ticker-window">
+                    <div class="news-ticker-track">
+                        <a href="https://nutritionsource.hsph.harvard.edu/what-should-you-eat/" target="_blank" rel="noopener noreferrer">
+                            <strong>HARVARD NUTRITION SOURCE</strong> Was solltest du essen?
+                        </a>
+                        <a href="https://www.who.int/news-room/fact-sheets/detail/healthy-diet" target="_blank" rel="noopener noreferrer">
+                            <strong>WHO</strong> Was macht eine gesunde Ernährung aus?
+                        </a>
+                        <a href="https://www.dge.de/english/publications/" target="_blank" rel="noopener noreferrer">
+                            <strong>DGE</strong> Ernährung trifft Wissenschaft.
+                        </a>
+                        <a href="https://hsph.harvard.edu/department/nutrition/research/" target="_blank" rel="noopener noreferrer">
+                            <strong>HARVARD UNIVERSITY</strong> Einblick in die Ernährungsforschung.
+                        </a>
+
+                        <!-- Kopie, damit das Laufband ohne Lücke weiterläuft -->
+                        <a href="https://nutritionsource.hsph.harvard.edu/what-should-you-eat/" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1">
+                            <strong>HARVARD NUTRITION SOURCE</strong> Was solltest du essen?
+                        </a>
+                        <a href="https://www.who.int/news-room/fact-sheets/detail/healthy-diet" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1">
+                            <strong>WHO</strong> Was macht eine gesunde Ernährung aus?
+                        </a>
+                        <a href="https://www.dge.de/english/publications/" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1">
+                            <strong>DGE</strong> Ernährung trifft Wissenschaft.
+                        </a>
+                        <a href="https://hsph.harvard.edu/department/nutrition/research/" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1">
+                            <strong>HARVARD UNIVERSITY</strong> Einblick in die Ernährungsforschung.
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HAUPTARTIKEL + LISTE (Raster: span 7 + span 5) -->
+            <div class="news-layout">
+
+                <!-- HAUPTARTIKEL (großes Bild) -->
+                <a href="https://nutritionsource.hsph.harvard.edu/what-should-you-eat/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="news-feature">
+
+                    <img class="news-feature-image" src="Bilder/salat.jpg" alt="Ausgewogener Teller mit Gemüse, Vollkorn und Proteinen">
+
+                    <div class="news-feature-top">
+                        <span class="news-tag">01 / ERNÄHRUNGSGRUNDLAGEN</span>
+                        <span class="news-arrow">↗</span>
+                    </div>
+
+                    <div>
+                        <span class="news-source">HARVARD NUTRITION SOURCE</span>
+                        <h3>Was solltest du essen?</h3>
+                        <p>
+                            Die Wissenschaft hinter ausgewogenen Mahlzeiten:
+                            gesunde Fette, Kohlenhydrate und Proteine.
+                        </p>
+                    </div>
+
+                    <span class="news-link">ARTIKEL LESEN <span>↗</span></span>
+                </a>
+
+                <!-- ARTIKELLISTE (Vorschaubilder) -->
+                <div class="news-list">
+
+                    <a href="https://www.who.int/news-room/fact-sheets/detail/healthy-diet"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="news-item">
+                        <div class="news-item-image">
+                            <img src="Bilder/news3.jpg" alt="Frisches Obst und Gemüse auf einem Tisch">
+                            <span class="news-item-number">02</span>
+                        </div>
+                        <div>
+                            <span class="news-source">WHO · GESUNDHEIT &amp; WOHLBEFINDEN</span>
+                            <h3>Was macht eine gesunde Ernährung aus?</h3>
+                            <p>Die Prinzipien von Balance, Vielfalt und Maß in der täglichen Ernährung.</p>
+                        </div>
+                        <span class="news-arrow">↗</span>
+                    </a>
+
+                    <a href="https://www.dge.de/english/publications/"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="news-item">
+                        <div class="news-item-image">
+                            <img src="Bilder/laptopfood.jpg" alt="Essen neben einem Laptop am Schreibtisch">
+                            <span class="news-item-number">03</span>
+                        </div>
+                        <div>
+                            <span class="news-source">DEUTSCHE GESELLSCHAFT FÜR ERNÄHRUNG · WISSENSCHAFT</span>
+                            <h3>Ernährung trifft Wissenschaft.</h3>
+                            <p>Wissenschaftliche Veröffentlichungen, Studienergebnisse und Ernährungsempfehlungen.</p>
+                        </div>
+                        <span class="news-arrow">↗</span>
+                    </a>
+
+                    <a href="https://hsph.harvard.edu/department/nutrition/research/"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="news-item">
+                        <div class="news-item-image">
+                            <img src="Bilder/news.jpg" alt="Gesunde Bowl mit Gemüse und Körnern">
+                            <span class="news-item-number">04</span>
+                        </div>
+                        <div>
+                            <span class="news-source">HARVARD UNIVERSITY · FORSCHUNG</span>
+                            <h3>Einblick in die Ernährungsforschung.</h3>
+                            <p>Wie Forschende den Zusammenhang zwischen Essen und Gesundheit untersuchen.</p>
+                        </div>
+                        <span class="news-arrow">↗</span>
+                    </a>
+
+                </div>
+            </div>
+
+            <!-- FUSSZEILE -->
+            <div class="news-footer">
+                <span>QUELLEN: HARVARD · WHO · DGE</span>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer">
+
+        <div class="footer-top">
+            <a href="#home" class="footer-logo">
+                <img src="Bilder/favicon.png" alt="" class="footer-logo-icon">
+                <span class="footer-logo-text">Uni<span>Bite.</span></span>
+            </a>
+        </div>
+
+        <div class="footer-bottom">
+            <span>© <span id="year">2026</span> UNIBITE</span>
+            <div>
+                <a href="#home">Zurück nach oben</a>
+            </div>
+        </div>
+
+    </footer>
+
+    <script src="nav.js"></script>
+    <script src="scroll.js"></script>
+
+</body>
+</html>

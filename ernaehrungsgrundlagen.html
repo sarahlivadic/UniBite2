@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<!-- ==========================================================
+     ERNÄHRUNGSGRUNDLAGEN – ernaehrungsgrundlagen.html
+     Teil des Ernährungsberaters (Übersicht: nutrition.html)
+========================================================== -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ernährungsgrundlagen einfach erklärt: die Ernährungspyramide mit allen Lebensmittelgruppen, Protein, Kohlenhydrate und Fette sowie Tipps, wie du im Uni-Alltag genug trinkst.">
+    <meta name="keywords" content="Ernährungsgrundlagen, Ernährungspyramide, Lebensmittelgruppen, Makronährstoffe, Protein, Kohlenhydrate, Fette, Wasser trinken, Flüssigkeitsbedarf, Zucker in Getränken">
+    <title>Ernährungsgrundlagen – UniBite</title>
+    <link rel="icon" type="image/png" href="Bilder/favicon.png">
+    <link rel="apple-touch-icon" href="Bilder/favicon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="global.css">
+</head>
+
+<body class="nutrition-body">
+
+    <!-- ================= NAVIGATION ================= -->
+    <nav class="navbar subpage-nav" aria-label="Hauptnavigation">
+        <a href="index.html" class="logo">Uni<span>Bite.</span><img src="Bilder/favicon.png" alt="" class="logo-icon"></a>
+
+        <button class="menu-toggle" type="button" aria-controls="main-menu" aria-expanded="false" aria-label="Menü öffnen">
+            <span></span>
+            <span></span>
+        </button>
+
+        <div class="nav-links" id="main-menu">
+            <a href="index.html">Startseite</a>
+
+            <!-- Ernährungsberater mit Dropdown (öffnet bei Hover und Tastatur-Fokus, auf dem Handy stehen die Unterpunkte direkt im Menü) -->
+            <div class="nav-dropdown">
+                <a href="nutrition.html" class="nav-dropdown-toggle active">Ernährungsberater <span aria-hidden="true">▾</span></a>
+                <div class="nav-dropdown-menu">
+                    <div class="nav-dropdown-group">
+                        <a href="ernaehrungsgrundlagen.html" class="nav-dropdown-title" aria-current="page"><span>01</span>Ernährungsgrundlagen</a>
+                        <p>Die Basis einer gesunden Ernährung verstehen</p>
+                        <ul>
+                            <li><a href="ernaehrungsgrundlagen.html#ernaehrungspyramide">Ernährungspyramide</a></li>
+                            <li><a href="ernaehrungsgrundlagen.html#makronaehrstoffe">Makronährstoffe</a></li>
+                            <li><a href="ernaehrungsgrundlagen.html#wasser">Wasser &amp; Flüssigkeit</a></li>
+                        </ul>
+                    </div>
+                    <div class="nav-dropdown-group">
+                        <a href="naehrstoffe.html" class="nav-dropdown-title"><span>02</span>Nährstoffe im Detail</a>
+                        <p>Was unser Körper wirklich braucht</p>
+                        <ul>
+                            <li><a href="naehrstoffe.html#vitamine">Vitamine</a></li>
+                            <li><a href="naehrstoffe.html#mineralstoffe">Mineralstoffe</a></li>
+                            <li><a href="naehrstoffe.html#ballaststoffe">Ballaststoffe</a></li>
+                        </ul>
+                    </div>
+                    <div class="nav-dropdown-group">
+                        <a href="ernaehrung-gesundheit.html" class="nav-dropdown-title"><span>03</span>Ernährung &amp; Gesundheit</a>
+                        <p>Lebensmittel verstehen und Mythen aufklären</p>
+                        <ul>
+                            <li><a href="ernaehrung-gesundheit.html#nutriscore">Nutri-Score</a></li>
+                            <li><a href="ernaehrung-gesundheit.html#darmgesundheit">Darmgesundheit</a></li>
+                            <li><a href="ernaehrung-gesundheit.html#mythen">Mythen &amp; Fakten</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <a href="calculator.html">Kalkulator</a>
+
+            <!-- Rezepte mit Dropdown: vier Mahlzeiten mit ihren Kategorien -->
+            <div class="nav-dropdown nav-dropdown--rezepte">
+                <a href="rezepte.html" class="nav-dropdown-toggle">Rezepte <span aria-hidden="true">▾</span></a>
+                <div class="nav-dropdown-menu">
+                    <div class="nav-dropdown-group">
+                        <a href="fruehstueck.html" class="nav-dropdown-title"><span>01</span>Frühstück</a>
+                        <p>Starte deinen Tag</p>
+                        <ul>
+                            <li><a href="fruehstueck.html#abnehmen">Abnehmen</a></li>
+                            <li><a href="fruehstueck.html#zunehmen">Zunehmen</a></li>
+                            <li><a href="fruehstueck.html#vegan">Vegan</a></li>
+                            <li><a href="fruehstueck.html#vegetarisch">Vegetarisch</a></li>
+                            <li><a href="fruehstueck.html#glutenfrei">Glutenfrei</a></li>
+                        </ul>
+                    </div>
+                    <div class="nav-dropdown-group">
+                        <a href="mittagessen.html" class="nav-dropdown-title"><span>02</span>Mittagessen</a>
+                        <p>Frisch und ausgewogen</p>
+                        <ul>
+                            <li><a href="mittagessen.html#abnehmen">Abnehmen</a></li>
+                            <li><a href="mittagessen.html#zunehmen">Zunehmen</a></li>
+                            <li><a href="mittagessen.html#vegan">Vegan</a></li>
+                            <li><a href="mittagessen.html#vegetarisch">Vegetarisch</a></li>
+                            <li><a href="mittagessen.html#glutenfrei">Glutenfrei</a></li>
+                        </ul>
+                    </div>
+                    <div class="nav-dropdown-group">
+                        <a href="abendessen.html" class="nav-dropdown-title"><span>03</span>Abendessen</a>
+                        <p>Ende deinen Tag gut</p>
+                        <ul>
+                            <li><a href="abendessen.html#abnehmen">Abnehmen</a></li>
+                            <li><a href="abendessen.html#zunehmen">Zunehmen</a></li>
+                            <li><a href="abendessen.html#vegan">Vegan</a></li>
+                            <li><a href="abendessen.html#vegetarisch">Vegetarisch</a></li>
+                            <li><a href="abendessen.html#glutenfrei">Glutenfrei</a></li>
+                        </ul>
+                    </div>
+                    <div class="nav-dropdown-group">
+                        <a href="snacks.html" class="nav-dropdown-title"><span>04</span>Snacks</a>
+                        <p>Kleine Bisse für zwischendurch</p>
+                        <ul>
+                            <li><a href="snacks.html#abnehmen">Abnehmen</a></li>
+                            <li><a href="snacks.html#zunehmen">Zunehmen</a></li>
+                            <li><a href="snacks.html#vegan">Vegan</a></li>
+                            <li><a href="snacks.html#vegetarisch">Vegetarisch</a></li>
+                            <li><a href="snacks.html#glutenfrei">Glutenfrei</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <a href="studentenleben.html">Studentenleben</a>
+        </div>
+    </nav>
+
+
+    <main>
+
+        <!-- ================= SEITENKOPF + INHALTSVERZEICHNIS =================
+             Gleicher Aufbau wie auf nutrition.html.
+             Bild im Hintergrund: global.css bei .nutrition-body (--hero-image) -->
+        <section class="page-hero" id="top">
+            <div class="page-heading">
+                <h1>Ernährungs&shy;<span>grundlagen</span></h1>
+                <p>Die Basis einer gesunden Ernährung verstehen: welche Lebensmittel wie oft auf den Teller gehören, was Makronährstoffe leisten und warum Trinken so wichtig ist.</p>
+            </div>
+
+            <ol class="page-steps">
+                <li>
+                    <a href="#ernaehrungspyramide">
+                        <strong>Ernährungspyramide</strong>
+                        <small>Lerne die Stufen kennen</small>
+                    </a>
+                </li>
+                <li>
+                    <a href="#makronaehrstoffe">
+                        <strong>Makronährstoffe</strong>
+                        <small>Energie und Baustoffe</small>
+                    </a>
+                </li>
+                <li>
+                    <a href="#wasser">
+                        <strong>Wasser &amp; Flüssigkeit</strong>
+                        <small>Genug trinken im Alltag</small>
+                    </a>
+                </li>
+            </ol>
+        </section>
+
+
+        <!-- =========================================
+             ERNÄHRUNGSPYRAMIDE
+        ========================================= -->
+        <section class="food-pyramid-section" id="ernaehrungspyramide">
+
+            <div class="pyramid-intro">
+
+                <h2>Die <span>Ernährungspyramide</span></h2>
+
+                <p>
+                    Wie sieht eine ausgewogene Ernährung eigentlich aus?
+                    Die Ernährungspyramide zeigt dir auf einen Blick,
+                    welche Lebensmittel du täglich und welche du eher
+                    in kleinen Mengen zu dir nehmen solltest.
+                </p>
+
+
+                <p class="pyramid-hint">
+                    Klicke auf eine Stufe der Pyramide, um mehr über
+                    die jeweilige Lebensmittelgruppe zu erfahren.
+                </p>
+
+            </div>
+
+
+            <!-- INTERAKTIVE BILDPYRAMIDE -->
+            <div class="food-pyramid-container" id="pyramide">
+
+                <div class="pyramid-image-wrapper">
+
+                    <img
+                        src="Bilder/pyramide.png"
+                        alt="Ernährungspyramide mit Getränken, Obst, Gemüse und weiteren Lebensmittelgruppen"
+                        class="pyramid-background"
+                    >
+
+                    <!-- KLICKBEREICH 1: EXTRAS -->
+                    <a href="#extras"
+                       class="click-zone zone-extras"
+                       title="Extras"
+                       aria-label="Extras – zur Erklärung springen">
+                    </a>
+
+                    <!-- KLICKBEREICH 2: ÖLE UND FETTE -->
+                    <a href="#fats"
+                       class="click-zone zone-fats"
+                       title="Öle und Fette"
+                       aria-label="Öle und Fette – zur Erklärung springen">
+                    </a>
+
+                    <!-- KLICKBEREICH 3: NÜSSE -->
+                    <a href="#nuts"
+                       class="click-zone zone-nuts"
+                       title="Nüsse und Saaten"
+                       aria-label="Nüsse und Saaten – zur Erklärung springen">
+                    </a>
+
+                    <!-- KLICKBEREICH 4: MILCHPRODUKTE -->
+                    <a href="#dairy"
+                       class="click-zone zone-dairy"
+                       title="Milch und Milchprodukte"
+                       aria-label="Milch und Milchprodukte – zur Erklärung springen">
+                    </a>
+
+                    <!-- KLICKBEREICH 5: PROTEIN -->
+                    <a href="#protein"
+                       class="click-zone zone-protein"
+                       title="Hülsenfrüchte, Fleisch, Fisch und Ei"
+                       aria-label="Proteinreiche Lebensmittel – zur Erklärung springen">
+                    </a>
+
+                    <!-- KLICKBEREICH 6: GETREIDE -->
+                    <a href="#grains"
+                       class="click-zone zone-grains"
+                       title="Brot, Getreide und Beilagen"
+                       aria-label="Getreide – zur Erklärung springen">
+                    </a>
+
+                    <!-- KLICKBEREICH 7: GEMÜSE -->
+                    <a href="#vegetables"
+                       class="click-zone zone-vegetables"
+                       title="Gemüse"
+                       aria-label="Gemüse – zur Erklärung springen">
+                    </a>
+
+                    <!-- KLICKBEREICH 8: OBST -->
+                    <a href="#vegetables"
+                       class="click-zone zone-fruits"
+                       title="Obst"
+                       aria-label="Obst – zur Erklärung springen">
+                    </a>
+
+                    <!-- KLICKBEREICH 9: GETRÄNKE -->
+                    <a href="#drinks"
+                       class="click-zone zone-drinks"
+                       title="Getränke"
+                       aria-label="Getränke – zur Erklärung springen">
+                    </a>
+
+                </div>
+            </div>
+
+
+            <!-- LEGENDE -->
+            <div class="pyramid-legend">
+
+                <div>
+                    <span class="legend-dot green-dot"></span>
+                    <span>Häufig genießen</span>
+                </div>
+
+                <div>
+                    <span class="legend-dot yellow-dot"></span>
+                    <span>In Maßen genießen</span>
+                </div>
+
+                <div>
+                    <span class="legend-dot red-dot"></span>
+                    <span>Selten genießen</span>
+                </div>
+
+            </div>
+
+
+            <!-- ÜBERSCHRIFT LEBENSMITTELGRUPPEN -->
+            <div class="food-group-heading">
+
+                <h2>Die Lebensmittelgruppen</h2>
+
+                <p>
+                    Jede Lebensmittelgruppe erfüllt eine andere Aufgabe
+                    für deinen Körper. Hier erfährst du, worauf du achten
+                    solltest und welche Lebensmittel besonders gut geeignet sind.
+                </p>
+
+            </div>
+
+
+            <!-- LEBENSMITTELGRUPPEN -->
+            <div class="food-group-list">
+
+                <!-- 1. GETRÄNKE -->
+                <article class="food-group-card" id="drinks">
+
+                    <span class="food-group-number">BASIS</span>
+
+                    <h3>Getränke</h3>
+
+                    <p>
+                        Trinken ist die Grundlage einer gesunden Ernährung.
+                        Dein Körper benötigt ausreichend Flüssigkeit, um
+                        wichtige Funktionen wie die Temperaturregulation,
+                        den Stoffwechsel und die Konzentration aufrechtzuerhalten.
+                    </p>
+
+                    <p>
+                        Empfehlenswert sind mindestens 1,5 Liter Wasser
+                        täglich. Das entspricht ungefähr sechs großen Gläsern.
+                        Auch ungesüßte Kräuter- und Früchtetees eignen sich gut.
+                    </p>
+
+                    <p>
+                        Kaffee sowie schwarzer und grüner Tee können in
+                        moderaten Mengen ebenfalls Teil deiner Ernährung sein.
+                    </p>
+
+                    <a href="#pyramide" class="pyramid-back" aria-label="Zurück zur Pyramide" title="Zurück zur Pyramide">↑</a>
+
+                </article>
+
+
+                <!-- 2. OBST UND GEMÜSE -->
+                <article class="food-group-card" id="vegetables">
+
+                    <span class="food-group-number">VITAMINE</span>
+
+                    <h3>Obst und Gemüse</h3>
+
+                    <p>
+                        Obst und Gemüse liefern wichtige Vitamine,
+                        Mineralstoffe, Ballaststoffe und sekundäre
+                        Pflanzenstoffe. Sie unterstützen dein Immunsystem
+                        und tragen zu einer ausgewogenen Ernährung bei.
+                    </p>
+
+                    <p>
+                        Versuche, täglich fünf Portionen Obst und Gemüse
+                        zu essen. Dabei kannst du verschiedene Sorten
+                        kombinieren und auf unterschiedliche Farben achten.
+                    </p>
+
+                    <p>
+                        Beispiele sind Äpfel, Beeren, Karotten, Brokkoli,
+                        Paprika und Spinat.
+                    </p>
+
+                    <a href="#pyramide" class="pyramid-back" aria-label="Zurück zur Pyramide" title="Zurück zur Pyramide">↑</a>
+
+                </article>
+
+
+                <!-- 3. GETREIDE -->
+                <article class="food-group-card" id="grains">
+
+                    <span class="food-group-number">ENERGIE</span>
+
+                    <h3>Brot, Getreide und Beilagen</h3>
+
+                    <p>
+                        Getreideprodukte liefern deinem Körper Energie,
+                        insbesondere in Form von Kohlenhydraten.
+                        Vollkornprodukte enthalten zusätzlich viele
+                        Ballaststoffe und machen länger satt.
+                    </p>
+
+                    <p>
+                        Gute Beispiele sind Vollkornbrot, Haferflocken,
+                        Naturreis, Kartoffeln und Vollkornnudeln.
+                    </p>
+
+                    <p>
+                        Bevorzuge möglichst häufig Vollkornvarianten,
+                        da sie mehr Ballaststoffe und Nährstoffe enthalten.
+                    </p>
+
+                    <a href="#pyramide" class="pyramid-back" aria-label="Zurück zur Pyramide" title="Zurück zur Pyramide">↑</a>
+
+                </article>
+
+
+                <!-- 4. MILCHPRODUKTE -->
+                <article class="food-group-card" id="dairy">
+
+                    <span class="food-group-number">CALCIUM</span>
+
+                    <h3>Milch und Milchprodukte</h3>
+
+                    <p>
+                        Milchprodukte sind wichtige Lieferanten von
+                        Calcium und Protein. Calcium unterstützt den
+                        Aufbau und Erhalt deiner Knochen und Zähne.
+                    </p>
+
+                    <p>
+                        Dazu gehören beispielsweise Milch, Naturjoghurt,
+                        Quark und Käse.
+                    </p>
+
+                    <p>
+                        Wenn du keine Milchprodukte konsumierst,
+                        können calciumangereicherte pflanzliche Alternativen
+                        eine geeignete Ergänzung sein.
+                    </p>
+
+                    <a href="#pyramide" class="pyramid-back" aria-label="Zurück zur Pyramide" title="Zurück zur Pyramide">↑</a>
+
+                </article>
+
+
+                <!-- 5. NÜSSE UND SAATEN -->
+                <article class="food-group-card" id="nuts">
+
+                    <span class="food-group-number">GESUNDE FETTE</span>
+
+                    <h3>Nüsse und Saaten</h3>
+
+                    <p>
+                        Nüsse und Samen enthalten wertvolle ungesättigte
+                        Fettsäuren, pflanzliches Protein, Ballaststoffe
+                        und verschiedene Mineralstoffe.
+                    </p>
+
+                    <p>
+                        Besonders geeignet sind beispielsweise Mandeln,
+                        Walnüsse, Haselnüsse, Leinsamen und Chiasamen.
+                    </p>
+
+                    <p>
+                        Eine kleine Handvoll Nüsse kann eine gute Ergänzung
+                        zu deinem Frühstück oder als Snack sein.
+                    </p>
+
+                    <a href="#pyramide" class="pyramid-back" aria-label="Zurück zur Pyramide" title="Zurück zur Pyramide">↑</a>
+
+                </article>
+
+
+                <!-- 6. PROTEIN -->
+                <article class="food-group-card" id="protein">
+
+                    <span class="food-group-number">PROTEIN</span>
+
+                    <h3>Hülsenfrüchte, Fleisch, Fisch und Ei</h3>
+
+                    <p>
+                        Diese Lebensmittel liefern Protein, das dein Körper
+                        unter anderem für den Muskelaufbau, die Zellerneuerung
+                        und viele Stoffwechselprozesse benötigt.
+                    </p>
+
+                    <p>
+                        Zu den pflanzlichen Proteinquellen gehören Linsen,
+                        Bohnen, Kichererbsen und Erbsen. Tierische Quellen
+                        sind beispielsweise Fisch, Eier und Fleisch.
+                    </p>
+
+                    <p>
+                        Eine abwechslungsreiche Auswahl ist sinnvoll.
+                        Pflanzliche Proteinquellen sollten regelmäßig
+                        Bestandteil deiner Ernährung sein.
+                    </p>
+
+                    <a href="#pyramide" class="pyramid-back" aria-label="Zurück zur Pyramide" title="Zurück zur Pyramide">↑</a>
+
+                </article>
+
+
+                <!-- 7. ÖLE UND FETTE -->
+                <article class="food-group-card" id="fats">
+
+                    <span class="food-group-number">FETTE</span>
+
+                    <h3>Öle und Fette</h3>
+
+                    <p>
+                        Fette sind wichtig für deinen Körper. Sie liefern
+                        Energie und helfen bei der Aufnahme fettlöslicher
+                        Vitamine wie Vitamin A, D, E und K.
+                    </p>
+
+                    <p>
+                        Bevorzuge pflanzliche Öle wie Olivenöl oder
+                        Rapsöl. Sie enthalten wertvolle ungesättigte
+                        Fettsäuren.
+                    </p>
+
+                    <p>
+                        Auch hochwertige Fette aus Nüssen und Samen
+                        können eine sinnvolle Ergänzung sein.
+                    </p>
+
+                    <a href="#pyramide" class="pyramid-back" aria-label="Zurück zur Pyramide" title="Zurück zur Pyramide">↑</a>
+
+                </article>
+
+
+                <!-- 8. EXTRAS -->
+                <article class="food-group-card" id="extras">
+
+                    <span class="food-group-number">GENUSS</span>
+
+                    <h3>Extras</h3>
+
+                    <p>
+                        Süßigkeiten, salzige Snacks und zuckerreiche
+                        Getränke gehören zu den Extras. Sie liefern häufig
+                        viel Energie, aber vergleichsweise wenige
+                        wichtige Nährstoffe.
+                    </p>
+
+                    <p>
+                        Du musst nicht vollständig auf Schokolade,
+                        Chips oder andere Lieblingssnacks verzichten.
+                        Entscheidend ist ein bewusster und maßvoller Umgang.
+                    </p>
+
+                    <p>
+                        Eine ausgewogene Ernährung lässt auch Platz
+                        für Genuss.
+                    </p>
+
+                    <a href="#pyramide" class="pyramid-back" aria-label="Zurück zur Pyramide" title="Zurück zur Pyramide">↑</a>
+
+                </article>
+
+            </div>
+
+
+            <!-- ABSCHLUSS -->
+            <div class="pyramid-conclusion">
+
+                <span>DAS WICHTIGSTE</span>
+
+                <h3>Balance statt Perfektion.</h3>
+
+                <p>
+                    Eine gesunde Ernährung bedeutet nicht, auf alles
+                    verzichten zu müssen. Viel wichtiger ist eine
+                    abwechslungsreiche Auswahl und ein ausgewogenes
+                    Verhältnis zwischen den verschiedenen Lebensmitteln.
+                </p>
+
+            </div>
+
+
+            <a href="#top" class="to-top" aria-label="Zum Seitenanfang">
+                <span aria-hidden="true">↑</span>
+                NACH OBEN
+            </a>
+
+        </section>
+
+        <!-- =========================================
+             MAKRONAEHRSTOFFE
+        ========================================= -->
+        <section class="guide-section guide-section--sage" id="makronaehrstoffe">
+
+            <div class="myths-intro">
+
+                <h2>Die <span>Makronährstoffe</span></h2>
+
+                <p>
+                    Protein, Kohlenhydrate, Fette – das Dreamteam. Makronährstoffe liefern Energie und Baustoffe. Dein Körper braucht alle drei, nur die Mischung und die Qualität machen den Unterschied.
+                </p>
+
+            </div>
+
+            <div class="food-group-list">
+
+                <article class="food-group-card">
+
+                    <span class="food-group-number">4 KCAL PRO GRAMM</span>
+
+                    <h3>Protein (Eiweiß)</h3>
+
+                    <p>Baut und repariert Muskeln, Haut, Enzyme und Hormone und ist wichtig für die Immunabwehr.</p>
+                    <span class="guide-label">Quellen</span><p>Hülsenfrüchte, Tofu, Eier, Milchprodukte, Fisch, Fleisch, Nüsse, Haferflocken.</p>
+                    <span class="guide-label">Referenz</span><p>Ca. 0,8 g pro kg Körpergewicht (DGE). Pflanzlich kombinieren (z. B. Linsen + Reis) deckt alle essenziellen Aminosäuren über den Tag.</p>
+
+                </article>
+
+                <article class="food-group-card">
+
+                    <span class="food-group-number">4 KCAL PRO GRAMM</span>
+
+                    <h3>Kohlenhydrate</h3>
+
+                    <p>Hauptenergielieferant für Gehirn und Muskeln.</p>
+                    <span class="guide-label">Einfache</span><p>Zucker, Weißmehl: schneller Blutzuckeranstieg, kurze Sättigung.</p>
+                    <span class="guide-label">Komplexe</span><p>Vollkorn, Hülsenfrüchte, Kartoffeln: langsamer, mit Ballaststoffen und Vitaminen.</p>
+                    <span class="guide-label">Richtwert</span><p>Über 50 % der Energie, vorwiegend aus Vollkorn.</p>
+
+                </article>
+
+                <article class="food-group-card">
+
+                    <span class="food-group-number">9 KCAL PRO GRAMM</span>
+
+                    <h3>Fette</h3>
+
+                    <p>Energiespeicher, Baustoff der Zellen und Träger der Vitamine A, D, E und K.</p>
+                    <span class="guide-label">Bevorzugen</span><p>Ungesättigte Fette aus Raps- und Olivenöl, Nüssen, Avocado, fettem Fisch.</p>
+                    <span class="guide-label">Begrenzen</span><p>Gesättigte Fette (Wurst, fetter Käse, Palm- und Kokosfett).</p>
+                    <span class="guide-label">Richtwert</span><p>Etwa 30 % der Energie.</p>
+
+                </article>
+
+                <article class="food-group-card">
+
+                    <span class="food-group-number">FAUSTREGEL</span>
+
+                    <h3>Der Faustregel-Teller</h3>
+
+                    <p>Etwa die Hälfte Gemüse und Obst, je ein Viertel Vollkorn und Eiweißquelle – plus etwas gesundes Öl.</p>
+                    <div class="guide-split" role="img" aria-label="Teller: etwa die Hälfte Gemüse und Obst, je ein Viertel Vollkorn und Eiweißquelle">
+                        <span class="split-veg" style="--w: 50%">Gemüse &amp; Obst</span>
+                        <span class="split-grain" style="--w: 25%">Vollkorn</span>
+                        <span class="split-protein" style="--w: 25%">Eiweiß</span>
+                    </div>
+
+                </article>
+
+                <article class="food-group-card guide-wide">
+
+                    <span class="food-group-number">ENERGIE</span>
+
+                    <h3>Energie pro Gramm</h3>
+
+                    <ul class="guide-bars">
+                        <li>
+                            <span class="guide-bar-label">Fett</span>
+                            <span class="guide-bar-track"><span class="guide-bar-fill is-warn" style="--w: 100%"></span></span>
+                            <span class="guide-bar-value">9 kcal</span>
+                        </li>
+                        <li>
+                            <span class="guide-bar-label">Alkohol</span>
+                            <span class="guide-bar-track"><span class="guide-bar-fill is-mid" style="--w: 78%"></span></span>
+                            <span class="guide-bar-value">7 kcal</span>
+                        </li>
+                        <li>
+                            <span class="guide-bar-label">Protein</span>
+                            <span class="guide-bar-track"><span class="guide-bar-fill" style="--w: 44%"></span></span>
+                            <span class="guide-bar-value">4 kcal</span>
+                        </li>
+                        <li>
+                            <span class="guide-bar-label">Kohlenhydrate</span>
+                            <span class="guide-bar-track"><span class="guide-bar-fill" style="--w: 44%"></span></span>
+                            <span class="guide-bar-value">4 kcal</span>
+                        </li>
+                        <li>
+                            <span class="guide-bar-label">Ballaststoffe</span>
+                            <span class="guide-bar-track"><span class="guide-bar-fill" style="--w: 22%"></span></span>
+                            <span class="guide-bar-value">2 kcal</span>
+                        </li>
+                    </ul>
+                    <p class="guide-note">Fett ist sehr energiedicht: Kleine Mengen Öl oder Nüsse zählen deutlich mehr als gleich viel Gemüse.</p>
+
+                </article>
+
+            </div>
+
+            <div class="myths-conclusion">
+
+                <span>WARUM ALLE DREI?</span>
+
+                <h3>Das Gesamtbild zählt.</h3>
+
+                <p>
+                    Eiweiß baut auf, Kohlenhydrate liefern Energie, Fett transportiert Vitamine und schützt Zellen. Wer eines komplett streicht, riskiert Müdigkeit und Nährstofflücken. Entscheidend sind Qualität und Gesamtbild – nicht einzelne Lebensmittel.
+                </p>
+
+            </div>
+
+
+            <a href="#top" class="to-top" aria-label="Zum Seitenanfang">
+                <span aria-hidden="true">↑</span>
+                NACH OBEN
+            </a>
+
+        </section>
+
+        <!-- =========================================
+             WASSER
+        ========================================= -->
+        <section class="guide-section" id="wasser">
+
+            <div class="myths-intro">
+
+                <h2>Wasser <span>&amp; Flüssigkeit</span></h2>
+
+                <p>
+                    Der Körper besteht zu etwa 60 % aus Wasser. Schon leichter Mangel kann müde machen und die Konzentration drücken.
+                </p>
+
+            </div>
+
+            <div class="food-group-list">
+
+                <article class="food-group-card">
+
+                    <span class="food-group-number">WARUM</span>
+
+                    <h3>Warum Wasser so wichtig ist</h3>
+
+                    <ul class="guide-list">
+                        <li>Transportiert Nährstoffe und Abfallstoffe.</li>
+                        <li>Reguliert die Körpertemperatur.</li>
+                        <li>Hält Kreislauf, Gehirn und Muskeln leistungsfähig.</li>
+                        <li>Etwa die Hälfte der Flüssigkeit kommt aus Getränken, der Rest aus Essen und Stoffwechsel.</li>
+                    </ul>
+
+                </article>
+
+                <article class="food-group-card">
+
+                    <span class="food-group-number">MENGE</span>
+
+                    <h3>Wie viel trinken?</h3>
+
+                    <ul class="guide-list">
+                        <li>DGE: rund 1,5 Liter Getränke pro Tag als Richtwert.</li>
+                        <li>Mehr bei Hitze, Sport, Fieber, Durchfall.</li>
+                        <li>Kaffee und Tee zählen mit, in Maßen.</li>
+                        <li>Koffein: laut EFSA bis ca. 400 mg pro Tag für gesunde Erwachsene unbedenklich (etwa 4 Tassen Kaffee). Spät am Tag eher weglassen.</li>
+                    </ul>
+
+                </article>
+
+                <article class="food-group-card guide-wide">
+
+                    <span class="food-group-number">VERGLEICH</span>
+
+                    <h3>Getränke im Vergleich</h3>
+
+                    <ul class="guide-bars">
+                        <li>
+                            <span class="guide-bar-label">Wasser</span>
+                            <span class="guide-bar-track"><span class="guide-bar-fill" style="--w: 0%"></span></span>
+                            <span class="guide-bar-value">0 g</span>
+                        </li>
+                        <li>
+                            <span class="guide-bar-label">Ungesüßter Tee</span>
+                            <span class="guide-bar-track"><span class="guide-bar-fill" style="--w: 0%"></span></span>
+                            <span class="guide-bar-value">0 g</span>
+                        </li>
+                        <li>
+                            <span class="guide-bar-label">Apfelschorle 1:1</span>
+                            <span class="guide-bar-track"><span class="guide-bar-fill is-mid" style="--w: 44%"></span></span>
+                            <span class="guide-bar-value">ca. 12 g</span>
+                        </li>
+                        <li>
+                            <span class="guide-bar-label">Apfelsaft</span>
+                            <span class="guide-bar-track"><span class="guide-bar-fill is-warn" style="--w: 93%"></span></span>
+                            <span class="guide-bar-value">ca. 25 g</span>
+                        </li>
+                        <li>
+                            <span class="guide-bar-label">Cola</span>
+                            <span class="guide-bar-track"><span class="guide-bar-fill is-warn" style="--w: 96%"></span></span>
+                            <span class="guide-bar-value">ca. 26 g</span>
+                        </li>
+                        <li>
+                            <span class="guide-bar-label">Energy-Drink</span>
+                            <span class="guide-bar-track"><span class="guide-bar-fill is-warn" style="--w: 100%"></span></span>
+                            <span class="guide-bar-value">ca. 27 g + Koffein</span>
+                        </li>
+                    </ul>
+                    <p class="guide-note">Zucker in 250 ml – ein Würfel Zucker entspricht ca. 3 g. Die WHO empfiehlt, freie Zucker auf unter 10 % der Energiezufuhr zu begrenzen (bei 2.000 kcal etwa 50 g, besser weniger). Ein einziges Glas Cola nutzt davon schon etwa die Hälfte. Energy-Drinks enthalten oft rund 32 mg Koffein pro 100 ml, also etwa 80 mg pro 250-ml-Dose.</p>
+
+                </article>
+
+                <article class="food-group-card guide-wide">
+
+                    <span class="food-group-number">UNI-ALLTAG</span>
+
+                    <h3>Mehr trinken im Uni-Alltag</h3>
+
+                    <ul class="guide-list">
+                        <li>Flasche zu jeder Vorlesung mitnehmen.</li>
+                        <li>Zu jeder Mahlzeit ein Glas.</li>
+                        <li>Wasser mit Zitrone, Gurke oder Minze aufpeppen.</li>
+                        <li>Trink-Erinnerung im Handy setzen.</li>
+                    </ul>
+
+                </article>
+
+            </div>
+
+
+            <a href="#top" class="to-top" aria-label="Zum Seitenanfang">
+                <span aria-hidden="true">↑</span>
+                NACH OBEN
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= FOOTER (wie Startseite) ================= -->
+    <footer class="footer">
+
+        <div class="footer-top">
+            <a href="index.html" class="footer-logo">
+                <img src="Bilder/favicon.png" alt="" class="footer-logo-icon">
+                <span class="footer-logo-text">Uni<span>Bite.</span></span>
+            </a>
+        </div>
+
+        <div class="footer-bottom">
+            <span>© <span id="year">2026</span> UNIBITE</span>
+            <div>
+                <a href="#top">Zurück nach oben</a>
+            </div>
+        </div>
+
+    </footer>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+    <script src="nav.js"></script>
+    <script src="scroll.js"></script>
+
+</body>
+</html>

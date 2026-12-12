@@ -1,0 +1,4792 @@
+/* =====================================================================
+   UNIBITE – STYLESHEET (global.css)
+   ---------------------------------------------------------------------
+   Eine CSS-Datei für alle Seiten:
+   index.html · nutrition.html (+ ernaehrungsgrundlagen.html,
+   naehrstoffe.html, ernaehrung-gesundheit.html) · studentenleben.html ·
+   rezepte.html (+ fruehstueck.html, mittagessen.html, abendessen.html,
+   snacks.html) · rezept.html · calculator.html
+
+   INHALT
+   1.  Design-Tokens        Farben, Schriften, Raster, Abstände, Radien
+   2.  Layout-Raster        12-Spalten-Grid (Basisspalte + Vielfache)
+   3.  Basis & Reset        Text, Bilder, Listen, Tabellen, Formulare
+   4.  Bausteine            wiederverwendete Elemente (Labels, Titel,
+                            Buttons, Pfeile, Bildkarten, Hover)
+   5.  Navigation           alle Seiten, Dropdowns „Ernährungsberater“ + „Rezepte“
+   6.  Footer               alle Seiten
+   7.  Unterseiten-Rahmen   Seitenthemen, schwebende Blöcke, Titel,
+                            Seitenkopf mit Inhaltsverzeichnis
+   8.  STARTSEITE           index.html
+   9.  REZEPTE              rezepte.html + Mahlzeit-Seiten + rezept.html
+   10. ERNÄHRUNGSBERATER    nutrition.html + drei Unterseiten,
+                            Karten-Bausteine (auch für studentenleben.html)
+   11. GESUNDHEITSRECHNER   calculator.html
+   12. Animationen          Keyframes + Scroll-Effekte
+   13. Media Queries        Desktop · Tablet · Smartphone · Reduced Motion
+===================================================================== */
+
+
+/* =====================================================================
+   1. DESIGN-TOKENS
+   Hier stehen die zentralen Werte der Website: Farbpalette, Schriften,
+   Layout-Raster (Spalten + Abstände zwischen den Boxen) und Radien.
+   Ändert man einen Wert hier, ändert er sich auf allen Seiten.
+   Feinabstimmungen einzelner Bausteine (z. B. Innenabstände einer
+   Karte) stehen direkt beim jeweiligen Baustein.
+===================================================================== */
+
+:root {
+    /* ---------- 1.1 Grundfarben ---------- */
+    --cream: #f4f0e7;
+    --white: #fbf9f3;
+    --sage: #aab59b;
+    --green: #26382e;
+    --deep: #19251f;
+    --ink: #26342b;
+    --muted: #6d756a;
+    --olive: #59664c;
+    --moss: #344438;
+    --card-green: #d6ddcf;
+
+    /* ---------- 1.2 Akzentfarben ---------- */
+    --citrus: #f29b30;                        /* nur „Bite“ im Startseiten-Hero, passend zur Orange im Bild */
+    --yellow: #e5d8b6;
+    --lavender: #d7d7c9;
+    --rose-deep: #a8646f;
+    --error: #a2533c;
+
+    /* Ampel der Ernährungspyramide */
+    --level-green: #7f9470;
+    --level-yellow: #c9b36a;
+    --level-red: #c0806f;
+
+    /* BMI-Skala */
+    --bmi-under: #a9bccb;
+    --bmi-normal: #9fb08f;
+    --bmi-over: #d9c27e;
+    --bmi-obese: #cf9180;
+
+    /* Nutri-Score (offizielle Farben bleiben bewusst erhalten) */
+    --ns-a: #237a00;
+    --ns-b: #91c51c;
+    --ns-c: #ffcc00;
+    --ns-d: #ff6900;
+    --ns-e: #f00000;
+
+    /* Linien */
+    --line-light: rgba(244, 240, 231, 0.2);   /* auf dunklem Grund */
+    --line-dark: rgba(38, 56, 46, 0.15);      /* auf hellem Grund */
+
+    /* ---------- 1.3 Schriften ---------- */
+    --font-heading: 'Oswald', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+
+    /* ---------- 1.4 Abstandsstufen (Basis 8px) ----------
+       Daraus werden u. a. die Rasterabstände (1.5) gebildet. */
+    --space: 8px;
+    --space-1: var(--space);                  /*  8px */
+    --space-2: calc(var(--space) * 2);        /* 16px */
+    --space-3: calc(var(--space) * 3);        /* 24px */
+    --space-4: calc(var(--space) * 4);        /* 32px */
+
+    /* ---------- 1.5 Layout-Raster ---------- */
+    --grid-columns: 12;                       /* Anzahl Basisspalten */
+    --gutter: var(--space-3);                 /* Abstand zwischen Boxen: 24px */
+    --gutter-wide: calc(var(--gutter) * 2);   /* doppelter Abstand: 48px */
+    --container: 1240px;                      /* maximale Seitenbreite */
+    --content: 1100px;                        /* maximale Inhaltsbreite */
+    --frame: 18px;                            /* Rand um schwebende Blöcke */
+    --card-inset: clamp(20px, 2.5vw, 48px);       /* Seitenabstand der Karten auf der Startseite */
+    --block-gap: var(--space-4);              /* Abstand zwischen Blöcken */
+
+    /* Kleinste Spalte (Basisspalte) = 1/12 der Inhaltsbreite.
+       Das Grid berechnet sie automatisch (1fr, Abschnitt 2).
+       --col zeigt zur Veranschaulichung ihre Breite bei voller
+       Inhaltsbreite: (1100px − 11 × 24px) / 12 ≈ 69,7px.
+       Größere Spalten sind Vielfache davon (span 2, 3, 4, 6 …). */
+    --col: calc((var(--content) - (var(--grid-columns) - 1) * var(--gutter)) / var(--grid-columns));
+
+    /* ---------- 1.6 Radien ---------- */
+    --radius-panel: 35px;
+    --radius-card: 22px;
+    --radius-small: 14px;
+    --radius-pill: 40px;
+
+    /* ---------- 1.7 Seitenthema (Unterseiten) ----------
+       Standardwerte – einzelne Seiten überschreiben sie (Abschnitt 7.1). */
+    --accent: var(--green);     /* kleine Überschriften (Eyebrows) */
+    --highlight: var(--sage);   /* farbiges Wort in großen Titeln */
+    --title: var(--deep);       /* Farbe der großen Titel */
+    --text-sub: var(--muted);   /* Einleitungstexte */
+}
+
+
+/* =====================================================================
+   2. LAYOUT-RASTER (12 SPALTEN)
+   ---------------------------------------------------------------------
+   Kleinste Einheit = 1 Basisspalte (1/12 der Breite).
+   Größere Spalten sind Vielfache davon:
+     span 3  = 1/4    → 4 Boxen pro Reihe
+     span 4  = 1/3    → 3 Boxen pro Reihe
+     span 6  = 1/2    → 2 Boxen pro Reihe
+     span 12 = ganze Breite
+   Der Abstand zwischen allen Boxen ist immer var(--gutter)
+   (24px · ab 1440px 32px · Smartphone 16px, siehe Abschnitt 13).
+   Einige Bereiche nutzen den doppelten Abstand var(--gutter-wide).
+===================================================================== */
+
+/* ---------- 2.1 Raster-Container ----------
+   Alle Bereiche der Website, die das 12-Spalten-Raster benutzen. */
+
+.goal-grid,
+.page-steps,
+.goal-options,
+.macro-grid,
+.calc-input-grid,
+.calc-layout,
+.food-group-list,
+.myths-facts-layout,
+.news-layout,
+.kcal-output,
+.recipe-grid,
+.recipe-detail-top,
+.recipe-detail-body {
+    display: grid;
+    grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+    gap: var(--gutter);
+}
+
+/* Bereiche mit doppeltem Spaltenabstand */
+.myths-facts-layout,
+.news-layout,
+.kcal-output,
+.recipe-detail-top {
+    column-gap: var(--gutter-wide);
+}
+
+/* ---------- 2.2 Spaltenbreiten (Vielfache der Basisspalte) ---------- */
+
+/* 4 Boxen pro Reihe */
+.recipe-grid > * {
+    grid-column: span 3;
+}
+
+/* 3 Boxen pro Reihe */
+.goal-grid > *,
+.page-steps > *,
+.macro-grid > *,
+.calc-input-grid > * {
+    grid-column: span 4;
+}
+
+/* schmale Spalte (5/12) */
+.news-layout > :last-child,
+.kcal-output > :first-child,
+.recipe-detail-top > :first-child,
+.recipe-detail-body > :first-child {
+    grid-column: span 5;
+}
+
+/* 2 Boxen pro Reihe */
+.goal-options > *,
+.calc-layout > *,
+.food-group-list > *,
+.myths-facts-layout > * {
+    grid-column: span 6;
+}
+
+/* breite Spalte (7/12) */
+.news-layout > :first-child,
+.kcal-output > :last-child,
+.recipe-detail-top > :last-child,
+.recipe-detail-body > :last-child {
+    grid-column: span 7;
+}
+
+
+/* =====================================================================
+   3. BASIS & RESET
+===================================================================== */
+
+/* ---------- 3.1 Reset ---------- */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+}
+
+body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+}
+
+section {
+    position: relative;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* ---------- 3.2 Text & Links ---------- */
+
+p {
+    line-height: 1.7;                         /* Grundwert für Fließtext */
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* lange deutsche Wörter in Überschriften trennen statt aus der Box laufen
+   (z. B. „Ernährungsgrundlagen“); greift nur, wenn das Wort nicht passt */
+h1,
+h2,
+h3,
+h4 {
+    overflow-wrap: break-word;
+    hyphens: auto;
+}
+
+/* ---------- 3.3 Bilder ---------- */
+
+img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ---------- 3.4 Listen ohne Aufzählungszeichen ---------- */
+
+.page-steps,
+.bmi-legend,
+.kcal-facts,
+.ingredient-list,
+.step-list {
+    list-style: none;
+}
+
+/* ---------- 3.5 Tabellen ----------
+   Grundwerte für alle Tabellen (Vitamine auf rezept.html, Abschnitt 9.5) */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+th,
+td {
+    padding: var(--space-2) var(--space-3);
+    text-align: left;
+    border-bottom: 1px solid var(--line-dark);
+}
+
+th {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+tbody tr:hover {
+    background: rgba(170, 181, 155, 0.15);
+}
+
+/* ---------- 3.6 Formulare (Grundwerte) ----------
+   Feinere Gestaltung: Gesundheitsrechner, Abschnitt 11.3 */
+
+input,
+select,
+textarea,
+button {
+    font: inherit;
+    color: inherit;
+}
+
+fieldset {
+    min-width: 0;
+    border: none;
+}
+
+
+/* =====================================================================
+   4. BAUSTEINE (werden auf mehreren Seiten verwendet)
+===================================================================== */
+
+/* ---------- 4.1 Kleine Labels (Eyebrows) ---------- */
+
+.eyebrow,
+.hero-tag,
+.goal-heading span,
+.goal-small,
+.news-ticker-label,
+.news-tag,
+.news-source,
+.news-footer,
+.recipe-card-meal,
+.page-step-number,
+.macro-card small,
+.category-overlay > span:first-child {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+/* etwas größere Labels in Karten */
+.answer-label,
+.card-index,
+.food-group-number,
+.recipe-group-count {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.eyebrow {
+    display: block;
+    color: var(--muted);
+}
+
+/* ---------- 4.2 Überschriften in Oswald ----------
+   Grundgewicht 600; Ausnahmen (700 / 500) setzen Schrift und Gewicht
+   direkt in ihrer eigenen Regel. */
+
+.intro h2,
+.feature-heading h2,
+.feature-card h3,
+.planner-intro h2,
+.goal-card h3,
+.recipes-header h2,
+.category-overlay h3,
+.news-intro h2,
+.news-feature h3,
+.news-item-number,
+.recipe-intro h1,
+.recipe-group-head h2,
+.recipe-detail-info h1,
+.nutrition-tiles strong,
+.recipe-vitamins h2,
+.recipe-section h2,
+.step-list li::before,
+.recipe-not-found h1,
+.pyramid-intro h2,
+.food-group-heading h2,
+.food-group-card h3,
+.microbiome-card h4,
+.microbiome-text h3,
+.nutri-score-intro h2,
+.nutri-score-explanation h3,
+.myths-intro h2,
+.column-heading h3,
+.pyramid-conclusion h3,
+.myths-conclusion h3,
+.page-heading h1,
+.calc-section-head h2,
+.page-steps strong,
+.calc-card-title,
+.bmi-value,
+.goal-option strong,
+.kcal-ring-inner strong,
+.macro-card strong {
+    font-family: var(--font-heading);
+    font-weight: 600;
+}
+
+/* ---------- 4.3 Pill-Buttons ---------- */
+
+.hero-link,
+.planner-cta,
+.news-link,
+.calc-button {
+    display: inline-flex;
+    align-items: center;
+    border-radius: var(--radius-pill);
+    font-weight: 800;
+    letter-spacing: 1px;
+    transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease, gap 0.3s ease;
+}
+
+/* helle Variante */
+.planner-cta,
+.news-link {
+    background: var(--cream);
+    color: var(--deep);
+}
+
+.planner-cta:hover,
+.news-feature:hover .news-link {
+    background: var(--sage);
+}
+
+/* ---------- 4.4 Runde Pfeil-Buttons ---------- */
+
+.goal-arrow,
+.recipe-card-arrow,
+.goal-option-icon {
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--cream);
+    color: var(--deep);
+    transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.recipe-card:hover .recipe-card-arrow,
+.goal-card:hover .goal-arrow {
+    background: var(--sage);
+    transform: rotate(45deg);
+}
+
+/* ---------- 4.5 Bildkarten mit dunklem Verlauf ----------
+   Zielkarten (Startseite), Hauptartikel (News) */
+
+.goal-card,
+.news-feature {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+/* Bild füllt die ganze Karte */
+.goal-card img,
+.news-feature-image {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    transition: transform 0.7s ease;
+}
+
+.goal-card:hover img,
+.news-feature:hover .news-feature-image {
+    transform: scale(1.06);
+}
+
+/* Verlauf über dem Bild, damit der Text lesbar bleibt */
+.goal-card::after,
+.news-feature::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+}
+
+/* ---------- 4.6 Hover: Karten heben sich an ---------- */
+
+.goal-card:hover,
+.news-feature:hover,
+.recipe-card:hover,
+.food-group-card:hover,
+.knowledge-card:hover,
+.page-steps a:hover,
+.goal-option:hover .goal-option-inner,
+.goal-option input:checked + .goal-option-inner {
+    transform: translateY(-6px);
+}
+
+
+/* =====================================================================
+   5. NAVIGATION (alle Seiten)
+   Startseite:  <nav class="navbar">              Glas über dem Hero
+   Unterseiten: <nav class="navbar subpage-nav">  dunkelgrünes Glas
+===================================================================== */
+
+.navbar {
+    position: absolute;
+    top: var(--space-4);
+    left: 5%;
+    right: 5%;
+    z-index: 20;
+
+    /* 3 Spalten: Logo links · Links mittig · rechts leer (hält die Links mittig) */
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: var(--space-2) 26px;
+
+    background: rgba(244, 240, 231, 0.18);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 50px;
+    color: white;
+
+    transition:
+        background 0.4s ease,
+        backdrop-filter 0.4s ease,
+        box-shadow 0.4s ease,
+        padding 0.4s ease;
+}
+
+.logo {
+    justify-self: start;
+    display: inline-flex;                     /* Schriftzug + Bildmarke nebeneinander */
+    align-items: center;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+}
+
+/* Bildmarke direkt nach „UniBite.“ – wie im Footer */
+.logo-icon {
+    width: auto;
+    height: 1em;                              /* wächst mit der Schriftgröße */
+    margin-left: 2px;
+    object-fit: contain;
+}
+
+/* „Uni“ weiß, „Bite.“ grün – in Navigation und Footer */
+.logo span,
+.footer-logo-text span {
+    color: var(--sage);
+}
+
+.nav-links {
+    grid-column: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 35px;
+}
+
+.nav-links a {
+    font-size: 15px;
+    font-weight: 600;
+    transition: opacity 0.3s ease, color 0.3s ease;
+}
+
+.nav-links a:hover {
+    opacity: 0.6;
+}
+
+/* ---------- 5.1 Navigation auf Unterseiten ---------- */
+
+.navbar.subpage-nav {
+    position: fixed;
+    background: rgba(38, 56, 46, 0.88);
+    border-color: rgba(244, 240, 231, 0.14);
+    box-shadow: 0 8px 25px rgba(25, 37, 31, 0.12);
+    color: var(--white);
+}
+
+.navbar.subpage-nav .nav-links a:hover,
+.nav-links a.active {
+    color: var(--sage);
+    opacity: 1;
+}
+
+/* ---------- 5.2 Beim Scrollen (Klasse kommt per JavaScript) ---------- */
+
+.navbar.scrolled {
+    position: fixed;
+    top: 15px;
+    background: rgba(25, 37, 31, 0.92);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.13);
+    border-color: rgba(255, 255, 255, 0.12);
+}
+
+/* ---------- 5.3 Mobiler Menübutton (sichtbar bis 900px, Abschnitt 13.3) ---------- */
+
+.menu-toggle {
+    display: none;
+    width: 38px;
+    height: 38px;
+    padding: 9px;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.menu-toggle span {
+    display: block;
+    height: 2px;
+    width: 100%;
+    margin: 5px 0;
+    background: white;
+    transition: transform 0.3s ease;
+}
+
+.menu-toggle[aria-expanded="true"] span:first-child {
+    transform: translateY(3.5px) rotate(45deg);
+}
+
+.menu-toggle[aria-expanded="true"] span:last-child {
+    transform: translateY(-3.5px) rotate(-45deg);
+}
+
+
+/* ---------- 5.4 Dropdowns „Ernährungsberater“ + „Rezepte“ ----------
+   Aufbau im HTML: .nav-dropdown > Link + .nav-dropdown-menu
+   mit Gruppen (Titel, kurzer Text, Unterpunkte).
+   Ernährungsberater: 3 Gruppen · Rezepte (.nav-dropdown--rezepte): 4 Gruppen.
+   Öffnet bei Hover und bei Tastatur-Fokus (:focus-within),
+   dafür ist kein JavaScript nötig. Das Panel wird unter der
+   ganzen Navigation zentriert, damit es nie aus dem Bild ragt.
+   Tablet + Menü zum Aufklappen: Abschnitt 13.2 / 13.3. */
+
+.nav-dropdown {
+    --dropdown-cols: 3;                       /* Gruppen nebeneinander */
+}
+
+.nav-dropdown--rezepte {
+    --dropdown-cols: 4;
+}
+
+/* Link + Pfeil bleiben in einer Zeile */
+.nav-dropdown-toggle {
+    white-space: nowrap;
+}
+
+/* kleiner Pfeil neben dem Link */
+.nav-dropdown-toggle span {
+    display: inline-block;
+    margin-left: 4px;
+    font-size: 11px;
+    transition: transform 0.3s ease;
+}
+
+.nav-dropdown:hover .nav-dropdown-toggle span,
+.nav-dropdown:focus-within .nav-dropdown-toggle span {
+    transform: rotate(180deg);
+}
+
+/* Panel unter der Navigation – gleiches dunkelgrünes Glas.
+   Bezugspunkt ist die .navbar (position: absolute/fixed). */
+.nav-dropdown-menu {
+    position: absolute;
+    top: calc(100% + 12px);
+    left: 50%;
+    z-index: 30;
+
+    display: grid;
+    grid-template-columns: repeat(var(--dropdown-cols), minmax(0, 230px));
+    gap: var(--space-1);
+    width: max-content;
+    max-width: 100%;
+    padding: var(--space-2);
+
+    background: rgba(25, 37, 31, 0.86);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(244, 240, 231, 0.14);
+    border-radius: var(--radius-card);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+    color: var(--white);
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, 8px);
+    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+}
+
+/* unsichtbare Brücke, damit das Menü beim Runterfahren mit der Maus offen bleibt */
+.nav-dropdown-menu::before {
+    content: "";
+    position: absolute;
+    top: -40px;
+    left: 0;
+    right: 0;
+    height: 40px;
+}
+
+.nav-dropdown:hover .nav-dropdown-menu,
+.nav-dropdown:focus-within .nav-dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+}
+
+/* eine Gruppe = eine Unterseite */
+.nav-dropdown-group {
+    padding: 20px 22px 22px;
+    border-radius: var(--radius-small);
+    transition: background 0.25s ease;
+}
+
+.nav-dropdown-group:hover {
+    background: rgba(244, 240, 231, 0.06);
+}
+
+.nav-dropdown-menu .nav-dropdown-title {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.1;
+    color: var(--white);
+}
+
+.nav-dropdown-title span {
+    display: block;
+    margin-bottom: 8px;
+    font-family: var(--font-body);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: var(--sage);
+}
+
+.nav-dropdown-group p {
+    margin: 6px 0 14px;
+    font-size: 12px;
+    line-height: 1.5;
+    color: rgba(244, 240, 231, 0.6);
+}
+
+.nav-dropdown-group ul {
+    display: grid;
+    gap: 9px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line-light);
+    list-style: none;
+}
+
+.nav-dropdown-menu li a {
+    font-size: 14px;
+    font-weight: 500;
+    color: rgba(244, 240, 231, 0.85);
+}
+
+.nav-dropdown-menu a:hover,
+.nav-dropdown-menu a[aria-current="page"] {
+    color: var(--sage);
+    opacity: 1;
+}
+
+
+/* =====================================================================
+   6. FOOTER (gleich auf allen Seiten)
+===================================================================== */
+
+.footer {
+    background: var(--deep);
+    color: var(--cream);
+    padding: 65px 8% 30px;
+    margin: 0 var(--frame) var(--frame);
+    border-radius: var(--radius-panel);
+}
+
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-3);
+    padding-bottom: 60px;
+}
+
+/* Footer-Logo: Schriftzug + Bildmarke rechts daneben */
+.footer-logo {
+    display: inline-flex;
+    flex-direction: row-reverse;              /* Bild steht im HTML vorne, wird rechts angezeigt */
+    align-items: center;
+    gap: var(--space-1);
+    font-size: clamp(65px, 10vw, 130px);
+    font-weight: 800;
+    letter-spacing: -8px;
+}
+
+.footer-logo-icon {
+    width: auto;
+    height: 0.9em;                            /* wächst mit der Schriftgröße */
+    object-fit: contain;
+}
+
+/* Slogan rechts im Footer */
+.footer-top > span {
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 25px;
+    border-top: 1px solid var(--line-light);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.footer-bottom div {
+    display: flex;
+    gap: 25px;
+}
+
+
+/* =====================================================================
+   7. UNTERSEITEN-RAHMEN
+   Gemeinsame Bausteine für nutrition.html, rezepte.html, calculator.html
+===================================================================== */
+
+/* ---------- 7.1 Seitenthemen ---------- */
+
+/* Ernährungsberater, Studentenleben + Rechner: beiger Seitenhintergrund.
+   --hero-image = Bild im Seitenkopf (Abschnitt 7.5) – hier austauschen:
+   Ernährungsberater hier, Rechner und Studentenleben direkt darunter,
+   Mahlzeit-Seiten in Abschnitt 9.6 */
+.nutrition-body {
+    --hero-image: url("Bilder/avokado.jpg");
+
+    padding-top: var(--frame);
+    background: var(--cream);
+    color: var(--ink);
+}
+
+/* Rechner: eigene Highlight-Farbe + eigenes Bild im Seitenkopf */
+.calc-body {
+    --highlight: var(--olive);
+    --hero-image: url("Bilder/mandarine.png");
+}
+
+/* Studentenleben: eigenes Bild im Seitenkopf */
+.student-body {
+    --hero-image: url("Bilder/salat.jpg");
+}
+
+/* ---------- 7.2 Schwebende Blöcke ---------- */
+
+.food-pyramid-section,
+.nutri-score-section,
+.myths-section,
+.guide-section,
+.page-hero,
+.calc-section {
+    border-radius: var(--radius-panel);
+}
+
+/* Ernährungsberater: schmalere Spalte, der beige Hintergrund bleibt sichtbar */
+.food-pyramid-section,
+.nutri-score-section,
+.myths-section,
+.guide-section {
+    width: min(var(--container), 100% - 2 * var(--frame));
+    margin: 0 auto var(--block-gap);
+}
+
+/* Seitenkopf + Rechner: volle Breite mit Rand */
+.page-hero,
+.calc-section {
+    margin: 0 var(--frame) var(--block-gap);
+}
+
+/* Inhaltsbereiche */
+.food-pyramid-section,
+.nutri-score-section,
+.myths-section,
+.guide-section,
+.calc-section {
+    padding: 110px 8% 120px;
+}
+
+/* Inhaltsbreite */
+.pyramid-intro,
+.food-group-heading,
+.food-group-list,
+.nutri-score-intro,
+.myths-intro,
+.myths-facts-layout,
+.page-heading,
+.calc-section-head,
+.page-steps,
+.calc-layout,
+.goal-options,
+.kcal-output,
+.calc-empty-dark,
+.calc-disclaimer {
+    max-width: var(--content);
+    margin-inline: auto;
+}
+
+/* ---------- 7.3 Überschriften & Einleitungstexte ---------- */
+
+/* Kleine Überschrift über dem Titel */
+.page-heading .eyebrow,
+.calc-section-head .eyebrow {
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: var(--accent);
+    margin-bottom: 22px;
+}
+
+/* Seitentitel (h1) */
+.page-heading h1,
+.recipe-intro h1 {
+    font-size: clamp(56px, 9vw, 120px);
+    line-height: 0.92;
+    letter-spacing: -2px;
+    color: var(--title);
+    margin-bottom: 26px;
+}
+
+/* Bereichstitel (h2) */
+.pyramid-intro h2,
+.nutri-score-intro h2,
+.myths-intro h2,
+.calc-section-head h2 {
+    font-size: clamp(50px, 7vw, 100px);
+    line-height: 0.95;
+    letter-spacing: -2px;
+    color: var(--title);
+    margin-bottom: 26px;
+}
+
+/* Zwischentitel (kleiner, z. B. „Die Lebensmittelgruppen“) */
+.food-group-heading h2 {
+    font-size: clamp(36px, 4.5vw, 60px);
+    line-height: 1;
+    letter-spacing: -1px;
+    color: var(--title);
+    margin-bottom: 20px;
+}
+
+/* Farbiges Wort im Titel */
+.page-heading h1 span,
+.recipe-intro h1 span,
+.pyramid-intro h2 span,
+.nutri-score-intro h2 span,
+.myths-intro h2 span,
+.calc-section-head h2 span,
+.microbiome-text h3 span {
+    color: var(--highlight);
+}
+
+/* Einleitungstext */
+.pyramid-intro p,
+.food-group-heading p,
+.nutri-score-intro p,
+.myths-intro p,
+.page-heading p,
+.calc-section-head p,
+.recipe-intro p {
+    max-width: 600px;
+    font-size: 18px;
+    line-height: 1.8;
+    color: var(--text-sub);
+}
+
+/* Ernährungsberater: Titel + Einleitung zentriert */
+.pyramid-intro,
+.food-group-heading,
+.nutri-score-intro,
+.myths-intro {
+    text-align: center;
+}
+
+.pyramid-intro p,
+.food-group-heading p,
+.nutri-score-intro p,
+.myths-intro p {
+    margin-inline: auto;
+}
+
+/* ---------- 7.4 Helle Blöcke & Karten (Ernährungsberater) ----------
+   --inner-card = Farbe der Karten im Block (hebt sich vom Block ab) */
+
+.food-pyramid-section,
+.nutri-score-section,
+.myths-section,
+.guide-section {
+    border: 1px solid var(--line-dark);
+    box-shadow: 0 30px 80px rgba(25, 37, 31, 0.1);
+    color: var(--ink);
+}
+
+/* heller Block mit cremefarbenen Karten */
+.food-pyramid-section,
+.myths-section,
+.guide-section:not(.guide-section--sage) {
+    --inner-card: var(--cream);
+    background: rgba(251, 249, 243, 0.94);
+}
+
+/* hell-salbeigrüner Block mit weißen Karten als Abwechslung */
+.nutri-score-section,
+.guide-section--sage {
+    --inner-card: var(--white);
+    background: rgba(214, 221, 207, 0.95);
+}
+
+/* Karten innerhalb der Blöcke */
+.food-group-card,
+.nutri-score-explanation,
+.nutri-score-disclaimer,
+.knowledge-card {
+    background: var(--inner-card);
+    border: 1px solid var(--line-dark);
+    border-radius: var(--radius-card);
+    transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+
+/* ---------- 7.5 Seitenkopf mit Inhaltsverzeichnis ----------
+   Kalkulator, Ernährungsberater (+ Unterseiten), Studentenleben und
+   Mahlzeit-Seiten: Hintergrundbild mit Titel, Einleitung und Sprung-Karten.
+   Breite, Rand und Radius: Abschnitt 7.2.
+
+   Bild-Einstellungen pro Seite (Abschnitt 7.1 und 9.6):
+   --hero-image     das Bild – am besten Querformat, mind. 1920px breit
+   --hero-position  welcher Bildteil sichtbar bleibt (Standard: center) */
+
+.page-hero {
+    /* helle Schrift auf dem Bild – wie im Hero der Startseite */
+    --title: var(--white);
+    --text-sub: rgba(244, 240, 231, 0.85);
+    --highlight: var(--sage);
+
+    padding: 160px 8% 80px;                   /* oben Platz für die Navigation */
+    background:
+        linear-gradient(90deg, rgba(15, 29, 22, 0.68), rgba(15, 29, 22, 0.12) 75%),
+        linear-gradient(0deg, rgba(15, 29, 22, 0.38), transparent 35%),
+        var(--hero-image, none) var(--hero-position, center) / cover no-repeat,
+        var(--green);                         /* falls das Bild noch lädt */
+    color: var(--white);
+}
+
+/* Sprung-Karten (Inhaltsverzeichnis) – kompakt, damit der Seitenkopf
+   nicht zu hoch wird und das Bild nicht stark gezoomt werden muss */
+.page-steps {
+    margin-top: 48px;
+}
+
+/* 4 Karten pro Reihe (studentenleben.html, rezepte.html) */
+.page-steps--4 > * {
+    grid-column: span 3;
+}
+
+.page-steps a {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    height: 100%;
+    padding: 18px 24px;
+    border-radius: var(--radius-card);
+    background: rgba(251, 249, 243, 0.85);
+    backdrop-filter: blur(12px);              /* bleibt über dem Bild lesbar */
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(38, 56, 46, 0.1);
+    transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+}
+
+.page-steps a:hover {
+    border-color: var(--sage);
+    background: var(--white);
+}
+
+.page-step-number {
+    margin-bottom: 4px;
+    color: var(--green);
+}
+
+.page-steps strong {
+    font-size: 28px;
+    line-height: 1;
+    color: var(--deep);
+    overflow-wrap: break-word;                /* lange Wörter in schmalen Karten trennen */
+    hyphens: auto;
+}
+
+.page-steps small {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* ---------- 7.6 Button „Nach oben“ ----------
+   Steht am Ende jedes Abschnitts der Unterseiten und springt
+   zum Seitenkopf der jeweiligen Unterseite (#top). */
+
+.to-top {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: max-content;
+    margin: 70px auto 0;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: var(--green);
+}
+
+.to-top span {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--green);
+    color: var(--cream);
+    font-size: 22px;
+    transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.to-top:hover span {
+    background: var(--deep);
+    transform: translateY(-4px);
+}
+
+.to-top:focus-visible {
+    outline: 3px solid var(--green);
+    outline-offset: 6px;
+    border-radius: var(--radius-small);
+}
+
+
+/* #####################################################################
+   8. STARTSEITE – index.html
+##################################################################### */
+
+/* ---------- 8.1 Hero ---------- */
+
+.hero {
+    min-height: 100vh;
+    padding: var(--frame);
+}
+
+.hero-image {
+    position: relative;
+    height: calc(100vh - 2 * var(--frame));
+    min-height: 650px;
+    max-height: 950px;
+    overflow: hidden;
+    border-radius: var(--radius-card);
+    background: var(--green);
+}
+
+.hero-image > img {
+    position: absolute;
+    inset: 0;
+    object-position: center 55%;
+    animation: heroZoom 1.4s ease both;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(90deg, rgba(15, 29, 22, 0.68), rgba(15, 29, 22, 0.12) 75%),
+        linear-gradient(0deg, rgba(15, 29, 22, 0.38), transparent 35%);
+}
+
+.hero-content {
+    position: absolute;
+    top: 50%;
+    left: 10%;
+    z-index: 2;
+    transform: translateY(-42%);
+    color: var(--white);
+}
+
+.hero-tag {
+    display: inline-block;
+    padding: 9px 15px;
+    margin-bottom: 25px;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: var(--radius-pill);
+}
+
+.hero-content h1 {
+    font-family: var(--font-heading);
+    font-size: clamp(90px, 14vw, 190px);
+    font-weight: 700;
+    line-height: 0.82;
+    letter-spacing: -5px;
+}
+
+.hero-content h1 span {
+    color: var(--citrus);
+}
+
+.hero-link {
+    gap: 30px;
+    margin-top: 45px;
+    padding: 15px 22px;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    font-size: 12px;
+}
+
+.hero-link:hover {
+    background: var(--cream);
+    color: var(--deep);
+}
+
+.hero-link span {
+    font-size: 19px;
+}
+
+.hero-side-text {
+    position: absolute;
+    right: 35px;
+    top: 50%;
+    writing-mode: vertical-rl;
+    color: white;
+    font-size: 9px;
+    letter-spacing: 3px;
+    opacity: 0.8;
+}
+
+/* ---------- 8.2 Intro „Willkommen“ ---------- */
+
+.intro {
+    min-height: 650px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 100px 8%;
+}
+
+.intro-small {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    color: var(--muted);
+    margin-bottom: 35px;
+}
+
+.intro h2 {
+    font-size: clamp(55px, 8vw, 105px);
+    line-height: 0.98;
+    letter-spacing: -2px;
+}
+
+.intro h2 span {
+    color: var(--olive);
+}
+
+.intro-bottom {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+    max-width: 600px;
+    margin-top: 35px;
+}
+
+.intro-bottom p {
+    max-width: 500px;
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--muted);
+}
+
+.round-link {
+    display: grid;
+    place-items: center;
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    background: var(--green);
+    color: var(--white);
+    font-size: 24px;
+    transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease;
+}
+
+/* Hover wie die anderen Pfeil-Buttons: Salbei + Drehung */
+.round-link:hover {
+    background: var(--sage);
+    color: var(--deep);
+    transform: rotate(45deg);
+}
+
+/* ---------- 8.3 Nutrition-Teaser (Bild + schwebende Karte) ---------- */
+
+.feature-section {
+    min-height: 900px;
+    margin: 0 var(--card-inset);              /* Abstand zum linken und rechten Seitenrand */
+    padding: 110px 0;
+    overflow: hidden;
+    background: var(--sage);
+    border-radius: var(--radius-panel);
+}
+
+.feature-heading {
+    position: relative;
+    z-index: 3;
+    margin: 0 8%;
+}
+
+.feature-heading h2 {
+    margin-top: 25px;
+    font-size: clamp(55px, 9vw, 115px);
+    line-height: 0.9;
+    color: var(--cream);
+}
+
+.feature-grid,
+.feature-image {
+    position: absolute;
+    inset: 0;
+}
+
+.feature-image {
+    overflow: hidden;
+}
+
+.feature-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(20, 35, 27, 0.25), transparent 55%);
+}
+
+.feature-card {
+    position: absolute;
+    right: 8%;
+    bottom: 60px;
+    z-index: 4;
+    width: 42%;
+    padding: 55px 45px;
+
+    background: rgba(244, 240, 231, 0.78);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: var(--radius-card);
+    box-shadow: 0 20px 60px rgba(38, 56, 46, 0.12);
+}
+
+.feature-card h3 {
+    font-size: 55px;
+    line-height: 0.95;
+    margin-bottom: 30px;
+}
+
+.feature-card p {
+    font-size: 13px;
+    line-height: 1.9;
+    color: var(--muted);
+    margin-bottom: 30px;
+}
+
+.feature-card a {
+    padding-bottom: 7px;
+    border-bottom: 1px solid var(--green);
+    font-size: 11px;
+    font-weight: 800;
+}
+
+/* ---------- 8.4 Ziele (Meal Planner) ---------- */
+
+.planner-section {
+    overflow: hidden;
+    margin: 80px var(--card-inset) 0;
+    padding: 100px 8% 75px;
+    border-radius: var(--radius-panel);
+    background: var(--olive);
+    color: var(--cream);
+}
+
+.planner-intro {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 50px;
+    padding: 0 0 65px;
+}
+
+.planner-intro h2 {
+    font-size: clamp(65px, 8vw, 115px);
+    line-height: 0.88;
+    letter-spacing: -2px;
+}
+
+.planner-intro h2 span {
+    color: var(--sage);
+}
+
+.planner-intro p {
+    max-width: 310px;
+    margin-bottom: 8px;
+    font-size: 13px;
+    line-height: 1.9;
+    color: rgba(244, 240, 231, 0.7);
+}
+
+.goal-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+    margin-bottom: 15px;
+    border-top: 1px solid var(--line-light);
+}
+
+.goal-heading span,
+.goal-small {
+    color: var(--sage);
+}
+
+/* Zielkarten = Links (Raster: Abschnitt 2, Bild + Verlauf: Abschnitt 4.5) */
+.goal-card {
+    height: 440px;
+    padding: 25px;
+    border: 2px solid transparent;
+    border-radius: 18px;
+    color: var(--cream);
+    background: var(--moss);
+    transition: transform 0.35s ease, border-color 0.35s ease;
+}
+
+.goal-card::after {
+    background: linear-gradient(
+        180deg,
+        rgba(15, 25, 19, 0.12) 0%,
+        rgba(15, 25, 19, 0.15) 35%,
+        rgba(15, 25, 19, 0.82) 100%
+    );
+}
+
+.goal-card:hover {
+    border-color: var(--sage);
+}
+
+.goal-card:focus-visible {
+    outline: 3px solid var(--sage);
+    outline-offset: 4px;
+}
+
+.goal-card-bottom {
+    position: absolute;
+    bottom: 25px;
+    left: 25px;
+    right: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+}
+
+.goal-card h3 {
+    margin-top: 12px;
+    font-size: clamp(38px, 4vw, 57px);
+    line-height: 0.95;
+    color: var(--cream);
+}
+
+.goal-arrow {
+    width: 48px;
+    height: 48px;
+    font-size: 22px;
+}
+
+.planner-bottom {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 30px;
+    padding-top: 45px;
+}
+
+.planner-action {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.planner-action > span {
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: var(--sage);
+}
+
+.planner-cta {
+    gap: 25px;
+    padding: 18px 25px;
+    font-size: 10px;
+}
+
+.planner-cta:hover {
+    transform: translateY(-4px);
+}
+
+.planner-cta span {
+    font-size: 17px;
+}
+
+/* ---------- 8.5 Rezepte-Slider ---------- */
+
+.recipes-section {
+    padding: 130px 0 90px;
+    overflow: hidden;
+    background: var(--cream);
+}
+
+.recipes-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    padding: 0 7%;
+    margin-bottom: 65px;
+}
+
+.recipes-header h2 {
+    margin-top: 22px;
+    font-size: clamp(55px, 8vw, 105px);
+    line-height: 0.95;
+    color: var(--deep);
+}
+
+.recipes-header h2 span {
+    color: var(--olive);
+}
+
+.recipes-slider {
+    width: 100%;
+    overflow: hidden;
+    padding: 15px 0 55px;
+}
+
+.recipes-track {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    width: max-content;
+    animation: recipesSlide 55s linear infinite;
+}
+
+.recipes-slider:hover .recipes-track {
+    animation-play-state: paused;
+}
+
+.category-card {
+    position: relative;
+    display: block;
+    flex: 0 0 310px;
+    height: 390px;
+    border-radius: var(--radius-card);
+    color: white;
+    transform: rotate(-2deg);
+    transition: transform 0.5s ease;
+}
+
+.category-card:nth-child(even) {
+    transform: rotate(2deg) translateY(35px);
+}
+
+.category-card:nth-child(3n) {
+    transform: rotate(-1deg) translateY(-15px);
+}
+
+.category-card:hover {
+    z-index: 5;
+    transform: rotate(0deg) translateY(-12px) scale(1.025);
+}
+
+.category-card img {
+    border-radius: var(--radius-card);
+    transition: transform 0.8s ease;
+}
+
+.category-card:hover img {
+    transform: scale(1.06);
+}
+
+.category-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-card);
+    background: linear-gradient(
+        to top,
+        rgba(20, 35, 27, 0.82) 0%,
+        rgba(20, 35, 27, 0.25) 35%,
+        transparent 70%
+    );
+    pointer-events: none;
+}
+
+.category-overlay {
+    position: absolute;
+    left: 25px;
+    right: 25px;
+    bottom: 25px;
+    z-index: 2;
+}
+
+.category-overlay > span:first-child {
+    display: block;
+    margin-bottom: 9px;
+    color: var(--cream);
+}
+
+.category-overlay h3 {
+    font-size: 34px;
+    line-height: 1.1;
+    color: #fff;
+}
+
+.category-arrow {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    font-size: 25px;
+    color: white;
+    transition: transform 0.3s ease;
+}
+
+.category-card:hover .category-arrow {
+    transform: translate(5px, -5px);
+}
+
+/* ---------- 8.6 Journal / News ---------- */
+
+.news-section {
+    margin: 80px var(--card-inset) 100px;
+    padding: 75px 6% 60px;
+    overflow: hidden;
+    border-radius: var(--radius-panel);
+    background: var(--white);
+    border: 1px solid var(--line-dark);
+    color: var(--deep);
+}
+
+.news-intro {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 50px;
+    padding: 0 0 45px;
+}
+
+.news-intro h2 {
+    font-size: clamp(60px, 8vw, 110px);
+    line-height: 0.88;
+    letter-spacing: -2px;
+}
+
+.news-intro h2 span {
+    color: var(--sage);
+}
+
+.news-intro p {
+    max-width: 320px;
+    font-size: 14px;
+    line-height: 1.85;
+    color: var(--muted);
+}
+
+/* Laufband mit Schlagzeilen */
+.news-ticker {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 12px 14px 12px 12px;
+    margin-bottom: 40px;
+    overflow: hidden;
+    border-radius: var(--radius-pill);
+    background: var(--deep);
+    color: var(--cream);
+}
+
+.news-ticker-label {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: var(--radius-pill);
+    background: var(--sage);
+    color: var(--deep);
+}
+
+/* pulsierender „Live“-Punkt */
+.news-ticker-label::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--deep);
+    animation: newsPulse 1.6s ease-in-out infinite;
+}
+
+.news-ticker-window {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+
+.news-ticker-track {
+    display: flex;
+    gap: 48px;
+    width: max-content;
+    animation: newsTicker 40s linear infinite;
+}
+
+.news-ticker:hover .news-ticker-track {
+    animation-play-state: paused;
+}
+
+.news-ticker-track a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: color 0.3s ease;
+}
+
+.news-ticker-track a strong {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    color: var(--sage);
+}
+
+.news-ticker-track a:hover {
+    color: var(--sage);
+}
+
+/* Hauptartikel (Raster: Abschnitt 2, Bild + Verlauf: Abschnitt 4.5) */
+.news-feature {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 40px;
+    min-height: 460px;
+    padding: 34px;
+    border-radius: var(--radius-card);
+    background: var(--green);               /* falls das Bild noch lädt */
+    color: var(--cream);
+    transition: transform 0.35s ease;
+}
+
+.news-feature::after {
+    background: linear-gradient(
+        180deg,
+        rgba(25, 37, 31, 0.25) 0%,
+        rgba(25, 37, 31, 0.35) 40%,
+        rgba(25, 37, 31, 0.9) 100%
+    );
+}
+
+.news-feature-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.news-tag {
+    padding: 7px 14px;
+    background: rgba(25, 37, 31, 0.35);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(244, 240, 231, 0.35);
+    border-radius: var(--radius-pill);
+}
+
+.news-source {
+    display: block;
+    color: var(--green);
+}
+
+.news-feature .news-source {
+    color: var(--sage);
+}
+
+.news-feature h3 {
+    margin: 16px 0 18px;
+    font-size: clamp(44px, 5vw, 72px);
+    line-height: 0.95;
+    letter-spacing: -1px;
+}
+
+.news-feature p {
+    max-width: 420px;
+    font-size: 15px;
+    line-height: 1.8;
+    color: rgba(244, 240, 231, 0.75);
+}
+
+.news-link {
+    gap: 14px;
+    align-self: flex-start;
+    padding: 14px 22px;
+    font-size: 11px;
+}
+
+.news-feature:hover .news-link {
+    gap: 20px;
+}
+
+.news-arrow {
+    font-size: 22px;
+    transition: transform 0.3s ease;
+}
+
+.news-feature:hover .news-arrow,
+.news-item:hover .news-arrow {
+    transform: translate(4px, -4px);
+}
+
+/* Artikelliste */
+.news-list {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--line-dark);
+}
+
+.news-item {
+    display: grid;
+    grid-template-columns: 120px minmax(0, 1fr) auto;
+    gap: 22px;
+    align-items: center;
+    padding: 26px 6px;
+    border-bottom: 1px solid var(--line-dark);
+    transition: background 0.3s ease, padding 0.3s ease;
+}
+
+.news-item:hover {
+    padding-left: var(--space-2);
+    background: rgba(170, 181, 155, 0.15);
+}
+
+.news-item-image {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    border-radius: var(--radius-small);
+    background: var(--card-green);          /* falls das Bild noch lädt */
+}
+
+.news-item-image img {
+    transition: transform 0.6s ease;
+}
+
+.news-item:hover .news-item-image img {
+    transform: scale(1.08);
+}
+
+.news-item-number {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    padding: 4px 9px;
+    border-radius: var(--radius-pill);
+    background: var(--white);
+    font-size: 13px;
+    line-height: 1.2;
+    color: var(--deep);
+}
+
+.news-item h3 {
+    margin: 8px 0;
+    font-family: var(--font-heading);
+    font-size: clamp(24px, 2.2vw, 30px);
+    font-weight: 500;
+    line-height: 1.1;
+}
+
+.news-item p {
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--muted);
+}
+
+.news-item .news-arrow {
+    color: var(--green);
+}
+
+.news-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding-top: 25px;
+    margin-top: 40px;
+    border-top: 1px solid var(--line-dark);
+    color: var(--muted);
+}
+
+
+/* #####################################################################
+   9. REZEPTE – rezepte.html (Teller + Karten zu den Mahlzeiten)
+   + Mahlzeit-Seiten fruehstueck.html · mittagessen.html ·
+     abendessen.html · snacks.html (Rezeptliste, Abschnitt 9.3 + 9.6)
+   + rezept.html (Detailseite)
+   (Titel, Eyebrow und Einleitung kommen aus Abschnitt 7.3)
+##################################################################### */
+
+/* ---------- 9.1 Hero: Überschrift + drehender Teller ----------
+   Oben die Überschrift (.recipe-intro), darunter der Teller.
+   Aufbau des Tellers von hinten nach vorne:
+   1. Schriftring  – dreht sich beim Scrollen rückwärts
+   2. grüne Scheibe
+   3. Teller-Foto  – dreht sich beim Scrollen vorwärts
+   Die Drehung kommt aus rezepte.js (Variable --spin). */
+
+.recipe-hero {
+    --spin: 0deg;
+
+    padding: 150px 0 60px;                    /* oben Platz für die Navigation */
+    overflow: hidden;
+    background: var(--cream);
+}
+
+/* Überschrift über dem Teller – zentriert */
+.recipe-intro {
+    padding: 0 8%;
+    text-align: center;
+}
+
+.recipe-intro p {
+    margin-inline: auto;
+}
+
+.recipe-stage {
+    position: relative;
+    left: 50%;
+    width: min(1250px, 115vw);
+    aspect-ratio: 1 / 1;
+    transform: translateX(-50%);
+}
+
+.recipe-ring,
+.recipe-disc,
+.recipe-plate {
+    position: absolute;
+    will-change: transform;
+}
+
+.recipe-ring,
+.recipe-disc {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* 1. Schriftring */
+.recipe-ring {
+    transform: rotate(calc(var(--spin) * -0.4));
+}
+
+.recipe-ring text {
+    font-family: var(--font-heading);
+    font-size: 84px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    fill: var(--deep);
+}
+
+.recipe-ring .ring-outline {
+    fill: none;
+    stroke: var(--deep);
+    stroke-width: 2;
+}
+
+.recipe-ring .ring-dot {
+    fill: var(--sage);
+}
+
+/* 2. Scheibe */
+.recipe-disc {
+    transform: rotate(var(--spin));
+}
+
+.recipe-disc .disc {
+    fill: var(--card-green);
+}
+
+/* 3. Teller */
+.recipe-plate {
+    top: 15%;
+    left: 15%;
+    width: 70%;                               /* füllt die Scheibe fast ganz aus */
+    height: 70%;
+    border-radius: 50%;
+    background: var(--sage);                /* falls das Bild noch lädt */
+    box-shadow: 0 40px 80px rgba(25, 37, 31, 0.28);
+    transform: rotate(var(--spin));
+}
+
+/* ---------- 9.2 Karten zu den Mahlzeiten (rezepte.html) ----------
+   Unter dem Teller; Aufbau wie die Sprung-Karten im Seitenkopf
+   (Abschnitt 7.5: .page-steps, 4 pro Reihe mit .page-steps--4) */
+
+.recipe-meals {
+    padding: 0 8% 120px;
+}
+
+/* ---------- 9.3 Rezeptliste & Filter (Mahlzeit-Seiten) ---------- */
+
+/* Heller schwebender Block wie im Ernährungsberater:
+   Rand zum Bildschirm, Radius, Rahmen und Schatten.
+   --inner-card = Farbe der Karten, Filter-Buttons und Kacheln im Block */
+#rezepte,
+.recipe-detail {
+    --inner-card: var(--cream);
+
+    margin: 0 var(--frame) var(--block-gap);
+    border-radius: var(--radius-panel);
+    background: rgba(251, 249, 243, 0.94);
+    border: 1px solid var(--line-dark);
+    box-shadow: 0 30px 80px rgba(25, 37, 31, 0.1);
+    color: var(--ink);
+}
+
+#rezepte {
+    min-height: 75vh;
+    padding: 110px 8% 120px;
+}
+
+.filter-label {
+    display: block;
+    margin-bottom: 16px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+    color: var(--muted);
+}
+
+#rezepte .pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+#rezepte .pill {
+    appearance: none;
+    -webkit-appearance: none;
+    padding: 13px 26px;
+    border: 1px solid rgba(38, 56, 46, 0.18);
+    border-radius: var(--radius-pill);
+    background: var(--inner-card);
+    color: var(--green);
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#rezepte .pill:hover {
+    background: var(--sage);
+    color: var(--deep);
+    border-color: var(--sage);
+    transform: translateY(-2px);
+}
+
+#rezepte .pill.active {
+    background: var(--green);
+    color: var(--cream);
+    border-color: var(--green);
+}
+
+#rezepte .pill.active:hover {
+    background: var(--deep);
+    border-color: var(--deep);
+}
+
+/* Hinweis, wenn kein Rezept passt */
+#rezepte .info-box {
+    margin-top: 35px;
+    padding: 35px;
+    border-radius: 20px;
+    background: var(--lavender);
+    color: var(--deep);
+    text-align: center;
+    line-height: 1.8;
+}
+
+/* Ernährungshinweis unten */
+#rezepte .note,
+.recipe-detail .note {
+    max-width: 1000px;
+    margin-top: 70px;
+    padding-top: 22px;
+    border-top: 1px solid var(--line-dark);
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* ---------- 9.4 Rezeptgruppen & Rezeptkarten ----------
+   Werden per JavaScript aus rezepte-daten.js erzeugt. */
+
+.recipe-group {
+    margin-top: 90px;
+    scroll-margin-top: 120px;
+}
+
+.recipe-group-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 30px;
+    padding-bottom: 22px;
+    margin-bottom: 30px;
+    border-bottom: 1px solid var(--line-dark);
+}
+
+.recipe-group-head .eyebrow {
+    color: var(--green);
+    margin-bottom: 12px;
+}
+
+.recipe-group-head h2 {
+    font-size: clamp(44px, 6vw, 80px);
+    line-height: 0.95;
+    letter-spacing: -1.5px;
+    color: var(--deep);
+}
+
+.recipe-group-count {
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+.recipe-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--inner-card, var(--white));
+    border: 1px solid var(--line-dark);
+    border-radius: var(--radius-card);
+    transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.recipe-card:hover {
+    border-color: var(--sage);
+    box-shadow: 0 28px 60px rgba(38, 56, 46, 0.14);
+}
+
+.recipe-card-image {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: var(--card-green);          /* falls das Bild noch lädt */
+}
+
+.recipe-card-image img {
+    transition: transform 0.7s ease;
+}
+
+.recipe-card:hover .recipe-card-image img {
+    transform: scale(1.06);
+}
+
+.recipe-card-kcal {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    padding: 7px 13px;
+    border-radius: var(--radius-pill);
+    background: rgba(25, 37, 31, 0.55);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: var(--white);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.recipe-card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+    padding: 22px 22px 24px;
+}
+
+.recipe-card-meal {
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.recipe-card-body h3 {
+    padding-right: 34px;
+    font-family: var(--font-heading);
+    font-size: 25px;
+    font-weight: 500;
+    line-height: 1.1;
+    color: var(--deep);
+}
+
+.recipe-card-body p {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--muted);
+}
+
+.recipe-card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid var(--line-dark);
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.recipe-card-meta strong {
+    color: var(--deep);
+}
+
+.recipe-card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+/* kleine Ernährungs-Labels (Karte + Detailseite) */
+.recipe-chip {
+    padding: 5px 11px;
+    border-radius: var(--radius-pill);
+    background: rgba(170, 181, 155, 0.25);
+    color: var(--green);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+.recipe-card-arrow {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 38px;
+    height: 38px;
+    font-size: 17px;
+}
+
+/* ---------- 9.5 Rezept-Detailseite (rezept.html) ---------- */
+
+/* Block: siehe 9.3 – oben mehr Platz, weil die Navigation darüber liegt */
+.recipe-detail {
+    margin-top: var(--frame);
+    padding: 140px 8% 110px;
+}
+
+.recipe-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 40px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    color: var(--green);
+    transition: gap 0.3s ease;
+}
+
+.recipe-back:hover {
+    gap: var(--space-2);
+}
+
+/* Oben: Bild links, Infos rechts (Raster: Abschnitt 2) */
+.recipe-detail-top {
+    align-items: start;
+}
+
+.recipe-detail-image {
+    position: sticky;
+    top: 120px;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border-radius: 28px;
+    background: var(--card-green);
+    box-shadow: 0 30px 70px rgba(38, 56, 46, 0.18);
+}
+
+.recipe-detail-info .eyebrow {
+    color: var(--green);
+    margin-bottom: 18px;
+}
+
+.recipe-detail-info h1 {
+    margin-bottom: 18px;
+    font-size: clamp(44px, 5.5vw, 82px);
+    line-height: 0.95;
+    letter-spacing: -1.5px;
+    color: var(--deep);
+}
+
+.recipe-detail-subtitle {
+    max-width: 560px;
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--muted);
+}
+
+.recipe-detail-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 24px 0 30px;
+}
+
+.recipe-detail-tags .recipe-chip {
+    padding: 7px 14px;
+    font-size: 11px;
+}
+
+.recipe-portion {
+    display: flex;
+    gap: 12px;
+    align-items: baseline;
+    padding: var(--space-2) 0;
+    border-top: 1px solid var(--line-dark);
+    border-bottom: 1px solid var(--line-dark);
+    font-size: 14px;
+    color: var(--ink);
+}
+
+.recipe-portion span {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: var(--muted);
+}
+
+/* Nährwerte als Kacheln (5 Werte nebeneinander) */
+.nutrition-tiles {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 26px;
+}
+
+.nutrition-tiles div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 18px 14px;
+    border-radius: 18px;
+    background: var(--inner-card);
+    border: 1px solid var(--line-dark);
+}
+
+.nutrition-tiles div:first-child {
+    background: var(--green);
+    border-color: var(--green);
+    color: var(--cream);
+}
+
+.nutrition-tiles strong {
+    font-size: 30px;
+    line-height: 1;
+}
+
+.nutrition-tiles span {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    opacity: 0.7;
+}
+
+.recipe-estimate {
+    margin-top: 10px;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+/* Vitamine (Tabelle – Grundwerte: Abschnitt 3.5) */
+.recipe-vitamins {
+    margin-top: 30px;
+}
+
+.recipe-vitamins h2,
+.recipe-section h2 {
+    color: var(--deep);
+}
+
+.recipe-vitamins h2 {
+    font-size: 22px;
+    margin-bottom: 14px;
+}
+
+.recipe-vitamins th,
+.recipe-vitamins td {
+    padding: 10px var(--space-2) 10px 0;
+}
+
+.recipe-vitamins td {
+    font-size: 13px;
+    color: var(--ink);
+}
+
+/* Menge + Tagesbedarf rechtsbündig */
+.recipe-vitamins th:not(:first-child),
+.recipe-vitamins td:not(:first-child) {
+    padding-right: 0;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.recipe-vitamins td:last-child {
+    font-weight: 700;
+    color: var(--green);
+}
+
+/* Unten: Zutaten + Zubereitung (Raster: Abschnitt 2) */
+.recipe-detail-body {
+    margin-top: 90px;
+}
+
+.recipe-section {
+    padding: 38px;
+    border-radius: 26px;
+    background: var(--inner-card);
+    border: 1px solid var(--line-dark);
+}
+
+.recipe-section h2 {
+    margin-bottom: 8px;
+    font-size: 36px;
+    line-height: 1;
+}
+
+.recipe-section-hint {
+    display: block;
+    margin-bottom: 22px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* Zutaten zum Abhaken */
+.ingredient-list li {
+    position: relative;
+    padding: 13px 0 13px 34px;
+    border-bottom: 1px solid var(--line-dark);
+    font-size: 14px;
+    line-height: 1.6;
+    cursor: pointer;
+    transition: color 0.25s ease;
+}
+
+.ingredient-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 15px;
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--sage);
+    border-radius: 6px;
+    transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.ingredient-list li:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 3px;
+    border-radius: 6px;
+}
+
+.ingredient-list li.done {
+    color: var(--muted);
+    text-decoration: line-through;
+}
+
+.ingredient-list li.done::before {
+    background: var(--green);
+    border-color: var(--green);
+}
+
+/* Zubereitungsschritte mit großen Nummern */
+.step-list {
+    counter-reset: step;
+}
+
+.step-list li {
+    counter-increment: step;
+    display: grid;
+    grid-template-columns: 54px minmax(0, 1fr);
+    gap: var(--space-2);
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line-dark);
+    font-size: 15px;
+    line-height: 1.75;
+}
+
+.step-list li::before {
+    content: counter(step, decimal-leading-zero);
+    font-size: 30px;
+    line-height: 1;
+    color: var(--sage);
+}
+
+/* Mehr Rezepte / Rezept nicht gefunden */
+.recipe-more {
+    margin-top: 100px;
+}
+
+.recipe-not-found {
+    padding: 60px 0;
+    text-align: center;
+}
+
+.recipe-not-found h1 {
+    margin-bottom: var(--space-2);
+    font-size: 48px;
+}
+
+.recipe-not-found .recipe-detail-subtitle {
+    margin: 0 auto var(--space-4);
+}
+
+
+/* ---------- 9.6 Mahlzeit-Seiten ----------
+   Seitenkopf wie im Ernährungsberater (Abschnitt 7.5), darunter die
+   Rezeptliste aus 9.3/9.4. Bild im Seitenkopf je Mahlzeit
+   (weitere Bild-Einstellungen: Abschnitt 7.5): */
+
+.meal-fruehstueck { --hero-image: url("Bilder/fruehstueck.jpg"); }
+.meal-mittagessen { --hero-image: url("Bilder/mittagessen.jpg"); }
+.meal-abendessen  { --hero-image: url("Bilder/abendessen.jpg"); }
+.meal-snacks      { --hero-image: url("Bilder/snacks.jpg"); }
+
+
+/* #####################################################################
+   10. ERNÄHRUNGSBERATER – nutrition.html (Übersicht) + Unterseiten
+   ernaehrungsgrundlagen.html · naehrstoffe.html · ernaehrung-gesundheit.html
+   (Hintergrund, Blöcke und Titel kommen aus Abschnitt 7)
+##################################################################### */
+
+/* ---------- 10.1 Ernährungspyramide ---------- */
+
+.pyramid-intro {
+    margin-bottom: 70px;
+}
+
+/* Hinweise („Klicke auf …“) als kleine Pille */
+.pyramid-intro .pyramid-hint,
+.nutri-score-intro .nutri-hint {
+    display: inline-flex;
+    margin-top: 24px;
+    padding: 9px 18px;
+    border: 1px solid rgba(38, 56, 46, 0.25);
+    border-radius: var(--radius-pill);
+    background: var(--white);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: var(--green);
+}
+
+.food-pyramid-container {
+    width: 100%;
+    max-width: 570px;
+    margin: 0 auto;
+    text-align: center;
+    scroll-margin-top: 110px;                 /* Ziel von „Zurück zur Pyramide“ */
+}
+
+.pyramid-image-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.pyramid-background {
+    height: auto;
+}
+
+/* Unsichtbare Klickflächen auf den Stufen */
+.click-zone {
+    position: absolute;
+    display: block;
+    z-index: 5;
+    cursor: pointer;
+}
+
+.zone-extras     { top: 0%;  left: 35%; width: 30%; height: 12%; }
+.zone-fats       { top: 12%; left: 29%; width: 42%; height: 10%; }
+.zone-nuts       { top: 22%; left: 25%; width: 50%; height: 10%; }
+.zone-dairy      { top: 32%; left: 20%; width: 60%; height: 10%; }
+.zone-protein    { top: 42%; left: 16%; width: 68%; height: 10%; }
+.zone-grains     { top: 52%; left: 12%; width: 76%; height: 11%; }
+.zone-vegetables { top: 63%; left: 8%;  width: 84%; height: 11%; }
+.zone-fruits     { top: 74%; left: 5%;  width: 90%; height: 11%; }
+.zone-drinks     { top: 85%; left: 2%;  width: 96%; height: 15%; }
+
+/* Legenden (Pyramide + Nutri-Score) */
+.pyramid-legend,
+.nutri-score-legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.pyramid-legend     { margin-top: 25px; }
+.nutri-score-legend { margin: 35px auto; }
+
+.pyramid-legend div,
+.nutri-score-legend div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.legend-dot,
+.score-dot {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.green-dot  { background: var(--level-green); }
+.yellow-dot { background: var(--level-yellow); }
+.red-dot    { background: var(--level-red); }
+
+/* ---------- 10.2 Lebensmittelgruppen ---------- */
+
+.food-group-heading {
+    margin-top: 110px;
+    margin-bottom: 50px;
+}
+
+.food-group-card {
+    position: relative;                       /* Bezugspunkt für den Pyramiden-Pfeil */
+    padding: 30px;
+    scroll-margin-top: 120px;
+}
+
+/* Karten mit Pfeil: unten Platz lassen, damit kein Text darunter liegt */
+.food-group-card:has(> .pyramid-back) {
+    padding-bottom: 84px;
+}
+
+/* runder Pfeil „Zurück zur Pyramide“ – immer unten rechts,
+   dadurch in Karten einer Reihe auf gleicher Höhe */
+.pyramid-back {
+    position: absolute;
+    right: 24px;
+    bottom: 24px;
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid var(--line-dark);
+    background: var(--white);
+    color: var(--green);
+    font-size: 18px;
+    font-weight: 800;
+    transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease;
+}
+
+.pyramid-back:hover {
+    background: var(--green);
+    color: var(--cream);
+    transform: translateY(-3px);
+}
+
+.pyramid-back:focus-visible {
+    outline: 3px solid var(--green);
+    outline-offset: 3px;
+}
+
+.food-group-card:hover {
+    border-color: var(--sage);
+    box-shadow: 0 24px 50px rgba(38, 56, 46, 0.1);
+}
+
+/* angeklickte Gruppe (aus der Pyramide) – dezent hervorgehoben */
+.food-group-card:target {
+    border-color: var(--sage);
+    box-shadow: 0 0 0 2px var(--sage);
+}
+
+.food-group-number {
+    display: block;
+    margin-bottom: 14px;
+    color: var(--green);
+}
+
+.food-group-card h3,
+.microbiome-card h4 {
+    margin-bottom: 12px;
+    font-size: 30px;
+    line-height: 1.05;
+    color: var(--deep);
+}
+
+.food-group-card p {
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--muted);
+}
+
+.food-group-card p + p {
+    margin-top: 12px;
+}
+
+/* ---------- 10.3 Nutri-Score ---------- */
+
+.nutri-score-intro {
+    margin-bottom: 55px;
+}
+
+.nutri-score-visual {
+    display: flex;
+    justify-content: center;
+    margin: 50px auto 65px;
+}
+
+.nutri-score-image-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 660px;
+}
+
+.nutri-score-image {
+    height: auto;
+}
+
+/* Klickflächen auf den Buchstaben A–E */
+.nutri-click-zone {
+    position: absolute;
+    top: 37%;
+    height: 52%;
+    border: none;
+    border-radius: 15px;
+    background: transparent;
+    cursor: pointer;
+    transition: background 0.25s ease;
+}
+
+.nutri-click-zone:hover,
+.nutri-click-zone[aria-pressed="true"] {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* gewählter Buchstabe (Attribut kommt aus nutriscore.js) */
+.nutri-click-zone[aria-pressed="true"] {
+    box-shadow: inset 0 0 0 3px var(--white);
+}
+
+.nutri-click-zone:focus-visible {
+    outline: 3px solid var(--green);
+    outline-offset: -3px;
+}
+
+.score-a { left: 10.8%; width: 16.4%; }
+.score-b { left: 27.3%; width: 15%; }
+.score-c { left: 42.3%; width: 15.4%; }
+.score-d { left: 57.7%; width: 15.7%; }
+.score-e { left: 73.4%; width: 15.4%; }
+
+.nutri-score-explanation {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 45px;
+    scroll-margin-top: 120px;
+}
+
+.nutri-score-explanation h3 {
+    margin: 20px 0;
+    font-size: clamp(34px, 3.5vw, 46px);
+    line-height: 1;
+    letter-spacing: -0.5px;
+    color: var(--deep);
+}
+
+/* farbiger Punkt vor dem Titel (statt Emoji) */
+.nutri-score-explanation h3 .score-dot {
+    width: 0.45em;
+    height: 0.45em;
+    margin-right: 0.3em;
+    vertical-align: middle;
+}
+
+.nutri-score-explanation p {
+    font-size: 16px;
+    line-height: 1.85;
+    color: var(--muted);
+}
+
+.score-dot-a { background: var(--ns-a); }
+.score-dot-b { background: var(--ns-b); }
+.score-dot-c { background: var(--ns-c); }
+.score-dot-d { background: var(--ns-d); }
+.score-dot-e { background: var(--ns-e); }
+
+.nutri-score-disclaimer {
+    max-width: 900px;
+    margin: 35px auto 0;
+    padding: 24px 30px;
+    font-size: 14px;
+    line-height: 1.9;
+    color: var(--muted);
+}
+
+.nutri-score-disclaimer strong {
+    color: var(--green);
+}
+
+/* ---------- 10.4 Mythen & Fakten ---------- */
+
+.myths-intro {
+    margin-bottom: 70px;
+}
+
+.myths-facts-layout {
+    align-items: start;
+}
+
+.myths-column,
+.facts-column {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.column-heading {
+    margin-bottom: 40px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid var(--line-dark);
+}
+
+.column-heading h3,
+.microbiome-text h3 {
+    margin-bottom: 12px;
+    font-size: clamp(36px, 3.6vw, 52px);
+    line-height: 1;
+    color: var(--deep);
+}
+
+.column-heading p {
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--muted);
+}
+
+.knowledge-card {
+    position: relative;
+    width: 100%;
+    padding: 32px;
+    margin-bottom: 20px;
+}
+
+.knowledge-card:hover {
+    box-shadow: 0 24px 50px rgba(38, 56, 46, 0.1);
+}
+
+/* Farben: Mythen = Rosé, Fakten = Grün */
+.myth-card .card-index { color: var(--rose-deep); }
+.fact-card .card-index { color: var(--green); }
+
+.myth-card .card-line  { background: var(--rose-deep); }
+.fact-card .card-line  { background: var(--green); }
+
+.myth-card:hover { border-color: rgba(168, 100, 111, 0.45); }
+.fact-card:hover { border-color: var(--sage); }
+
+/* Label oben in der Karte („Mythos 01“ / „Fakt 01“) */
+.card-index {
+    display: inline-flex;
+    padding: 6px 12px;
+    margin-bottom: 22px;
+    border: 1px solid currentColor;
+    border-radius: var(--radius-pill);
+}
+
+.knowledge-card h4 {
+    margin-bottom: 22px;
+    font-family: var(--font-heading);
+    font-size: clamp(24px, 2.2vw, 30px);
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--deep);
+}
+
+.card-line {
+    width: 42px;
+    height: 2px;
+    margin-bottom: 23px;
+}
+
+.answer-label {
+    display: block;
+    margin-bottom: 13px;
+    color: var(--muted);
+}
+
+.knowledge-card p {
+    font-size: 15px;
+    line-height: 1.85;
+    color: var(--ink);
+}
+
+.knowledge-source {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 24px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid var(--green);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: var(--green);
+    transition: gap 0.3s ease;
+}
+
+.knowledge-source:hover {
+    gap: 14px;
+}
+
+.knowledge-source span {
+    font-size: 14px;
+}
+
+/* ---------- 10.5 Abschluss-Boxen („Das Wichtigste“) ---------- */
+
+.pyramid-conclusion,
+.myths-conclusion {
+    margin: 80px auto 0;
+    padding: 50px;
+    border-radius: var(--radius-card);
+    background: var(--card-green);
+    text-align: center;
+}
+
+.pyramid-conclusion { max-width: var(--content); }
+.myths-conclusion   { max-width: 1000px; }
+
+.pyramid-conclusion > span,
+.myths-conclusion > span {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+    color: var(--green);
+}
+
+.pyramid-conclusion h3,
+.myths-conclusion h3 {
+    margin: 18px 0;
+    font-size: clamp(30px, 3.2vw, 42px);
+    line-height: 1;
+    color: var(--deep);
+}
+
+.pyramid-conclusion p,
+.myths-conclusion p {
+    max-width: 760px;
+    margin-inline: auto;
+    font-size: 16px;
+    line-height: 1.85;
+    color: var(--ink);
+}
+
+/* ---------- 10.6 Weitere Karten-Bausteine ----------
+   Für Makronährstoffe, Wasser, Vitamine, Mineralstoffe, Ballaststoffe,
+   Darmgesundheit und studentenleben.html. Die Blöcke (.guide-section)
+   stehen in Abschnitt 7.2 / 7.4, die Karten sind .food-group-card (10.2). */
+
+/* Karte über die ganze Breite */
+.food-group-list > .guide-wide {
+    grid-column: 1 / -1;
+}
+
+.guide-label {
+    display: block;
+    margin: 20px 0 6px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--green);
+}
+
+.guide-note {
+    margin-top: 16px;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--muted);
+}
+
+.guide-list {
+    display: grid;
+    gap: 10px;
+    margin-top: 6px;
+    list-style: none;
+}
+
+.guide-list li {
+    position: relative;
+    padding-left: 22px;
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--muted);
+}
+
+.guide-list li::before {
+    content: "";
+    position: absolute;
+    top: 0.7em;
+    left: 2px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--sage);
+}
+
+.guide-list strong {
+    color: var(--deep);
+}
+
+.food-group-card h3 + .guide-list,
+.food-group-card h3 + .guide-bars,
+.food-group-card h3 + .guide-table-wrap {
+    margin-top: 16px;
+}
+
+/* Tags, Balken, Tabelle, Teller */
+
+.guide-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.guide-tags span {
+    padding: 6px 13px;
+    border: 1px solid var(--line-dark);
+    border-radius: var(--radius-pill);
+    background: var(--cream);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--green);
+}
+
+/* Balkenvergleich (Energie pro Gramm, Zucker in Getränken, Ballaststoffe) */
+.guide-bars {
+    list-style: none;
+}
+
+.guide-bars li {
+    display: grid;
+    grid-template-columns: minmax(120px, 190px) minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line-dark);
+}
+
+.guide-bars li:last-child {
+    border-bottom: 0;
+}
+
+.guide-bar-label {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--deep);
+}
+
+.guide-bar-track {
+    height: 12px;
+    border-radius: var(--radius-pill);
+    background: rgba(38, 56, 46, 0.1);
+    overflow: hidden;
+}
+
+.guide-bar-fill {
+    display: block;
+    width: var(--w);
+    height: 100%;
+    border-radius: var(--radius-pill);
+    background: var(--level-green);
+}
+
+.guide-bar-fill.is-mid  { background: var(--level-yellow); }
+.guide-bar-fill.is-warn { background: var(--level-red); }
+
+.guide-bar-value {
+    min-width: 70px;
+    font-size: 14px;
+    font-weight: 800;
+    text-align: right;
+    white-space: nowrap;
+    color: var(--green);
+}
+
+/* Tabelle (Grundwerte: Abschnitt 3.5) */
+.guide-table-wrap {
+    overflow-x: auto;
+}
+
+.guide-table th,
+.guide-table td {
+    padding: 12px 14px 12px 0;
+}
+
+.guide-table td {
+    font-size: 15px;
+    color: var(--ink);
+}
+
+.guide-table th:last-child,
+.guide-table td:last-child {
+    padding-right: 0;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.guide-table tfoot td {
+    border-bottom: 0;
+    color: var(--green);
+}
+
+/* Faustregel-Teller: ½ Gemüse & Obst, ¼ Vollkorn, ¼ Eiweiß */
+.guide-split {
+    display: flex;
+    gap: 4px;
+    margin-top: 20px;
+    height: 74px;
+}
+
+.guide-split span {
+    flex: 0 0 calc(var(--w) - 3px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 6px;
+    border-radius: var(--radius-small);
+    font-size: 12px;
+    font-weight: 800;
+    text-align: center;
+    color: var(--deep);
+}
+
+.guide-split .split-veg     { background: var(--level-green); color: var(--white); }
+.guide-split .split-grain   { background: var(--yellow); }
+.guide-split .split-protein { background: var(--sage); }
+
+/* ---------- 10.7 Mikrobiom: Darm füllt sich beim Scrollen ---------- */
+
+.microbiome {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: var(--gutter-wide);
+    max-width: var(--content);
+    margin: 0 auto 80px;
+}
+
+.microbiome-figure {
+    position: sticky;
+    top: 110px;
+    align-self: start;
+    max-width: 380px;
+    margin: 0;
+}
+
+.gut {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+.gut path {
+    fill: none;
+    stroke-linejoin: round;
+}
+
+.gut-glass { stroke: rgba(38, 56, 46, 0.16); stroke-width: 44; }
+.gut-inner { stroke: rgba(251, 249, 243, 0.85); stroke-width: 38; }
+.gut-fill  { stroke-width: 30; }
+
+.microbiome-text {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    padding: 20px 0 12vh;                     /* Platz, damit sich der Darm ganz füllt */
+}
+
+/* Titel „Das Mikrobiom“: gleiche Gestaltung wie die Spaltentitel (Abschnitt 10.4) */
+
+/* Textkarten = .food-group-card (Abschnitt 7.4 / 10.2) */
+.microbiome-cards {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gutter-wide);
+}
+
+/* Karten gleiten beim Scrollen herein (Klassen aus mikrobiom.js).
+   translate statt transform, damit der Hover-Effekt erhalten bleibt. */
+.microbiome.is-animated .microbiome-card {
+    opacity: 0.35;
+    translate: 40px 0;
+    transition:
+        opacity 0.6s ease,
+        translate 0.6s cubic-bezier(0.2, 0.65, 0.3, 1),
+        transform 0.35s ease,
+        border-color 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+.microbiome.is-animated .microbiome-card.is-active {
+    opacity: 1;
+    translate: 0 0;
+    border-color: var(--sage);
+}
+
+/* ---------- 10.8 Vitamin-Karten: Ranking mit Lebensmittelfotos ----------
+   Helle Grafik oben in der Karte: links pflanzliche, rechts tierische
+   Quellen, jeweils vom niedrigsten zum höchsten Gehalt.
+   Raster mit --cols gleich breiten Spalten (im HTML am .vf gesetzt):
+   Reihe 1 Labels · Reihe 2 Werte · Reihe 3 Foto · Reihe 4 Namen.
+   --split = Anzahl pflanzlicher Spalten → dort steht die Trennlinie.
+   --span  = wie viele Spalten ein Label überspannt.
+   Fotos: Bilder/vitamine/ (freigestellte PNGs, am besten Querformat 16:9). */
+
+/* Grafik reicht bis an den Kartenrand (hebt das Padding der Karte auf) */
+.vitamin-figure {
+    margin: -30px -30px 26px;
+    border-radius: var(--radius-card) var(--radius-card) 0 0;
+    overflow: hidden;
+}
+
+.vf {
+    container-type: inline-size;              /* cqw-Abstände wachsen mit der Kartenbreite */
+    background: linear-gradient(to bottom, #f6f1e6, #eee7d8);
+    text-align: center;
+}
+
+.vf-in {
+    padding: 8cqw 5cqw 5cqw;
+}
+
+/* .vitamin-figure davor, damit die Grundwerte von „.food-group-card p“ nicht greifen */
+.vitamin-figure .vf-title {
+    font-family: var(--font-heading);
+    font-size: clamp(36px, 3.6vw, 52px);
+    font-weight: 600;
+    line-height: 1;
+    color: var(--deep);
+}
+
+.vitamin-figure .vf-sub {
+    margin-top: 10px;
+    font-size: 15px;
+    color: var(--muted);
+}
+
+.vf-photo-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
+    align-items: end;
+    row-gap: 14px;
+    margin-top: 36px;
+}
+
+/* Trennlinie zwischen pflanzlichen und tierischen Quellen */
+.vf-photo-grid--split::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(100% * var(--split) / var(--cols));
+    border-left: 1px solid var(--line-dark);
+}
+
+.vitamin-figure .vf-label {
+    grid-column: span var(--span, 1);
+    align-self: start;
+    margin: 0;                                /* hebt „.food-group-card p + p“ auf */
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: var(--green);
+}
+
+.vf-val {
+    margin-top: 10px;
+    font-family: var(--font-heading);
+    font-size: 30px;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--deep);
+}
+
+.vf-val em {
+    display: block;
+    margin-top: 2px;
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 700;
+    color: var(--muted);
+}
+
+/* ein Foto pro Vitamin über alle Spalten; max-height begrenzt die Kartenlänge */
+.vf-photo {
+    grid-column: 1 / -1;
+    width: 100%;
+    height: auto;
+    max-height: 240px;
+    padding-top: 10px;
+    object-fit: contain;
+    object-position: center bottom;
+    filter: drop-shadow(0 8px 10px rgba(38, 56, 46, 0.15));
+}
+
+.vf-name {
+    display: block;
+    align-self: start;
+    padding: 0 2px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    line-height: 1.4;
+    color: var(--ink);
+}
+
+/* Hinweis mit Sternchen (z. B. angereicherte Hefeflocken) */
+.vitamin-figure .vf-note {
+    margin-top: 18px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+
+/* #####################################################################
+   11. GESUNDHEITSRECHNER – calculator.html
+   (Hintergrund, Blöcke und Titel kommen aus Abschnitt 7)
+##################################################################### */
+
+/* ---------- 11.1 Blöcke ---------- */
+
+.calc-section {
+    scroll-margin-top: 20px;
+    background: linear-gradient(160deg, #f8f5ee 0%, #e9ece0 55%, #d5ddc9 100%);
+    color: var(--ink);
+}
+
+.calc-section-head {
+    margin-bottom: 55px;
+}
+
+/* ---------- 11.2 Karten ---------- */
+
+.goal-layout {
+    align-items: start;
+}
+
+.calc-card {
+    min-width: 0;
+    padding: 38px;
+    background: rgba(255, 255, 255, 0.65);
+    border: 1px solid rgba(38, 56, 46, 0.1);
+    border-radius: 26px;
+    box-shadow: 0 20px 55px rgba(38, 56, 46, 0.06);
+}
+
+.calc-card-title {
+    display: block;
+    margin-bottom: 22px;
+    font-size: 28px;
+    color: var(--deep);
+}
+
+/* ---------- 11.3 Formulare ---------- */
+
+.calc-form {
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+}
+
+.calc-field {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+}
+
+.calc-field legend {
+    float: left;
+    width: 100%;
+    padding: 0;
+}
+
+.calc-field legend + * {
+    clear: both;
+}
+
+.calc-field legend:not(.calc-card-title),
+.calc-label {
+    margin-bottom: 10px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.calc-label small {
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: none;
+}
+
+.calc-input-grid .calc-label {
+    margin-bottom: 0;
+}
+
+/* Eingabefeld */
+.calc-input {
+    display: flex;
+    align-items: center;
+    height: 58px;
+    padding: 0 18px;
+    background: var(--white);
+    border: 1px solid rgba(38, 56, 46, 0.16);
+    border-radius: var(--space-2);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.calc-input:focus-within {
+    border-color: var(--green);
+    box-shadow: 0 0 0 4px rgba(170, 181, 155, 0.35);
+}
+
+.calc-input input {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: var(--font-heading);
+    font-size: 24px;
+    font-weight: 500;
+    color: var(--deep);
+}
+
+.calc-input input::placeholder {
+    color: rgba(38, 56, 46, 0.25);
+}
+
+.calc-input input::-webkit-outer-spin-button,
+.calc-input input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.calc-input input[type="number"] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+.calc-input em {
+    padding-left: 8px;
+    font-style: normal;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+}
+
+/* Segment-Buttons (Geschlecht, Tempo) */
+.calc-segment {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    padding: 6px;
+    background: rgba(170, 181, 155, 0.22);
+    border-radius: 20px;
+}
+
+.calc-segment-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.calc-segment label {
+    cursor: pointer;
+}
+
+/* versteckte Radio-Buttons */
+.calc-segment input,
+.goal-option input,
+.activity-option input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.calc-segment span {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-height: 48px;
+    padding: 10px;
+    border-radius: 15px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--green);
+    text-align: center;
+    transition: background 0.25s ease, color 0.25s ease;
+}
+
+.calc-segment span small {
+    font-size: 10px;
+    font-weight: 600;
+    opacity: 0.7;
+}
+
+.calc-segment label:hover span {
+    background: rgba(255, 255, 255, 0.55);
+}
+
+.calc-segment input:checked + span {
+    background: var(--green);
+    color: var(--cream);
+}
+
+.calc-segment input:focus-visible + span,
+.goal-option input:focus-visible + .goal-option-inner,
+.activity-option input:focus-visible + span,
+.calc-button:focus-visible {
+    outline: 3px solid var(--green);
+    outline-offset: 2px;
+}
+
+/* Button */
+.calc-button {
+    justify-content: space-between;
+    gap: 25px;
+    align-self: flex-start;
+    padding: 18px 26px;
+    border: none;
+    background: var(--green);
+    color: var(--cream);
+    font-size: 12px;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.calc-button span {
+    font-size: 18px;
+}
+
+.calc-button:hover {
+    background: var(--deep);
+    transform: translateY(-3px);
+}
+
+.calc-error {
+    min-height: 1em;
+    margin-top: -10px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--error);
+}
+
+.calc-error:empty {
+    display: none;
+}
+
+/* Text-Link */
+.calc-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    align-self: flex-start;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--green);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--green);
+    transition: gap 0.3s ease;
+}
+
+.calc-link:hover {
+    gap: 15px;
+}
+
+.calc-link span {
+    font-size: 15px;
+}
+
+/* ---------- 11.4 Schritt 01: BMI-Ergebnis ---------- */
+
+.bmi-result {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Platzhalter, solange noch nichts berechnet wurde */
+.calc-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    min-height: 260px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.calc-empty-icon {
+    font-size: 42px;
+    color: var(--sage);
+}
+
+.calc-result-label {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+    color: var(--muted);
+}
+
+.bmi-value-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin: 10px 0 34px;
+}
+
+.bmi-value {
+    font-size: clamp(72px, 8vw, 110px);
+    line-height: 0.9;
+    letter-spacing: -2px;
+    color: var(--deep);
+}
+
+.bmi-badge {
+    padding: 8px 16px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    color: var(--deep);
+}
+
+.seg-under,  .badge-under  { background: var(--bmi-under); }
+.seg-normal, .badge-normal { background: var(--bmi-normal); }
+.seg-over,   .badge-over   { background: var(--bmi-over); }
+.seg-obese,  .badge-obese  { background: var(--bmi-obese); }
+
+/* Skala */
+.bmi-scale {
+    position: relative;
+    padding-bottom: 26px;
+}
+
+.bmi-scale-bar {
+    display: flex;
+    gap: 3px;
+    height: 14px;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.bmi-scale-bar .seg:nth-child(1) { width: 14%; }
+.bmi-scale-bar .seg:nth-child(2) { width: 26%; }
+.bmi-scale-bar .seg:nth-child(3) { width: 20%; }
+.bmi-scale-bar .seg:nth-child(4) { width: 40%; }
+
+.bmi-marker {
+    position: absolute;
+    top: -6px;
+    left: 0;
+    width: 26px;
+    height: 26px;
+    transform: translateX(-50%);
+    background: var(--white);
+    border: 5px solid var(--deep);
+    border-radius: 50%;
+    box-shadow: 0 6px 16px rgba(25, 37, 31, 0.25);
+    transition: left 0.8s cubic-bezier(0.2, 0.65, 0.3, 1);
+}
+
+.bmi-scale-values span {
+    position: absolute;
+    bottom: 0;
+    transform: translateX(-50%);
+    font-size: 10px;
+    font-weight: 800;
+    color: var(--muted);
+}
+
+/* Legende */
+.bmi-legend {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 18px;
+    margin: 22px 0 26px;
+}
+
+.bmi-legend li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.bmi-legend i {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.bmi-legend small {
+    margin-left: auto;
+    font-weight: 600;
+    color: var(--muted);
+}
+
+.bmi-text {
+    padding: 18px 22px;
+    margin-bottom: 26px;
+    background: rgba(170, 181, 155, 0.2);
+    border-left: 3px solid var(--sage);
+    border-radius: var(--radius-small);
+    font-size: 13.5px;
+    line-height: 1.8;
+    color: var(--muted);
+}
+
+.bmi-text strong {
+    color: var(--deep);
+}
+
+/* ---------- 11.5 Schritt 02: Ziel & Aktivität ---------- */
+
+.goal-options {
+    margin-bottom: 18px;
+}
+
+.goal-option {
+    position: relative;
+    cursor: pointer;
+}
+
+.goal-option-inner {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    height: 100%;
+    min-height: 230px;
+    padding: 28px;
+    border-radius: var(--space-3);
+    background: rgba(255, 255, 255, 0.6);
+    border: 2px solid rgba(38, 56, 46, 0.08);
+    transition:
+        transform 0.35s ease,
+        background 0.35s ease,
+        border-color 0.35s ease,
+        color 0.35s ease;
+}
+
+.goal-option:hover .goal-option-inner {
+    border-color: var(--sage);
+}
+
+.goal-option-icon {
+    position: absolute;
+    top: 22px;
+    right: 22px;
+    width: 48px;
+    height: 48px;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.goal-option strong {
+    margin-top: auto;
+    font-size: clamp(30px, 3vw, 42px);
+    line-height: 0.95;
+    color: var(--deep);
+}
+
+.goal-option small {
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--muted);
+}
+
+/* ausgewähltes Ziel */
+.goal-option input:checked + .goal-option-inner {
+    background: var(--green);
+    border-color: var(--green);
+}
+
+.goal-option input:checked + .goal-option-inner strong {
+    color: var(--cream);
+}
+
+.goal-option input:checked + .goal-option-inner small {
+    color: rgba(244, 240, 231, 0.7);
+}
+
+.goal-option input:checked + .goal-option-inner .goal-option-icon {
+    background: var(--sage);
+    transform: rotate(-8deg);
+}
+
+/* Aktivitätslevel */
+.activity-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.activity-option {
+    cursor: pointer;
+}
+
+.activity-option span {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 15px 20px 15px 52px;
+    border-radius: var(--space-2);
+    background: var(--white);
+    border: 1px solid rgba(38, 56, 46, 0.1);
+    transition: border-color 0.25s ease, background 0.25s ease;
+}
+
+.activity-option span::before {
+    content: "";
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    width: 18px;
+    height: 18px;
+    transform: translateY(-50%);
+    border: 2px solid rgba(38, 56, 46, 0.3);
+    border-radius: 50%;
+    transition: border 0.25s ease;
+}
+
+.activity-option strong {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--deep);
+}
+
+.activity-option small {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.activity-option:hover span {
+    border-color: var(--sage);
+}
+
+.activity-option input:checked + span {
+    background: rgba(170, 181, 155, 0.25);
+    border-color: var(--green);
+}
+
+.activity-option input:checked + span::before {
+    border: 6px solid var(--green);
+}
+
+/* ---------- 11.6 Schritt 03: Kalorien-Ergebnis ---------- */
+
+.calc-empty-dark {
+    min-height: 220px;
+    border-radius: 26px;
+    border: 1px dashed rgba(38, 56, 46, 0.25);
+    color: var(--muted);
+}
+
+.kcal-output {
+    align-items: center;
+}
+
+.kcal-ring-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+/* Ring: Protein (Oliv) / Kohlenhydrate (Salbei) / Fett (Gelb) */
+.kcal-ring {
+    --p: 30;
+    --c: 40;
+    width: min(100%, 360px);
+    aspect-ratio: 1 / 1;
+    padding: 22px;
+    border-radius: 50%;
+    background: conic-gradient(
+        var(--olive) 0 calc(var(--p) * 1%),
+        var(--sage) calc(var(--p) * 1%) calc((var(--p) + var(--c)) * 1%),
+        var(--yellow) calc((var(--p) + var(--c)) * 1%) 100%
+    );
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.2);
+    animation: kcalPop 0.8s cubic-bezier(0.2, 0.65, 0.3, 1) both;
+}
+
+.kcal-ring-inner {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 50%;
+    background: var(--white);
+}
+
+.kcal-ring-inner strong {
+    font-size: clamp(60px, 6.5vw, 92px);
+    line-height: 0.9;
+    letter-spacing: -2px;
+    color: var(--deep);
+}
+
+.kcal-ring-inner span {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--green);
+}
+
+.kcal-goal-label {
+    max-width: 280px;
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--muted);
+}
+
+/* Makro-Karten (Raster: Abschnitt 2) */
+.macro-grid {
+    margin-bottom: 26px;
+}
+
+.macro-card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 22px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.65);
+    border: 1px solid rgba(38, 56, 46, 0.1);
+}
+
+.macro-dot {
+    width: 12px;
+    height: 12px;
+    margin-bottom: 10px;
+    border-radius: 50%;
+}
+
+.macro-protein .macro-dot { background: var(--olive); }
+.macro-carbs .macro-dot   { background: var(--sage); }
+.macro-fat .macro-dot     { background: var(--yellow); }
+
+.macro-card small {
+    color: var(--muted);
+}
+
+.macro-card strong {
+    font-size: clamp(30px, 3vw, 40px);
+    line-height: 1;
+    color: var(--deep);
+}
+
+.macro-card > span:last-child {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--green);
+}
+
+/* Werte-Liste */
+.kcal-facts {
+    margin-bottom: 26px;
+    border-top: 1px solid var(--line-dark);
+}
+
+.kcal-facts li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: var(--space-2) 0;
+    border-bottom: 1px solid var(--line-dark);
+}
+
+.kcal-facts span {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.kcal-facts strong {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--deep);
+    white-space: nowrap;
+}
+
+.kcal-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 28px;
+}
+
+/* ---------- 11.7 Hinweise ---------- */
+
+.calc-warning {
+    margin-bottom: 26px;
+    padding: 18px 22px;
+    border-radius: var(--space-2);
+    background: rgba(229, 216, 182, 0.45);      /* helles Gelb (--yellow) */
+    border-left: 3px solid var(--level-yellow);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.calc-warning p + p {
+    margin-top: 10px;
+}
+
+.calc-warning strong,
+.calc-disclaimer strong {
+    color: var(--deep);
+}
+
+.calc-disclaimer {
+    margin-top: 70px;
+    padding-top: 25px;
+    border-top: 1px solid var(--line-dark);
+    font-size: 12px;
+    line-height: 1.8;
+    color: var(--muted);
+}
+
+
+/* =====================================================================
+   12. ANIMATIONEN
+===================================================================== */
+
+/* ---------- 12.1 Keyframes ---------- */
+
+/* Startseite: Hero-Bild zoomt beim Laden */
+@keyframes heroZoom {
+    from { transform: scale(1.08); opacity: 0.7; }
+    to   { transform: scale(1);    opacity: 1; }
+}
+
+/* Startseite: Rezepte-Slider */
+@keyframes recipesSlide {
+    from { transform: translateX(0); }
+    to   { transform: translateX(calc(-50% - 14px)); }
+}
+
+/* Startseite: News-Laufband */
+@keyframes newsTicker {
+    from { transform: translateX(0); }
+    to   { transform: translateX(calc(-50% - 24px)); }
+}
+
+/* Startseite: pulsierender Live-Punkt */
+@keyframes newsPulse {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0.3; }
+}
+
+/* Rechner: Kalorien-Ring */
+@keyframes kcalPop {
+    from { transform: scale(0.85) rotate(-25deg); opacity: 0; }
+    to   { transform: scale(1) rotate(0);         opacity: 1; }
+}
+
+/* ---------- 12.2 Einblenden beim Scrollen (Klasse per JavaScript) ----------
+   scroll.js ist auf allen Seiten eingebunden (Startseite + Unterseiten) */
+
+.reveal,
+.scroll-image {
+    opacity: 0;
+    translate: 0 35px;
+}
+
+.reveal {
+    /* Hover-Effekte der Karten (transform, Rahmen, Schatten, Hintergrund) bleiben erhalten */
+    transition:
+        opacity 0.85s ease,
+        translate 0.85s cubic-bezier(0.2, 0.65, 0.3, 1),
+        transform 0.35s ease,
+        border-color 0.35s ease,
+        box-shadow 0.35s ease,
+        background 0.3s ease;
+}
+
+.scroll-image {
+    transition: opacity 1s ease, translate 1s ease;
+}
+
+.reveal.visible,
+.scroll-image.visible {
+    opacity: 1;
+    translate: 0 0;
+}
+
+.reveal-delay-1 { transition-delay: 0.15s; }
+.reveal-delay-2 { transition-delay: 0.3s; }
+.reveal-delay-3 { transition-delay: 0.45s; }
+
+
+/* =====================================================================
+   13. MEDIA QUERIES
+   ---------------------------------------------------------------------
+   Desktop     ab 1025px   → Grundwerte oben (12 Spalten)
+   Desktop XL  ab 1440px   → breiterer Container, größerer Abstand
+   Tablet      bis 1024px  → meist 2 Boxen pro Reihe
+   Navigation  bis 900px   → Menü zum Aufklappen
+   Smartphone  bis 600px   → 1 Box pro Reihe
+===================================================================== */
+
+/* ---------- 13.1 Desktop XL (ab 1440px) ---------- */
+
+@media (min-width: 1440px) {
+
+    :root {
+        --container: 1360px;
+        --content: 1200px;
+        --gutter: var(--space-4);             /* 32px */
+    }
+}
+
+
+/* ---------- 13.2 Tablet (bis 1024px) ---------- */
+
+@media (max-width: 1024px) {
+
+    /* Navigation: Links enger, damit alle in eine Zeile passen */
+    .nav-links {
+        gap: 20px;
+    }
+
+    .nav-links a {
+        font-size: 14px;
+    }
+
+    /* Rezepte-Dropdown 2 × 2 statt 4 nebeneinander */
+    .nav-dropdown--rezepte {
+        --dropdown-cols: 2;
+    }
+
+    /* Raster: Spaltenbreiten anpassen */
+    .page-steps > * {
+        grid-column: span 6;                  /* 2 pro Reihe */
+    }
+
+    .recipe-grid > * {
+        grid-column: span 4;                  /* 3 pro Reihe */
+    }
+
+    /* :nth-child(n) = alle Kinder; nötig, damit die Regel
+       :first-child / :last-child aus Abschnitt 2.2 überschreibt */
+    .news-layout > :nth-child(n),
+    .kcal-output > :nth-child(n),
+    .recipe-detail-top > :nth-child(n),
+    .recipe-detail-body > :nth-child(n),
+    .food-group-list > *,
+    .myths-facts-layout > *,
+    .calc-layout > *,
+    .goal-options > * {
+        grid-column: 1 / -1;                  /* ganze Breite */
+    }
+
+    .myths-facts-layout {
+        row-gap: 75px;                        /* Abstand Mythen ↔ Fakten */
+    }
+
+    /* Startseite */
+    .feature-card {
+        width: 60%;
+    }
+
+    .goal-card {
+        height: 380px;
+    }
+
+    .news-intro {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 25px;
+    }
+
+    .news-feature {
+        min-height: 380px;
+    }
+
+    /* Rezepte */
+    #rezepte {
+        padding: 90px 6%;
+    }
+
+    .recipe-detail {
+        padding: 120px 6% 90px;
+    }
+
+    .recipe-detail-image {
+        position: relative;
+        top: 0;
+        max-width: 520px;
+    }
+
+    .recipe-detail-body {
+        margin-top: 60px;
+    }
+
+    /* Ernährungsberater */
+    .knowledge-card {
+        padding: 27px;
+    }
+
+    .knowledge-card h4 {
+        font-size: 24px;
+    }
+
+    /* Rechner */
+    .goal-option-inner {
+        min-height: 150px;
+    }
+}
+
+
+/* ---------- 13.3 Navigation als Menü zum Aufklappen (bis 900px) ----------
+   Ab hier passen Logo und alle Links nicht mehr in eine Zeile
+   (Tablet hochkant + Smartphone). */
+
+@media (max-width: 900px) {
+
+    /* Navigation: Menü zum Aufklappen */
+    .navbar {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+    }
+
+    .navbar.scrolled {
+        top: 8px;
+    }
+
+    .menu-toggle {
+        display: block;
+        order: 2;
+    }
+
+    .nav-links {
+        display: none;
+        order: 4;
+        width: 100%;
+        max-height: calc(100dvh - 110px);     /* langes Menü bleibt im Bild und scrollt */
+        overflow-y: auto;
+        justify-content: flex-start;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+        padding: 25px 5px 12px;
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .nav-links a {
+        font-size: 13px;
+    }
+
+    /* Dropdown: Unterpunkte stehen direkt im aufgeklappten Menü */
+    .nav-dropdown-toggle span {
+        display: none;
+    }
+
+    .nav-dropdown-menu,
+    .nav-dropdown:hover .nav-dropdown-menu,
+    .nav-dropdown:focus-within .nav-dropdown-menu {
+        position: static;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        width: 100%;
+        padding: 14px 0 0 14px;
+        background: none;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        border: 0;
+        border-left: 1px solid var(--line-light);
+        border-radius: 0;
+        box-shadow: none;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+    }
+
+    .nav-dropdown-menu::before,
+    .nav-dropdown-group p {
+        display: none;
+    }
+
+    .nav-dropdown-group {
+        padding: 0;
+    }
+
+    .nav-dropdown-menu .nav-dropdown-title {
+        font-size: 16px;
+    }
+
+    .nav-dropdown-title span {
+        display: inline;
+        margin: 0 8px 0 0;
+    }
+
+    .nav-dropdown-group ul {
+        gap: 8px;
+        padding: 8px 0 0 12px;
+        border-top: 0;
+    }
+
+    /* Rezepte: auf dem Handy nur die vier Mahlzeiten (Kategorien
+       stehen auf der Seite selbst), damit das Menü kurz bleibt */
+    .nav-dropdown--rezepte .nav-dropdown-group ul {
+        display: none;
+    }
+}
+
+
+/* ---------- 13.4 Smartphone (bis 600px) ---------- */
+
+@media (max-width: 600px) {
+
+    /* Tokens: kleinere Abstände und Radien */
+    :root {
+        --gutter: var(--space-2);             /* 16px */
+        --gutter-wide: var(--gutter);         /* 12 Spalten passen sonst nicht auf schmale Displays */
+        --frame: 10px;
+        --card-inset: 16px;
+        --block-gap: var(--space-2);
+        --radius-panel: 28px;
+    }
+
+    /* Raster: alle Boxen untereinander */
+    .goal-grid > *,
+    .page-steps > *,
+    .macro-grid > *,
+    .calc-input-grid > *,
+    .recipe-grid > * {
+        grid-column: 1 / -1;
+    }
+
+    .bmi-legend {
+        grid-template-columns: 1fr;
+    }
+
+    .nutrition-tiles {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    /* Footer */
+    .footer-top {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .footer-logo {
+        letter-spacing: -4px;
+    }
+
+    /* Startseite */
+    .hero-side-text {
+        display: none;
+    }
+
+    .feature-card {
+        left: 6%;
+        right: 6%;
+        width: auto;
+        padding: 35px 28px;
+    }
+
+    .feature-card h3 {
+        font-size: 40px;
+    }
+
+    .planner-intro,
+    .planner-bottom,
+    .planner-action {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .planner-intro {
+        gap: 25px;
+    }
+
+    .goal-card {
+        height: 300px;
+    }
+
+    .recipes-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .news-section {
+        margin: 60px var(--card-inset);
+        padding: 50px 6% 40px;
+    }
+
+    .news-ticker {
+        gap: 12px;
+    }
+
+    .news-ticker-label {
+        padding: 7px 12px;
+        font-size: 9px;
+    }
+
+    .news-feature {
+        padding: 26px;
+    }
+
+    .news-item {
+        grid-template-columns: 84px minmax(0, 1fr);
+        gap: var(--space-2);
+    }
+
+    .news-item .news-arrow {
+        display: none;
+    }
+
+    .news-footer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    /* Unterseiten: Blöcke */
+    .page-hero {
+        padding: 120px 6% 70px;
+    }
+
+    .food-pyramid-section,
+    .nutri-score-section,
+    .myths-section,
+    .guide-section,
+    .calc-section {
+        padding: 75px 6%;
+    }
+
+    /* Unterseiten: Titel etwas enger (Worttrennung: Abschnitt 3.2) */
+    .page-heading h1,
+    .recipe-intro h1,
+    .pyramid-intro h2,
+    .food-group-heading h2,
+    .nutri-score-intro h2,
+    .myths-intro h2,
+    .calc-section-head h2 {
+        letter-spacing: -1px;
+    }
+
+    .page-heading h1,
+    .recipe-intro h1 {
+        font-size: clamp(40px, 12vw, 56px);
+    }
+
+    .pyramid-intro h2,
+    .nutri-score-intro h2,
+    .myths-intro h2,
+    .calc-section-head h2 {
+        font-size: clamp(40px, 11vw, 50px);
+    }
+
+    .pyramid-intro p,
+    .food-group-heading p,
+    .nutri-score-intro p,
+    .myths-intro p,
+    .page-heading p,
+    .calc-section-head p,
+    .recipe-intro p {
+        font-size: 16px;
+    }
+
+    /* Rezepte */
+    .recipe-hero {
+        padding: 130px 0 30px;
+    }
+
+    .recipe-stage {
+        width: 150vw;
+    }
+
+    #rezepte {
+        padding: 75px 6%;
+    }
+
+    .recipe-meals {
+        padding: 0 6% 75px;
+    }
+
+    #rezepte .pill {
+        padding: 10px 17px;
+        font-size: 13px;
+    }
+
+    .recipe-group {
+        margin-top: 60px;
+    }
+
+    .recipe-group-head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .recipe-detail {
+        padding: 110px 6% 75px;
+    }
+
+    .recipe-section {
+        padding: 26px 22px;
+    }
+
+    /* Ernährungsberater */
+    .pyramid-legend,
+    .nutri-score-legend {
+        gap: 12px;
+        font-size: 13px;
+    }
+
+    .food-group-card {
+        padding: 23px;
+    }
+
+    .food-group-card h3,
+    .microbiome-card h4 {
+        font-size: 25px;
+    }
+
+    .nutri-score-explanation {
+        padding: 30px 24px;
+    }
+
+    .nutri-score-explanation h3 {
+        font-size: 32px;
+    }
+
+    .nutri-score-disclaimer {
+        padding: 20px;
+    }
+
+    .nutri-click-zone {
+        border-radius: 8px;
+    }
+
+    .myths-intro {
+        margin-bottom: 50px;
+    }
+
+    .food-group-heading {
+        margin-top: 70px;
+    }
+
+    .to-top {
+        margin-top: 50px;
+    }
+
+    .column-heading {
+        margin-bottom: 30px;
+    }
+
+    .knowledge-card {
+        padding: 26px;
+    }
+
+    .knowledge-card h4 {
+        font-size: 25px;
+    }
+
+    .pyramid-conclusion,
+    .myths-conclusion {
+        padding: 28px;
+    }
+
+    .pyramid-conclusion,
+    .myths-conclusion {
+        margin-top: 60px;
+    }
+
+    .pyramid-conclusion h3,
+    .myths-conclusion h3 {
+        font-size: 28px;
+    }
+
+    /* Ernährungsberater: Karten-Bausteine */
+    .guide-bars li {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 6px 12px;
+    }
+
+    .guide-bar-track {
+        grid-column: 1 / -1;
+        order: 3;
+    }
+
+    .guide-split {
+        height: 64px;
+    }
+
+    .guide-split span {
+        font-size: 11px;
+    }
+
+    /* Ernährungsberater: Mikrobiom untereinander, Darm klein oben */
+    .microbiome {
+        grid-template-columns: minmax(0, 1fr);
+        margin-bottom: 50px;
+    }
+
+    .microbiome-figure {
+        top: 80px;
+        max-width: 150px;
+        margin: 0 auto 10px;
+        z-index: 1;
+    }
+
+    .microbiome-text {
+        gap: 24px;
+        padding: 0;
+    }
+
+    .microbiome-cards {
+        gap: var(--gutter);
+    }
+
+    .microbiome.is-animated .microbiome-card {
+        translate: 0 24px;
+    }
+
+    /* Ernährungsberater: Vitamin-Grafik bleibt lesbar,
+       bei vielen Spalten lässt sie sich seitlich wischen */
+    .vitamin-figure {
+        margin: -23px -23px 22px;             /* = Karten-Padding auf dem Handy */
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .vf {
+        min-width: calc(var(--cols, 3) * 84px);
+    }
+
+    .vf-val {
+        font-size: 24px;
+    }
+
+    .vitamin-figure .vf-label {
+        letter-spacing: 1px;
+    }
+
+    /* Rechner */
+    .calc-card {
+        padding: 26px 22px;
+    }
+
+    .macro-card {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .macro-dot {
+        margin: 0;
+    }
+
+    .macro-card strong {
+        margin-left: auto;
+        font-size: 30px;
+    }
+}
+
+
+/* ---------- 13.5 Reduzierte Bewegung (Systemeinstellung) ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    .reveal,
+    .scroll-image {
+        opacity: 1;
+        translate: none;
+    }
+
+    .reveal,
+    .scroll-image,
+    .navbar,
+    .menu-toggle span,
+    .nav-dropdown-menu,
+    .nav-dropdown-toggle span,
+    .round-link,
+    .goal-card,
+    .goal-card img,
+    .category-card,
+    .category-card img,
+    .news-feature,
+    .news-feature-image,
+    .news-item,
+    .news-item-image img,
+    .food-group-card,
+    .nutri-click-zone,
+    .knowledge-card,
+    .knowledge-source,
+    .pyramid-back,
+    .to-top span,
+    .page-steps a,
+    .goal-option-inner,
+    .goal-option-icon,
+    .bmi-marker,
+    .calc-button,
+    .recipe-card,
+    .recipe-card-image img,
+    .recipe-card-arrow {
+        transition: none;
+    }
+
+    .hero-image > img,
+    .kcal-ring,
+    .recipes-track,
+    .news-ticker-track,
+    .news-ticker-label::before {
+        animation: none;
+    }
+}

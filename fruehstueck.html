@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="de">
+<!-- ==========================================================
+     FRÜHSTÜCK – fruehstueck.html
+     Teil der Rezepte (Übersicht: rezepte.html).
+     Die Karten kommen aus rezepte-daten.js, rezepte.js zeigt nur
+     die Mahlzeit aus data-meal="fruehstueck" an.
+     Adresse mit Kategorie, z. B. fruehstueck.html#vegan, setzt den Filter.
+========================================================== -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Gesunde Frühstücksrezepte für den Uni-Alltag: vom Protein-Toast über Overnight-Oats bis zur Smoothie-Bowl – mit Nährwerten und Filter nach Ernährungsform.">
+    <meta name="keywords" content="Frühstück, gesundes Frühstück, Frühstücksrezepte, Protein-Frühstück, Overnight Oats, Smoothie-Bowl, vegan, vegetarisch, glutenfrei">
+    <title>Frühstück – Rezepte – UniBite</title>
+    <link rel="icon" type="image/png" href="Bilder/favicon.png">
+    <link rel="apple-touch-icon" href="Bilder/favicon.png">
+
+    <!-- Schriften (wie auf den anderen Seiten) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="global.css">
+</head>
+<body class="nutrition-body meal-fruehstueck">
+
+    <!-- ========================================
+         NAVIGATION
+    ======================================== -->
+    <nav class="navbar subpage-nav" aria-label="Hauptnavigation">
+        <a href="index.html" class="logo">Uni<span>Bite.</span><img src="Bilder/favicon.png" alt="" class="logo-icon"></a>
+
+        <button class="menu-toggle" type="button" aria-controls="main-menu" aria-expanded="false" aria-label="Menü öffnen">
+            <span></span>
+            <span></span>
+        </button>
+
+        <div class="nav-links" id="main-menu">
+            <a href="index.html">Startseite</a>
+
+            <!-- Ernährungsberater mit Dropdown (öffnet bei Hover und Tastatur-Fokus, auf dem Handy stehen die Unterpunkte direkt im Menü) -->
+            <div class="nav-dropdown">
+                <a href="nutrition.html" class="nav-dropdown-toggle">Ernährungsberater <span aria-hidden="true">▾</span></a>
+                <div class="nav-dropdown-menu">
+                    <div class="nav-dropdown-group">
+                        <a href="ernaehrungsgrundlagen.html" class="nav-dropdown-title"><span>01</span>Ernährungsgrundlagen</a>
+                        <p>Die Basis einer gesunden Ernährung verstehen</p>
+                        <ul>
+                            <li><a href="ernaehrungsgrundlagen.html#ernaehrungspyramide">Ernährungspyramide</a></li>
+                            <li><a href="ernaehrungsgrundlagen.html#makronaehrstoffe">Makronährstoffe</a></li>
+                            <li><a href="ernaehrungsgrundlagen.html#wasser">Wasser &amp; Flüssigkeit</a></li>
+                        </ul>
+                    </div>
+                    <div class="nav-dropdown-group">
+                        <a href="naehrstoffe.html" class="nav-dropdown-title"><span>02</span>Nährstoffe im Detail</a>
+                        <p>Was unser Körper wirklich braucht</p>
+                        <ul>
+                            <li><a href="naehrstoffe.html#vitamine">Vitamine</a></li>
+                            <li><a href="naehrstoffe.html#mineralstoffe">Mineralstoffe</a></li>
+                            <li><a href="naehrstoffe.html#ballaststoffe">Ballaststoffe</a></li>
+                        </ul>
+                    </div>
+                    <div class="nav-dropdown-group">
+                        <a href="ernaehrung-gesundheit.html" class="nav-dropdown-title"><span>03</span>Ernährung &amp; Gesundheit</a>
+                        <p>Lebensmittel verstehen und Mythen aufklären</p>
+                        <ul>
+                            <li><a href="ernaehrung-gesundheit.html#nutriscore">Nutri-Score</a></li>
+                            <li><a href="ernaehrung-gesundheit.html#darmgesundheit">Darmgesundheit</a></li>
+                            <li><a href="ernaehrung-gesundheit.html#mythen">Mythen &amp; Fakten</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <a href="calculator.html">Kalkulator</a>
+
+            <!-- Rezepte mit Dropdown: vier Mahlzeiten mit ihren Kategorien -->
+            <div class="nav-dropdown nav-dropdown--rezepte">
+                <a href="rezepte.html" class="nav-dropdown-toggle active">Rezepte <span aria-hidden="true">▾</span></a>
+                <div class="nav-dropdown-menu">
+                    <div class="nav-dropdown-group">
+                        <a href="fruehstueck.html" class="nav-dropdown-title" aria-current="page"><span>01</span>Frühstück</a>
+                        <p>Starte deinen Tag</p>
+                        <ul>
+                            <li><a href="fruehstueck.html#abnehmen">Abnehmen</a></li>
+                            <li><a href="fruehstueck.html#zunehmen">Zunehmen</a></li>
+                            <li><a href="fruehstueck.html#vegan">Vegan</a></li>
+                            <li><a href="fruehstueck.html#vegetarisch">Vegetarisch</a></li>
+                            <li><a href="fruehstueck.html#glutenfrei">Glutenfrei</a></li>
+                        </ul>
+                    </div>
+                    <div class="nav-dropdown-group">
+                        <a href="mittagessen.html" class="nav-dropdown-title"><span>02</span>Mittagessen</a>
+                        <p>Frisch und ausgewogen</p>
+                        <ul>
+                            <li><a href="mittagessen.html#abnehmen">Abnehmen</a></li>
+                            <li><a href="mittagessen.html#zunehmen">Zunehmen</a></li>
+                            <li><a href="mittagessen.html#vegan">Vegan</a></li>
+                            <li><a href="mittagessen.html#vegetarisch">Vegetarisch</a></li>
+                            <li><a href="mittagessen.html#glutenfrei">Glutenfrei</a></li>
+                        </ul>
+                    </div>
+                    <div class="nav-dropdown-group">
+                        <a href="abendessen.html" class="nav-dropdown-title"><span>03</span>Abendessen</a>
+                        <p>Ende deinen Tag gut</p>
+                        <ul>
+                            <li><a href="abendessen.html#abnehmen">Abnehmen</a></li>
+                            <li><a href="abendessen.html#zunehmen">Zunehmen</a></li>
+                            <li><a href="abendessen.html#vegan">Vegan</a></li>
+                            <li><a href="abendessen.html#vegetarisch">Vegetarisch</a></li>
+                            <li><a href="abendessen.html#glutenfrei">Glutenfrei</a></li>
+                        </ul>
+                    </div>
+                    <div class="nav-dropdown-group">
+                        <a href="snacks.html" class="nav-dropdown-title"><span>04</span>Snacks</a>
+                        <p>Kleine Bisse für zwischendurch</p>
+                        <ul>
+                            <li><a href="snacks.html#abnehmen">Abnehmen</a></li>
+                            <li><a href="snacks.html#zunehmen">Zunehmen</a></li>
+                            <li><a href="snacks.html#vegan">Vegan</a></li>
+                            <li><a href="snacks.html#vegetarisch">Vegetarisch</a></li>
+                            <li><a href="snacks.html#glutenfrei">Glutenfrei</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <a href="studentenleben.html">Studentenleben</a>
+        </div>
+    </nav>
+
+
+    <main>
+
+        <!-- ================= SEITENKOPF + KATEGORIEN =================
+             Gleicher Aufbau wie auf nutrition.html.
+             Bild im Hintergrund: global.css bei .meal-fruehstueck (Abschnitt 9.6)
+             Klick auf eine Karte setzt den Filter unten (rezepte.js). -->
+        <section class="page-hero" id="top">
+            <div class="page-heading">
+                <h1>Früh<span>stück</span></h1>
+                <p>Starte deinen Tag mit Energie: schnelle, ausgewogene Frühstücksideen – vom Protein-Toast bis zur Smoothie-Bowl.</p>
+            </div>
+
+            <ol class="page-steps">
+                <li>
+                    <a href="#alle">
+                        <strong>Alle Rezepte</strong>
+                        <small>Alle Rezepte dieser Mahlzeit</small>
+                    </a>
+                </li>
+                <li>
+                    <a href="#abnehmen">
+                        <strong>Abnehmen</strong>
+                        <small>Leicht und sättigend</small>
+                    </a>
+                </li>
+                <li>
+                    <a href="#zunehmen">
+                        <strong>Zunehmen</strong>
+                        <small>Mehr Energie und Eiweiß</small>
+                    </a>
+                </li>
+                <li>
+                    <a href="#vegan">
+                        <strong>Vegan</strong>
+                        <small>Rein pflanzlich</small>
+                    </a>
+                </li>
+                <li>
+                    <a href="#vegetarisch">
+                        <strong>Vegetarisch</strong>
+                        <small>Ohne Fleisch und Fisch</small>
+                    </a>
+                </li>
+                <li>
+                    <a href="#glutenfrei">
+                        <strong>Glutenfrei</strong>
+                        <small>Ohne Gluten</small>
+                    </a>
+                </li>
+            </ol>
+        </section>
+
+
+        <!-- ================= REZEPTE DIESER MAHLZEIT ================= -->
+        <section id="rezepte">
+
+            <!-- Filter nach Ernährungsform -->
+            <span class="filter-label">ERNÄHRUNGSFORM</span>
+            <div class="pill-row" id="recipeFilter" role="group" aria-label="Rezepte filtern">
+                <button class="pill active" type="button" data-filter="alle" aria-pressed="true">Alle</button>
+                <button class="pill" type="button" data-filter="Abnehmen" aria-pressed="false">Abnehmen</button>
+                <button class="pill" type="button" data-filter="Zunehmen" aria-pressed="false">Zunehmen</button>
+                <button class="pill" type="button" data-filter="Vegan" aria-pressed="false">Vegan</button>
+                <button class="pill" type="button" data-filter="Vegetarisch" aria-pressed="false">Vegetarisch</button>
+                <button class="pill" type="button" data-filter="Glutenfrei" aria-pressed="false">Glutenfrei</button>
+            </div>
+
+            <!-- Abschnitte: Frühstück · Mittagessen · Abendessen · Snacks -->
+            <div id="recipeGroups" data-meal="fruehstueck" aria-live="polite"></div>
+
+            <div class="info-box" id="recipeEmpty" hidden>
+                Für diese Auswahl gibt es gerade kein Rezept.
+            </div>
+
+            <p class="note">
+                Alle Nährwerte sind Schätzwerte pro Portion. Je nach verwendetem Produkt,
+                Marke und Zubereitung können die tatsächlichen Nährwerte abweichen.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- ========================================
+         FOOTER (wie Startseite)
+    ======================================== -->
+    <footer class="footer">
+
+        <div class="footer-top">
+            <a href="index.html" class="footer-logo">
+                <img src="Bilder/favicon.png" alt="" class="footer-logo-icon">
+                <span class="footer-logo-text">Uni<span>Bite.</span></span>
+            </a>
+        </div>
+
+        <div class="footer-bottom">
+            <span>© <span id="year">2026</span> UNIBITE</span>
+            <div>
+                <a href="#top">Zurück nach oben</a>
+            </div>
+        </div>
+
+    </footer>
+
+    <!-- Reihenfolge wichtig: erst die Daten, dann rezepte.js -->
+    <script src="nav.js"></script>
+    <script src="rezepte-daten.js"></script>
+    <script src="rezepte.js"></script>
+    <script src="scroll.js"></script>
+</body>
+</html>

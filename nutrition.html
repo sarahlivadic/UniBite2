@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<!-- ==========================================================
+     ERNÄHRUNGSBERATER – nutrition.html
+     Übersicht: Die Inhalte stehen auf drei Unterseiten
+     (ernaehrungsgrundlagen.html · naehrstoffe.html · ernaehrung-gesundheit.html).
+     Die Karten und das Dropdown in der Navigation führen dorthin.
+========================================================== -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Der UniBite-Ernährungsberater: Ernährungspyramide, Makronährstoffe, Vitamine, Mineralstoffe, Ballaststoffe, Nutri-Score, Darmgesundheit und Ernährungsmythen – verständlich erklärt.">
+    <meta name="keywords" content="Ernährungsberater, Ernährungswissen, Ernährungspyramide, Makronährstoffe, Vitamine, Mineralstoffe, Ballaststoffe, Nutri-Score, Darmgesundheit, Ernährungsmythen">
+    <title>Ernährungsberater – UniBite</title>
+    <link rel="icon" type="image/png" href="Bilder/favicon.png">
+    <link rel="apple-touch-icon" href="Bilder/favicon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="global.css">
+</head>
+
+<body class="nutrition-body">
+
+    <!-- ================= NAVIGATION ================= -->
+    <nav class="navbar subpage-nav" aria-label="Hauptnavigation">
+        <a href="index.html" class="logo">Uni<span>Bite.</span><img src="Bilder/favicon.png" alt="" class="logo-icon"></a>
+
+        <button class="menu-toggle" type="button" aria-controls="main-menu" aria-expanded="false" aria-label="Menü öffnen">
+            <span></span>
+            <span></span>
+        </button>
+
+        <div class="nav-links" id="main-menu">
+            <a href="index.html">Startseite</a>
+
+            <!-- Ernährungsberater mit Dropdown (öffnet bei Hover und Tastatur-Fokus, auf dem Handy stehen die Unterpunkte direkt im Menü) -->
+            <div class="nav-dropdown">
+                <a href="nutrition.html" class="nav-dropdown-toggle active" aria-current="page">Ernährungsberater <span aria-hidden="true">▾</span></a>
+                <div class="nav-dropdown-menu">
+                    <div class="nav-dropdown-group">
+                        <a href="ernaehrungsgrundlagen.html" class="nav-dropdown-title"><span>01</span>Ernährungsgrundlagen</a>
+                        <p>Die Basis einer gesunden Ernährung verstehen</p>
+                        <ul>
+                            <li><a href="ernaehrungsgrundlagen.html#ernaehrungspyramide">Ernährungspyramide</a></li>
+                            <li><a href="ernaehrungsgrundlagen.html#makronaehrstoffe">Makronährstoffe</a></li>
+                            <li><a href="ernaehrungsgrundlagen.html#wasser">Wasser &amp; Flüssigkeit</a></li>
+                        </ul>
+                    </div>
+                    <div class="nav-dropdown-group">
+                        <a href="naehrstoffe.html" class="nav-dropdown-title"><span>02</span>Nährstoffe im Detail</a>
+                        <p>Was unser Körper wirklich braucht</p>
+                        <ul>
+                            <li><a href="naehrstoffe.html#vitamine">Vitamine</a></li>
+                            <li><a href="naehrstoffe.html#mineralstoffe">Mineralstoffe</a></li>
+                            <li><a href="naehrstoffe.html#ballaststoffe">Ballaststoffe</a></li>
+                        </ul>
+                    </div>
+                    <div class="nav-dropdown-group">
+                        <a href="ernaehrung-gesundheit.html" class="nav-dropdown-title"><span>03</span>Ernährung &amp; Gesundheit</a>
+                        <p>Lebensmittel verstehen und Mythen aufklären</p>
+                        <ul>
+                            <li><a href="ernaehrung-gesundheit.html#nutriscore">Nutri-Score</a></li>
+                            <li><a href="ernaehrung-gesundheit.html#darmgesundheit">Darmgesundheit</a></li>
+                            <li><a href="ernaehrung-gesundheit.html#mythen">Mythen &amp; Fakten</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <a href="calculator.html">Kalkulator</a>
+
+            <!-- Rezepte mit Dropdown: vier Mahlzeiten mit ihren Kategorien -->
+            <div class="nav-dropdown nav-dropdown--rezepte">
+                <a href="rezepte.html" class="nav-dropdown-toggle">Rezepte <span aria-hidden="true">▾</span></a>
+                <div class="nav-dropdown-menu">
+                    <div class="nav-dropdown-group">
+                        <a href="fruehstueck.html" class="nav-dropdown-title"><span>01</span>Frühstück</a>
+                        <p>Starte deinen Tag</p>
+                        <ul>
+                            <li><a href="fruehstueck.html#abnehmen">Abnehmen</a></li>
+                            <li><a href="fruehstueck.html#zunehmen">Zunehmen</a></li>
+                            <li><a href="fruehstueck.html#vegan">Vegan</a></li>
+                            <li><a href="fruehstueck.html#vegetarisch">Vegetarisch</a></li>
+                            <li><a href="fruehstueck.html#glutenfrei">Glutenfrei</a></li>
+                        </ul>
+                    </div>
+                    <div class="nav-dropdown-group">
+                        <a href="mittagessen.html" class="nav-dropdown-title"><span>02</span>Mittagessen</a>
+                        <p>Frisch und ausgewogen</p>
+                        <ul>
+                            <li><a href="mittagessen.html#abnehmen">Abnehmen</a></li>
+                            <li><a href="mittagessen.html#zunehmen">Zunehmen</a></li>
+                            <li><a href="mittagessen.html#vegan">Vegan</a></li>
+                            <li><a href="mittagessen.html#vegetarisch">Vegetarisch</a></li>
+                            <li><a href="mittagessen.html#glutenfrei">Glutenfrei</a></li>
+                        </ul>
+                    </div>
+                    <div class="nav-dropdown-group">
+                        <a href="abendessen.html" class="nav-dropdown-title"><span>03</span>Abendessen</a>
+                        <p>Ende deinen Tag gut</p>
+                        <ul>
+                            <li><a href="abendessen.html#abnehmen">Abnehmen</a></li>
+                            <li><a href="abendessen.html#zunehmen">Zunehmen</a></li>
+                            <li><a href="abendessen.html#vegan">Vegan</a></li>
+                            <li><a href="abendessen.html#vegetarisch">Vegetarisch</a></li>
+                            <li><a href="abendessen.html#glutenfrei">Glutenfrei</a></li>
+                        </ul>
+                    </div>
+                    <div class="nav-dropdown-group">
+                        <a href="snacks.html" class="nav-dropdown-title"><span>04</span>Snacks</a>
+                        <p>Kleine Bisse für zwischendurch</p>
+                        <ul>
+                            <li><a href="snacks.html#abnehmen">Abnehmen</a></li>
+                            <li><a href="snacks.html#zunehmen">Zunehmen</a></li>
+                            <li><a href="snacks.html#vegan">Vegan</a></li>
+                            <li><a href="snacks.html#vegetarisch">Vegetarisch</a></li>
+                            <li><a href="snacks.html#glutenfrei">Glutenfrei</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <a href="studentenleben.html">Studentenleben</a>
+        </div>
+    </nav>
+
+
+    <main>
+
+        <!-- ================= SEITENKOPF + INHALTSVERZEICHNIS =================
+             Gleicher Aufbau wie auf calculator.html. Jede Reihe = eine Unterseite.
+             Bild im Hintergrund: global.css bei .nutrition-body (--hero-image) -->
+        <section class="page-hero" id="top">
+            <div class="page-heading">
+                <h1>Ernährungs&shy;<span>berater</span></h1>
+                <p>Wissen, das dich nährt: von der Ernährungspyramide bis zur Darmgesundheit – verständlich erklärt und alltagstauglich.</p>
+            </div>
+
+            <ol class="page-steps">
+                <li>
+                    <a href="ernaehrungsgrundlagen.html#ernaehrungspyramide">
+                        <span class="page-step-number">GRUNDLAGEN</span>
+                        <strong>Ernährungspyramide</strong>
+                        <small>Lerne die Stufen kennen</small>
+                    </a>
+                </li>
+                <li>
+                    <a href="ernaehrungsgrundlagen.html#makronaehrstoffe">
+                        <span class="page-step-number">GRUNDLAGEN</span>
+                        <strong>Makronährstoffe</strong>
+                        <small>Energie und Baustoffe</small>
+                    </a>
+                </li>
+                <li>
+                    <a href="ernaehrungsgrundlagen.html#wasser">
+                        <span class="page-step-number">GRUNDLAGEN</span>
+                        <strong>Wasser &amp; Flüssigkeit</strong>
+                        <small>Genug trinken im Alltag</small>
+                    </a>
+                </li>
+                <li>
+                    <a href="naehrstoffe.html#vitamine">
+                        <span class="page-step-number">NÄHRSTOFFE</span>
+                        <strong>Vitamine</strong>
+                        <small>Kleine Mengen, große Wirkung</small>
+                    </a>
+                </li>
+                <li>
+                    <a href="naehrstoffe.html#mineralstoffe">
+                        <span class="page-step-number">NÄHRSTOFFE</span>
+                        <strong>Mineralstoffe</strong>
+                        <small>Mineralstoffe und Spurenelemente</small>
+                    </a>
+                </li>
+                <li>
+                    <a href="naehrstoffe.html#ballaststoffe">
+                        <span class="page-step-number">NÄHRSTOFFE</span>
+                        <strong>Ballaststoffe</strong>
+                        <small>Der unterschätzte Sattmacher</small>
+                    </a>
+                </li>
+                <li>
+                    <a href="ernaehrung-gesundheit.html#nutriscore">
+                        <span class="page-step-number">GESUNDHEIT</span>
+                        <strong>Nutri-Score</strong>
+                        <small>Verstehe die Buchstaben</small>
+                    </a>
+                </li>
+                <li>
+                    <a href="ernaehrung-gesundheit.html#darmgesundheit">
+                        <span class="page-step-number">GESUNDHEIT</span>
+                        <strong>Darmgesundheit</strong>
+                        <small>Gut für den Bauch</small>
+                    </a>
+                </li>
+                <li>
+                    <a href="ernaehrung-gesundheit.html#mythen">
+                        <span class="page-step-number">GESUNDHEIT</span>
+                        <strong>Mythen &amp; Fakten</strong>
+                        <small>Was stimmt wirklich?</small>
+                    </a>
+                </li>
+            </ol>
+        </section>
+
+    </main>
+
+
+    <!-- ================= FOOTER (wie Startseite) ================= -->
+    <footer class="footer">
+
+        <div class="footer-top">
+            <a href="index.html" class="footer-logo">
+                <img src="Bilder/favicon.png" alt="" class="footer-logo-icon">
+                <span class="footer-logo-text">Uni<span>Bite.</span></span>
+            </a>
+        </div>
+
+        <div class="footer-bottom">
+            <span>© <span id="year">2026</span> UNIBITE</span>
+            <div>
+                <a href="#top">Zurück nach oben</a>
+            </div>
+        </div>
+
+    </footer>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+    <script src="nav.js"></script>
+    <script src="scroll.js"></script>
+
+</body>
+</html>

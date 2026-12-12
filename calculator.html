@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="de">
+<!-- ==========================================================
+     GESUNDHEITSRECHNER – calculator.html
+========================================================== -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Kostenloser BMI- und Kalorienrechner: BMI berechnen und den täglichen Kalorienbedarf mit Makronährstoffen für Abnehmen oder Zunehmen ermitteln.">
+    <meta name="keywords" content="BMI-Rechner, Kalorienrechner, Kalorienbedarf, Grundumsatz, Gesamtumsatz, Makronährstoffe, Abnehmen, Zunehmen, Mifflin-St-Jeor">
+    <title>Gesundheitsrechner – UniBite</title>
+    <link rel="icon" type="image/png" href="Bilder/favicon.png">
+    <link rel="apple-touch-icon" href="Bilder/favicon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="global.css">
+</head>
+
+<!-- nutrition-body = Hintergrundbild wie im Ernährungsberater,
+     calc-body = Farben + Bild im Seitenkopf (global.css, Abschnitt 7.1) -->
+<body class="nutrition-body calc-body">
+
+    <!-- ================= NAVIGATION ================= -->
+    <nav class="navbar subpage-nav" aria-label="Hauptnavigation">
+        <a href="index.html" class="logo">Uni<span>Bite.</span><img src="Bilder/favicon.png" alt="" class="logo-icon"></a>
+
+        <button class="menu-toggle" type="button" aria-controls="main-menu" aria-expanded="false" aria-label="Menü öffnen">
+            <span></span>
+            <span></span>
+        </button>
+
+        <div class="nav-links" id="main-menu">
+            <a href="index.html">Startseite</a>
+
+            <!-- Ernährungsberater mit Dropdown (öffnet bei Hover und Tastatur-Fokus, auf dem Handy stehen die Unterpunkte direkt im Menü) -->
+            <div class="nav-dropdown">
+                <a href="nutrition.html" class="nav-dropdown-toggle">Ernährungsberater <span aria-hidden="true">▾</span></a>
+                <div class="nav-dropdown-menu">
+                    <div class="nav-dropdown-group">
+                        <a href="ernaehrungsgrundlagen.html" class="nav-dropdown-title"><span>01</span>Ernährungsgrundlagen</a>
+                        <p>Die Basis einer gesunden Ernährung verstehen</p>
+                        <ul>
+                            <li><a href="ernaehrungsgrundlagen.html#ernaehrungspyramide">Ernährungspyramide</a></li>
+                            <li><a href="ernaehrungsgrundlagen.html#makronaehrstoffe">Makronährstoffe</a></li>
+                            <li><a href="ernaehrungsgrundlagen.html#wasser">Wasser &amp; Flüssigkeit</a></li>
+                        </ul>
+                    </div>
+                    <div class="nav-dropdown-group">
+                        <a href="naehrstoffe.html" class="nav-dropdown-title"><span>02</span>Nährstoffe im Detail</a>
+                        <p>Was unser Körper wirklich braucht</p>
+                        <ul>
+                            <li><a href="naehrstoffe.html#vitamine">Vitamine</a></li>
+                            <li><a href="naehrstoffe.html#mineralstoffe">Mineralstoffe</a></li>
+                            <li><a href="naehrstoffe.html#ballaststoffe">Ballaststoffe</a></li>
+                        </ul>
+                    </div>
+                    <div class="nav-dropdown-group">
+                        <a href="ernaehrung-gesundheit.html" class="nav-dropdown-title"><span>03</span>Ernährung &amp; Gesundheit</a>
+                        <p>Lebensmittel verstehen und Mythen aufklären</p>
+                        <ul>
+                            <li><a href="ernaehrung-gesundheit.html#nutriscore">Nutri-Score</a></li>
+                            <li><a href="ernaehrung-gesundheit.html#darmgesundheit">Darmgesundheit</a></li>
+                            <li><a href="ernaehrung-gesundheit.html#mythen">Mythen &amp; Fakten</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <a href="calculator.html" class="active" aria-current="page">Kalkulator</a>
+
+            <!-- Rezepte mit Dropdown: vier Mahlzeiten mit ihren Kategorien -->
+            <div class="nav-dropdown nav-dropdown--rezepte">
+                <a href="rezepte.html" class="nav-dropdown-toggle">Rezepte <span aria-hidden="true">▾</span></a>
+                <div class="nav-dropdown-menu">
+                    <div class="nav-dropdown-group">
+                        <a href="fruehstueck.html" class="nav-dropdown-title"><span>01</span>Frühstück</a>
+                        <p>Starte deinen Tag</p>
+                        <ul>
+                            <li><a href="fruehstueck.html#abnehmen">Abnehmen</a></li>
+                            <li><a href="fruehstueck.html#zunehmen">Zunehmen</a></li>
+                            <li><a href="fruehstueck.html#vegan">Vegan</a></li>
+                            <li><a href="fruehstueck.html#vegetarisch">Vegetarisch</a></li>
+                            <li><a href="fruehstueck.html#glutenfrei">Glutenfrei</a></li>
+                        </ul>
+                    </div>
+                    <div class="nav-dropdown-group">
+                        <a href="mittagessen.html" class="nav-dropdown-title"><span>02</span>Mittagessen</a>
+                        <p>Frisch und ausgewogen</p>
+                        <ul>
+                            <li><a href="mittagessen.html#abnehmen">Abnehmen</a></li>
+                            <li><a href="mittagessen.html#zunehmen">Zunehmen</a></li>
+                            <li><a href="mittagessen.html#vegan">Vegan</a></li>
+                            <li><a href="mittagessen.html#vegetarisch">Vegetarisch</a></li>
+                            <li><a href="mittagessen.html#glutenfrei">Glutenfrei</a></li>
+                        </ul>
+                    </div>
+                    <div class="nav-dropdown-group">
+                        <a href="abendessen.html" class="nav-dropdown-title"><span>03</span>Abendessen</a>
+                        <p>Ende deinen Tag gut</p>
+                        <ul>
+                            <li><a href="abendessen.html#abnehmen">Abnehmen</a></li>
+                            <li><a href="abendessen.html#zunehmen">Zunehmen</a></li>
+                            <li><a href="abendessen.html#vegan">Vegan</a></li>
+                            <li><a href="abendessen.html#vegetarisch">Vegetarisch</a></li>
+                            <li><a href="abendessen.html#glutenfrei">Glutenfrei</a></li>
+                        </ul>
+                    </div>
+                    <div class="nav-dropdown-group">
+                        <a href="snacks.html" class="nav-dropdown-title"><span>04</span>Snacks</a>
+                        <p>Kleine Bisse für zwischendurch</p>
+                        <ul>
+                            <li><a href="snacks.html#abnehmen">Abnehmen</a></li>
+                            <li><a href="snacks.html#zunehmen">Zunehmen</a></li>
+                            <li><a href="snacks.html#vegan">Vegan</a></li>
+                            <li><a href="snacks.html#vegetarisch">Vegetarisch</a></li>
+                            <li><a href="snacks.html#glutenfrei">Glutenfrei</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <a href="studentenleben.html">Studentenleben</a>
+        </div>
+    </nav>
+
+
+    <main>
+
+        <!-- ================= SEITENKOPF + INHALTSVERZEICHNIS =================
+             Bild im Hintergrund: global.css bei .calc-body (--hero-image) -->
+        <section class="page-hero" id="top">
+            <div class="page-heading">
+                <h1>Kalkulator</h1>
+                <p>Finde heraus, wo du stehst und wie viel Energie dein Körper jeden Tag braucht – egal ob du abnehmen oder zunehmen möchtest.</p>
+            </div>
+
+            <ol class="page-steps">
+                <li>
+                    <a href="#bmi">
+                        <strong>BMI-Check</strong>
+                        <small>Wo stehst du?</small>
+                    </a>
+                </li>
+                <li>
+                    <a href="#goal">
+                        <strong>Dein Ziel</strong>
+                        <small>Abnehmen oder zunehmen</small>
+                    </a>
+                </li>
+                <li>
+                    <a href="#calories">
+                        <strong>Tageskalorien</strong>
+                        <small>Dein persönlicher Bedarf</small>
+                    </a>
+                </li>
+            </ol>
+        </section>
+
+
+        <!-- ================= STEP 01 – BMI ================= -->
+        <section class="calc-section" id="bmi">
+            <div class="calc-section-head">
+                <span class="eyebrow">SCHRITT 01 / BODY-MASS-INDEX</span>
+                <h2>Dein <span>BMI</span></h2>
+                <p>Gib deine Daten ein. Wir nutzen sie für deinen BMI und später für deinen Kalorienbedarf.</p>
+            </div>
+
+            <div class="calc-layout">
+
+                <form class="calc-card calc-form" id="bmiForm" novalidate>
+
+                    <fieldset class="calc-field">
+                        <legend>Geschlecht</legend>
+                        <div class="calc-segment">
+                            <label>
+                                <input type="radio" name="sex" value="female" checked>
+                                <span>Weiblich</span>
+                            </label>
+                            <label>
+                                <input type="radio" name="sex" value="male">
+                                <span>Männlich</span>
+                            </label>
+                        </div>
+                    </fieldset>
+
+                    <div class="calc-input-grid">
+                        <label class="calc-field">
+                            <span class="calc-label">Alter</span>
+                            <span class="calc-input">
+                                <input type="number" id="age" min="16" max="100" placeholder="25" required>
+                                <em>Jahre</em>
+                            </span>
+                        </label>
+
+                        <label class="calc-field">
+                            <span class="calc-label">Grö&#7838;e</span>   <!-- ẞ = großes ß, damit in Großbuchstaben nicht „GRÖSSE“ steht -->
+                            <span class="calc-input">
+                                <input type="number" id="height" min="120" max="230" placeholder="170" required>
+                                <em>cm</em>
+                            </span>
+                        </label>
+
+                        <label class="calc-field">
+                            <span class="calc-label">Gewicht</span>
+                            <span class="calc-input">
+                                <input type="number" id="weight" min="30" max="300" step="0.1" placeholder="65" required>
+                                <em>kg</em>
+                            </span>
+                        </label>
+                    </div>
+
+                    <p class="calc-error" id="bmiError" role="alert"></p>
+
+                    <button type="submit" class="calc-button">
+                        BMI berechnen <span>→</span>
+                    </button>
+                </form>
+
+
+                <!-- Ergebnis BMI -->
+                <div class="calc-card bmi-result" id="bmiResult" aria-live="polite">
+
+                    <div class="calc-empty" id="bmiEmpty">
+                        <span class="calc-empty-icon">◎</span>
+                        <p>Hier erscheint dein BMI-Ergebnis.</p>
+                    </div>
+
+                    <div class="bmi-output" id="bmiOutput" hidden>
+                        <span class="calc-result-label">DEIN BMI</span>
+
+                        <div class="bmi-value-row">
+                            <strong class="bmi-value" id="bmiValue">0,0</strong>
+                            <span class="bmi-badge" id="bmiBadge">Normalgewicht</span>
+                        </div>
+
+                        <div class="bmi-scale">
+                            <div class="bmi-scale-bar">
+                                <span class="seg seg-under"></span>
+                                <span class="seg seg-normal"></span>
+                                <span class="seg seg-over"></span>
+                                <span class="seg seg-obese"></span>
+                            </div>
+                            <span class="bmi-marker" id="bmiMarker"></span>
+
+                            <div class="bmi-scale-values">
+                                <span style="left: 14%">18,5</span>
+                                <span style="left: 40%">25</span>
+                                <span style="left: 60%">30</span>
+                            </div>
+                        </div>
+
+                        <ul class="bmi-legend">
+                            <li><i class="seg-under"></i>Untergewicht <small>&lt; 18,5</small></li>
+                            <li><i class="seg-normal"></i>Normalgewicht <small>18,5 – 24,9</small></li>
+                            <li><i class="seg-over"></i>Übergewicht <small>25 – 29,9</small></li>
+                            <li><i class="seg-obese"></i>Adipositas <small>≥ 30</small></li>
+                        </ul>
+
+                        <p class="bmi-text" id="bmiText"></p>
+
+                        <a href="#goal" class="calc-link">Weiter zu deinem Ziel <span>↓</span></a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ================= STEP 02 – ZIEL ================= -->
+        <section class="calc-section" id="goal">
+            <div class="calc-section-head">
+                <span class="eyebrow">SCHRITT 02 / DEIN ZIEL</span>
+                <h2>Was ist dein <span>Ziel</span>?</h2>
+                <p>Wähle dein Ziel, wie aktiv du bist und wie schnell du es erreichen möchtest.</p>
+            </div>
+
+            <form id="goalForm" novalidate>
+
+                <!-- Ziel-Karten (2 nebeneinander) -->
+                <div class="goal-options">
+                    <label class="goal-option">
+                        <input type="radio" name="goal" value="lose" checked>
+                        <span class="goal-option-inner">
+                            <span class="goal-option-icon">↓</span>
+                            <strong>Abnehmen</strong>
+                            <small>Kaloriendefizit für gleichmäßigen Fettabbau</small>
+                        </span>
+                    </label>
+
+                    <label class="goal-option">
+                        <input type="radio" name="goal" value="gain">
+                        <span class="goal-option-inner">
+                            <span class="goal-option-icon">↑</span>
+                            <strong>Zunehmen</strong>
+                            <small>Kalorienüberschuss für Masseaufbau</small>
+                        </span>
+                    </label>
+                </div>
+
+
+                <div class="calc-layout goal-layout">
+
+                    <!-- Aktivität -->
+                    <fieldset class="calc-card calc-field">
+                        <legend class="calc-card-title">Aktivitätslevel</legend>
+
+                        <div class="activity-list">
+                            <label class="activity-option">
+                                <input type="radio" name="activity" value="1.2">
+                                <span>
+                                    <strong>Kaum aktiv</strong>
+                                    <small>Bürojob, wenig oder kein Sport</small>
+                                </span>
+                            </label>
+                            <label class="activity-option">
+                                <input type="radio" name="activity" value="1.375" checked>
+                                <span>
+                                    <strong>Leicht aktiv</strong>
+                                    <small>Sport an 1–3 Tagen pro Woche</small>
+                                </span>
+                            </label>
+                            <label class="activity-option">
+                                <input type="radio" name="activity" value="1.55">
+                                <span>
+                                    <strong>Mäßig aktiv</strong>
+                                    <small>Sport an 3–5 Tagen pro Woche</small>
+                                </span>
+                            </label>
+                            <label class="activity-option">
+                                <input type="radio" name="activity" value="1.725">
+                                <span>
+                                    <strong>Sehr aktiv</strong>
+                                    <small>Intensiver Sport an 6–7 Tagen pro Woche</small>
+                                </span>
+                            </label>
+                            <label class="activity-option">
+                                <input type="radio" name="activity" value="1.9">
+                                <span>
+                                    <strong>Extrem aktiv</strong>
+                                    <small>Körperliche Arbeit + tägliches Training</small>
+                                </span>
+                            </label>
+                        </div>
+                    </fieldset>
+
+
+                    <!-- Tempo + Zielgewicht -->
+                    <div class="calc-card calc-form">
+
+                        <fieldset class="calc-field" id="paceField">
+                            <legend class="calc-card-title">Tempo pro Woche</legend>
+                            <div class="calc-segment calc-segment-3">
+                                <label>
+                                    <input type="radio" name="pace" value="0.25">
+                                    <span>0,25 kg<small>Sanft</small></span>
+                                </label>
+                                <label>
+                                    <input type="radio" name="pace" value="0.5" checked>
+                                    <span>0,5 kg<small>Empfohlen</small></span>
+                                </label>
+                                <label>
+                                    <input type="radio" name="pace" value="0.75">
+                                    <span>0,75 kg<small>Ehrgeizig</small></span>
+                                </label>
+                            </div>
+                        </fieldset>
+
+                        <label class="calc-field" id="targetField">
+                            <span class="calc-label">Zielgewicht <small>(optional)</small></span>
+                            <span class="calc-input">
+                                <input type="number" id="targetWeight" min="30" max="300" step="0.1" placeholder="60">
+                                <em>kg</em>
+                            </span>
+                        </label>
+
+                        <p class="calc-error" id="goalError" role="alert"></p>
+
+                        <button type="submit" class="calc-button">
+                            Kalorien berechnen <span>→</span>
+                        </button>
+                    </div>
+
+                </div>
+            </form>
+        </section>
+
+
+        <!-- ================= STEP 03 – ERGEBNIS ================= -->
+        <section class="calc-section" id="calories">
+            <div class="calc-section-head">
+                <span class="eyebrow">SCHRITT 03 / TAGESKALORIEN</span>
+                <h2>Dein täglicher <span>Bedarf</span></h2>
+            </div>
+
+            <div class="calc-empty calc-empty-dark" id="kcalEmpty">
+                <span class="calc-empty-icon">◎</span>
+                <p>Fülle Schritt 01 und Schritt 02 aus, um deinen persönlichen Kalorienbedarf zu sehen.</p>
+            </div>
+
+            <div class="kcal-output" id="kcalOutput" hidden aria-live="polite">
+
+                <!-- Ring mit Kalorien -->
+                <div class="kcal-ring-wrap">
+                    <div class="kcal-ring" id="kcalRing">
+                        <div class="kcal-ring-inner">
+                            <strong id="kcalValue">0</strong>
+                            <span>kcal / Tag</span>
+                        </div>
+                    </div>
+                    <p class="kcal-goal-label" id="kcalGoalLabel"></p>
+                </div>
+
+                <!-- Makros + Details -->
+                <div class="kcal-details">
+
+                    <div class="macro-grid">
+                        <div class="macro-card macro-protein">
+                            <span class="macro-dot"></span>
+                            <small>EIWEISS</small>
+                            <strong id="proteinG">0 g</strong>
+                            <span id="proteinP">0 %</span>
+                        </div>
+                        <div class="macro-card macro-carbs">
+                            <span class="macro-dot"></span>
+                            <small>KOHLENHYDRATE</small>
+                            <strong id="carbsG">0 g</strong>
+                            <span id="carbsP">0 %</span>
+                        </div>
+                        <div class="macro-card macro-fat">
+                            <span class="macro-dot"></span>
+                            <small>FETT</small>
+                            <strong id="fatG">0 g</strong>
+                            <span id="fatP">0 %</span>
+                        </div>
+                    </div>
+
+                    <ul class="kcal-facts">
+                        <li><span>Grundumsatz</span><strong id="bmrValue">–</strong></li>
+                        <li><span>Gesamtumsatz pro Tag</span><strong id="tdeeValue">–</strong></li>
+                        <li><span>Anpassung an dein Ziel</span><strong id="adjustValue">–</strong></li>
+                        <li id="timeRow" hidden><span>Geschätzte Dauer bis zum Ziel</span><strong id="timeValue">–</strong></li>
+                    </ul>
+
+                    <div class="calc-warning" id="kcalWarning" hidden></div>
+
+                    <div class="kcal-actions">
+                        <a href="rezepte.html" class="calc-button">Passende Rezepte finden <span>→</span></a>
+                        <a href="#bmi" class="calc-link">Neu berechnen <span>↺</span></a>
+                    </div>
+                </div>
+            </div>
+
+            <p class="calc-disclaimer">
+                <strong>Hinweis:</strong> Diese Werte sind Schätzungen auf Basis der Mifflin-St-Jeor-Formel und dienen nur zur Orientierung.
+                Sie ersetzen keine Beratung durch Ärzt:innen oder Ernährungsfachkräfte – besonders in der Schwangerschaft, bei Erkrankungen oder für Personen unter 18 Jahren.
+            </p>
+        </section>
+
+    </main>
+
+
+    <!-- ================= FOOTER (wie Startseite) ================= -->
+    <footer class="footer">
+
+        <div class="footer-top">
+            <a href="index.html" class="footer-logo">
+                <img src="Bilder/favicon.png" alt="" class="footer-logo-icon">
+                <span class="footer-logo-text">Uni<span>Bite.</span></span>
+            </a>
+        </div>
+
+        <div class="footer-bottom">
+            <span>© <span id="year">2026</span> UNIBITE</span>
+            <div>
+                <a href="#top">Zurück nach oben</a>
+            </div>
+        </div>
+
+    </footer>
+
+
+    <script src="nav.js"></script>
+    <script src="calculator.js"></script>
+    <script src="scroll.js"></script>
+
+</body>
+</html>

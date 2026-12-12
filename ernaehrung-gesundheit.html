@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<!-- ==========================================================
+     ERNÄHRUNG & GESUNDHEIT – ernaehrung-gesundheit.html
+     Teil des Ernährungsberaters (Übersicht: nutrition.html)
+========================================================== -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ernährung und Gesundheit: den Nutri-Score verstehen, den Darm mit Präbiotika, Probiotika und fermentierten Lebensmitteln unterstützen und bekannte Ernährungsmythen prüfen.">
+    <meta name="keywords" content="Nutri-Score, Darmgesundheit, Mikrobiom, Präbiotika, Probiotika, fermentierte Lebensmittel, Ernährungsmythen, Ernährungsfakten">
+    <title>Ernährung &amp; Gesundheit – UniBite</title>
+    <link rel="icon" type="image/png" href="Bilder/favicon.png">
+    <link rel="apple-touch-icon" href="Bilder/favicon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="global.css">
+</head>
+
+<body class="nutrition-body">
+
+    <!-- ================= NAVIGATION ================= -->
+    <nav class="navbar subpage-nav" aria-label="Hauptnavigation">
+        <a href="index.html" class="logo">Uni<span>Bite.</span><img src="Bilder/favicon.png" alt="" class="logo-icon"></a>
+
+        <button class="menu-toggle" type="button" aria-controls="main-menu" aria-expanded="false" aria-label="Menü öffnen">
+            <span></span>
+            <span></span>
+        </button>
+
+        <div class="nav-links" id="main-menu">
+            <a href="index.html">Startseite</a>
+
+            <!-- Ernährungsberater mit Dropdown (öffnet bei Hover und Tastatur-Fokus, auf dem Handy stehen die Unterpunkte direkt im Menü) -->
+            <div class="nav-dropdown">
+                <a href="nutrition.html" class="nav-dropdown-toggle active">Ernährungsberater <span aria-hidden="true">▾</span></a>
+                <div class="nav-dropdown-menu">
+                    <div class="nav-dropdown-group">
+                        <a href="ernaehrungsgrundlagen.html" class="nav-dropdown-title"><span>01</span>Ernährungsgrundlagen</a>
+                        <p>Die Basis einer gesunden Ernährung verstehen</p>
+                        <ul>
+                            <li><a href="ernaehrungsgrundlagen.html#ernaehrungspyramide">Ernährungspyramide</a></li>
+                            <li><a href="ernaehrungsgrundlagen.html#makronaehrstoffe">Makronährstoffe</a></li>
+                            <li><a href="ernaehrungsgrundlagen.html#wasser">Wasser &amp; Flüssigkeit</a></li>
+                        </ul>
+                    </div>
+                    <div class="nav-dropdown-group">
+                        <a href="naehrstoffe.html" class="nav-dropdown-title"><span>02</span>Nährstoffe im Detail</a>
+                        <p>Was unser Körper wirklich braucht</p>
+                        <ul>
+                            <li><a href="naehrstoffe.html#vitamine">Vitamine</a></li>
+                            <li><a href="naehrstoffe.html#mineralstoffe">Mineralstoffe</a></li>
+                            <li><a href="naehrstoffe.html#ballaststoffe">Ballaststoffe</a></li>
+                        </ul>
+                    </div>
+                    <div class="nav-dropdown-group">
+                        <a href="ernaehrung-gesundheit.html" class="nav-dropdown-title" aria-current="page"><span>03</span>Ernährung &amp; Gesundheit</a>
+                        <p>Lebensmittel verstehen und Mythen aufklären</p>
+                        <ul>
+                            <li><a href="ernaehrung-gesundheit.html#nutriscore">Nutri-Score</a></li>
+                            <li><a href="ernaehrung-gesundheit.html#darmgesundheit">Darmgesundheit</a></li>
+                            <li><a href="ernaehrung-gesundheit.html#mythen">Mythen &amp; Fakten</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <a href="calculator.html">Kalkulator</a>
+
+            <!-- Rezepte mit Dropdown: vier Mahlzeiten mit ihren Kategorien -->
+            <div class="nav-dropdown nav-dropdown--rezepte">
+                <a href="rezepte.html" class="nav-dropdown-toggle">Rezepte <span aria-hidden="true">▾</span></a>
+                <div class="nav-dropdown-menu">
+                    <div class="nav-dropdown-group">
+                        <a href="fruehstueck.html" class="nav-dropdown-title"><span>01</span>Frühstück</a>
+                        <p>Starte deinen Tag</p>
+                        <ul>
+                            <li><a href="fruehstueck.html#abnehmen">Abnehmen</a></li>
+                            <li><a href="fruehstueck.html#zunehmen">Zunehmen</a></li>
+                            <li><a href="fruehstueck.html#vegan">Vegan</a></li>
+                            <li><a href="fruehstueck.html#vegetarisch">Vegetarisch</a></li>
+                            <li><a href="fruehstueck.html#glutenfrei">Glutenfrei</a></li>
+                        </ul>
+                    </div>
+                    <div class="nav-dropdown-group">
+                        <a href="mittagessen.html" class="nav-dropdown-title"><span>02</span>Mittagessen</a>
+                        <p>Frisch und ausgewogen</p>
+                        <ul>
+                            <li><a href="mittagessen.html#abnehmen">Abnehmen</a></li>
+                            <li><a href="mittagessen.html#zunehmen">Zunehmen</a></li>
+                            <li><a href="mittagessen.html#vegan">Vegan</a></li>
+                            <li><a href="mittagessen.html#vegetarisch">Vegetarisch</a></li>
+                            <li><a href="mittagessen.html#glutenfrei">Glutenfrei</a></li>
+                        </ul>
+                    </div>
+                    <div class="nav-dropdown-group">
+                        <a href="abendessen.html" class="nav-dropdown-title"><span>03</span>Abendessen</a>
+                        <p>Ende deinen Tag gut</p>
+                        <ul>
+                            <li><a href="abendessen.html#abnehmen">Abnehmen</a></li>
+                            <li><a href="abendessen.html#zunehmen">Zunehmen</a></li>
+                            <li><a href="abendessen.html#vegan">Vegan</a></li>
+                            <li><a href="abendessen.html#vegetarisch">Vegetarisch</a></li>
+                            <li><a href="abendessen.html#glutenfrei">Glutenfrei</a></li>
+                        </ul>
+                    </div>
+                    <div class="nav-dropdown-group">
+                        <a href="snacks.html" class="nav-dropdown-title"><span>04</span>Snacks</a>
+                        <p>Kleine Bisse für zwischendurch</p>
+                        <ul>
+                            <li><a href="snacks.html#abnehmen">Abnehmen</a></li>
+                            <li><a href="snacks.html#zunehmen">Zunehmen</a></li>
+                            <li><a href="snacks.html#vegan">Vegan</a></li>
+                            <li><a href="snacks.html#vegetarisch">Vegetarisch</a></li>
+                            <li><a href="snacks.html#glutenfrei">Glutenfrei</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <a href="studentenleben.html">Studentenleben</a>
+        </div>
+    </nav>
+
+
+    <main>
+
+        <!-- ================= SEITENKOPF + INHALTSVERZEICHNIS =================
+             Gleicher Aufbau wie auf nutrition.html.
+             Bild im Hintergrund: global.css bei .nutrition-body (--hero-image) -->
+        <section class="page-hero" id="top">
+            <div class="page-heading">
+                <h1>Ernährung &amp; <span>Gesundheit</span></h1>
+                <p>Lebensmittel verstehen und Mythen aufklären: Nutri-Score, Darmgesundheit und was an bekannten Ernährungsmythen dran ist.</p>
+            </div>
+
+            <ol class="page-steps">
+                <li>
+                    <a href="#nutriscore">
+                        <strong>Nutri-Score</strong>
+                        <small>Verstehe die Buchstaben</small>
+                    </a>
+                </li>
+                <li>
+                    <a href="#darmgesundheit">
+                        <strong>Darmgesundheit</strong>
+                        <small>Gut für den Bauch</small>
+                    </a>
+                </li>
+                <li>
+                    <a href="#mythen">
+                        <strong>Mythen &amp; Fakten</strong>
+                        <small>Was stimmt wirklich?</small>
+                    </a>
+                </li>
+            </ol>
+        </section>
+
+
+        <!-- =========================================
+             NUTRI-SCORE
+        ========================================= -->
+        <section class="nutri-score-section" id="nutriscore">
+
+            <div class="nutri-score-intro">
+
+                <h2>Der <span>Nutri-Score</span></h2>
+
+                <p>
+                    Der Nutri-Score hilft dir dabei, Lebensmittel beim Einkaufen
+                    besser miteinander zu vergleichen. Anhand der Farben und
+                    Buchstaben von A bis E kannst du schnell erkennen, welches
+                    Produkt eine günstigere Nährwertzusammensetzung hat.
+                </p>
+
+                <p class="nutri-hint">
+                    Klicke auf einen Buchstaben, um mehr über die jeweilige
+                    Bewertung zu erfahren.
+                </p>
+
+            </div>
+
+
+            <!-- INTERAKTIVES NUTRI-SCORE-BILD -->
+            <div class="nutri-score-visual">
+
+                <div class="nutri-score-image-wrapper">
+
+                    <img
+                        src="Bilder/nutriscore.png"
+                        alt="Nutri-Score von A bis E"
+                        class="nutri-score-image"
+                    >
+
+                    <!-- KLICKBEREICHE A BIS E -->
+                    <button class="nutri-click-zone score-a" type="button"
+                            data-score="A" aria-pressed="false"
+                            aria-label="Nutri-Score A"></button>
+
+                    <button class="nutri-click-zone score-b" type="button"
+                            data-score="B" aria-pressed="false"
+                            aria-label="Nutri-Score B"></button>
+
+                    <button class="nutri-click-zone score-c" type="button"
+                            data-score="C" aria-pressed="false"
+                            aria-label="Nutri-Score C"></button>
+
+                    <button class="nutri-click-zone score-d" type="button"
+                            data-score="D" aria-pressed="false"
+                            aria-label="Nutri-Score D"></button>
+
+                    <button class="nutri-click-zone score-e" type="button"
+                            data-score="E" aria-pressed="false"
+                            aria-label="Nutri-Score E"></button>
+
+                </div>
+
+            </div>
+
+
+            <!-- ERKLÄRUNG DER BUCHSTABEN -->
+            <div class="nutri-score-explanation" id="nutriScoreExplanation" aria-live="polite">
+
+                <h3 id="nutriScoreTitle">Was bedeuten die Buchstaben?</h3>
+
+                <p id="nutriScoreText">
+                    Wähle einen Buchstaben des Nutri-Scores aus,
+                    um mehr über seine Bedeutung zu erfahren.
+                </p>
+
+            </div>
+
+
+            <!-- LEGENDE -->
+            <div class="nutri-score-legend">
+
+                <div><span class="score-dot score-dot-a"></span>A – Dunkelgrün</div>
+                <div><span class="score-dot score-dot-b"></span>B – Hellgrün</div>
+                <div><span class="score-dot score-dot-c"></span>C – Gelb</div>
+                <div><span class="score-dot score-dot-d"></span>D – Orange</div>
+                <div><span class="score-dot score-dot-e"></span>E – Rot</div>
+
+            </div>
+
+
+            <!-- WICHTIGER HINWEIS -->
+            <div class="nutri-score-disclaimer">
+
+                <strong>Wichtig:</strong>
+
+                Der Nutri-Score ist eine Orientierungshilfe und kein vollständiges
+                Urteil darüber, wie gesund ein Lebensmittel ist. Für eine
+                ausgewogene Ernährung zählen auch die Vielfalt und die Menge
+                der Lebensmittel.
+
+            </div>
+
+
+            <a href="#top" class="to-top" aria-label="Zum Seitenanfang">
+                <span aria-hidden="true">↑</span>
+                NACH OBEN
+            </a>
+
+        </section>
+
+        <!-- =========================================
+             DARMGESUNDHEIT
+        ========================================= -->
+        <section class="guide-section" id="darmgesundheit">
+
+            <div class="myths-intro">
+
+                <h2>Darm<span>gesundheit</span></h2>
+
+                <p>
+                    Ein gesunder Darm beginnt auf dem Teller: was im Darm passiert
+                    und wie du ihn im Alltag unterstützen kannst.
+                </p>
+
+            </div>
+
+            <!-- MIKROBIOM: Darm füllt sich beim Scrollen, die Karten
+                 gleiten dabei nacheinander herein (mikrobiom.js) -->
+            <div class="microbiome" id="mikrobiom">
+
+                <figure class="microbiome-figure">
+                    <svg class="gut" viewBox="0 0 300 520" role="img" aria-label="Darm, der sich beim Scrollen mit Mikroorganismen füllt">
+                        <defs>
+                            <pattern id="gutDots" width="26" height="26" patternUnits="userSpaceOnUse">
+                                <circle cx="5"  cy="6"  r="3.4" fill="var(--level-green)"/>
+                                <circle cx="17" cy="4"  r="3"   fill="var(--bmi-under)"/>
+                                <circle cx="12" cy="14" r="3.6" fill="var(--yellow)"/>
+                                <circle cx="23" cy="15" r="3.2" fill="var(--level-green)"/>
+                                <circle cx="4"  cy="20" r="3"   fill="var(--bmi-under)"/>
+                                <circle cx="16" cy="23" r="3.4" fill="var(--citrus)" opacity=".75"/>
+                            </pattern>
+                        </defs>
+                        <path class="gut-glass"  d="M230 20 V70 Q230 90 210 90 H90 Q60 90 60 120 Q60 150 90 150 H210 Q250 150 250 190 Q250 230 210 230 H90 Q50 230 50 270 Q50 310 90 310 H210 Q250 310 250 350 Q250 390 210 390 H90 Q60 390 60 420 Q60 450 90 450 H200 V500"/>
+                        <path class="gut-inner"  d="M230 20 V70 Q230 90 210 90 H90 Q60 90 60 120 Q60 150 90 150 H210 Q250 150 250 190 Q250 230 210 230 H90 Q50 230 50 270 Q50 310 90 310 H210 Q250 310 250 350 Q250 390 210 390 H90 Q60 390 60 420 Q60 450 90 450 H200 V500"/>
+                        <path class="gut-fill"   d="M230 20 V70 Q230 90 210 90 H90 Q60 90 60 120 Q60 150 90 150 H210 Q250 150 250 190 Q250 230 210 230 H90 Q50 230 50 270 Q50 310 90 310 H210 Q250 310 250 350 Q250 390 210 390 H90 Q60 390 60 420 Q60 450 90 450 H200 V500" stroke="url(#gutDots)"/>
+                    </svg>
+                </figure>
+
+                <div class="microbiome-text">
+
+                    <h3>Das <span>Mikrobiom</span></h3>
+
+                    <div class="microbiome-cards">
+
+                        <article class="food-group-card microbiome-card">
+
+                            <span class="food-group-number">BILLIONEN MITBEWOHNER</span>
+
+                            <h4>Was im Darm passiert</h4>
+
+                            <p>
+                                In unserem Darm leben Billionen Mikroorganismen. Die Bakterien helfen,
+                                Ballaststoffe zu verwerten, bilden kurzkettige Fettsäuren als Energiequelle
+                                für die Darmschleimhaut, trainieren das Immunsystem und stehen im Austausch
+                                mit Stoffwechsel und Gehirn.
+                            </p>
+
+                        </article>
+
+                        <article class="food-group-card microbiome-card">
+
+                            <span class="food-group-number">VIELFALT ZÄHLT</span>
+
+                            <h4>Was den Darm beeinflusst</h4>
+
+                            <p>
+                                Wie vielfältig wir essen, beeinflusst, wie vielfältig auch die Bakterien sind.
+                                Stress, einseitige Ernährung, viel Zucker und Alkohol können das
+                                Gleichgewicht im Darm durcheinanderbringen.
+                            </p>
+
+                        </article>
+
+                        <article class="food-group-card microbiome-card">
+
+                            <span class="food-group-number">AKTUELLE FORSCHUNG</span>
+
+                            <h4>Was sicher ist</h4>
+
+                            <p>
+                                Die Forschung dazu ist sehr aktiv – vieles ist noch nicht abschließend
+                                verstanden. Sicher ist: Ballaststoffe, pflanzliche Vielfalt und
+                                regelmäßige Mahlzeiten unterstützen deinen Darm im Alltag.
+                            </p>
+
+                        </article>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="food-group-list">
+
+                <article class="food-group-card">
+
+                    <span class="food-group-number">FUTTER FÜR DIE GUTEN BAKTERIEN</span>
+
+                    <h3>Präbiotika</h3>
+
+                    <p>Ballaststoffe, die im Dickdarm vergoren werden.</p>
+                    <span class="guide-label">Stecken in</span><p>Zwiebel, Lauch, Knoblauch, Hafer, Banane, Hülsenfrüchte, Chicorée, Topinambur.</p>
+
+                </article>
+
+                <article class="food-group-card">
+
+                    <span class="food-group-number">LEBENDE KULTUREN</span>
+
+                    <h3>Probiotika</h3>
+
+                    <p>Lebende Mikroorganismen in ausreichender Menge.</p>
+                    <span class="guide-label">Stecken in</span><p>Joghurt, Kefir, Buttermilch mit lebenden Kulturen. Die Wirkung hängt vom Stamm ab.</p>
+
+                </article>
+
+                <article class="food-group-card">
+
+                    <span class="food-group-number">DURCH MIKROBEN VEREDELT</span>
+
+                    <h3>Fermentierte Lebensmittel</h3>
+
+                    <p>Sauerkraut und Kimchi (unerhitzt aus dem Kühlregal), Kefir, Miso, Tempeh.</p>
+                    <p>Kleine Portionen reichen, bei Unverträglichkeit langsam testen.</p>
+
+                </article>
+
+                <article class="food-group-card">
+
+                    <span class="food-group-number">WICHTIG</span>
+
+                    <h3>Wann zum Arzt?</h3>
+
+                    <p>Bei anhaltenden Bauchschmerzen, Blut im Stuhl, ungewolltem Gewichtsverlust oder Beschwerden über mehrere Wochen bitte ärztlich abklären lassen.</p>
+                    <p>Auch bei Verdacht auf Zöliakie oder andere Unverträglichkeiten nicht auf eigene Faust weglassen.</p>
+
+                </article>
+
+                <article class="food-group-card guide-wide">
+
+                    <span class="food-group-number">ALLTAG</span>
+
+                    <h3>Ernährung und Verdauung: 5 einfache Gewohnheiten</h3>
+
+                    <ul class="guide-list">
+                        <li><strong>Pflanzliche Vielfalt:</strong> möglichst viele verschiedene Gemüse, Obst, Vollkorn, Hülsenfrüchte, Nüsse und Kräuter pro Woche. Studien deuten darauf hin, dass mehr Vielfalt mit einem vielfältigeren Mikrobiom zusammenhängt.</li>
+                        <li>Ballaststoffe langsam steigern und genug trinken.</li>
+                        <li>Stark verarbeitete Produkte, viel Zucker und Alkohol eher selten.</li>
+                        <li>Regelmäßige Mahlzeiten, Bewegung und genug Schlaf unterstützen die Verdauung.</li>
+                        <li>Stress schlägt oft auf den Magen – kurze Pausen im Lernstress helfen auch dem Bauch.</li>
+                    </ul>
+
+                </article>
+
+            </div>
+
+
+            <a href="#top" class="to-top" aria-label="Zum Seitenanfang">
+                <span aria-hidden="true">↑</span>
+                NACH OBEN
+            </a>
+
+        </section>
+
+        <!-- =========================================
+             MYTHEN & FAKTEN
+        ========================================= -->
+        <section class="myths-section" id="mythen">
+
+            <!-- HEADER -->
+            <div class="myths-intro">
+
+                <h2>Mythen <span>&amp; Fakten</span></h2>
+
+                <p>
+                    Nicht alles, was man über Ernährung hört, stimmt auch.
+                    Hier erfährst du, welche Ernährungsmythen sich
+                    hartnäckig halten und was wirklich dahintersteckt.
+                </p>
+
+            </div>
+
+
+            <!-- TWO COLUMNS -->
+            <div class="myths-facts-layout">
+
+                <!-- LEFT: MYTHS -->
+                <div class="myths-column">
+
+                    <div class="column-heading">
+
+                        <h3>5 Ernährungsmythen</h3>
+
+                        <p>Was viele glauben, aber nicht immer stimmt.</p>
+
+                    </div>
+
+
+                    <!-- MYTH 1 -->
+                    <article class="knowledge-card myth-card">
+
+                        <span class="card-index">MYTHOS 01</span>
+
+                        <h4>Lebensmittel mit Nutri-Score E sind immer ungesund.</h4>
+
+                        <div class="card-line"></div>
+
+                        <span class="answer-label">DIE WAHRHEIT</span>
+
+                        <p>
+                            Nicht unbedingt! Der Nutri-Score bewertet die
+                            Nährwertzusammensetzung, aber nicht die gesamte
+                            Qualität eines Lebensmittels. Auch Produkte mit
+                            wenigen Zusatzstoffen können ein E erhalten.
+                        </p>
+
+                        <a href="https://www.bzfe.de/kueche-und-alltag/einkaufen/nutri-score"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="knowledge-source">
+                            Quelle ansehen <span>↗</span>
+                        </a>
+
+                    </article>
+
+
+                    <!-- MYTH 2 -->
+                    <article class="knowledge-card myth-card">
+
+                        <span class="card-index">MYTHOS 02</span>
+
+                        <h4>Lebensmittel ohne Zusatzstoffe sind automatisch gesund.</h4>
+
+                        <div class="card-line"></div>
+
+                        <span class="answer-label">DIE WAHRHEIT</span>
+
+                        <p>
+                            Auch natürliche Lebensmittel können viel Zucker,
+                            Fett oder Salz enthalten. Entscheidend ist nicht
+                            nur die Zutatenliste, sondern auch die
+                            Nährwertzusammensetzung.
+                        </p>
+
+                    </article>
+
+
+                    <!-- MYTH 3 -->
+                    <article class="knowledge-card myth-card">
+
+                        <span class="card-index">MYTHOS 03</span>
+
+                        <h4>Kohlenhydrate machen dick.</h4>
+
+                        <div class="card-line"></div>
+
+                        <span class="answer-label">DIE WAHRHEIT</span>
+
+                        <p>
+                            Kohlenhydrate sind wichtige Energielieferanten.
+                            Ob man zunimmt, hängt vor allem von der gesamten
+                            Energieaufnahme und dem Energieverbrauch ab.
+                        </p>
+
+                        <a href="https://www.dge.de/wissenschaft/referenzwerte/kohlenhydrate"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="knowledge-source">
+                            Quelle ansehen <span>↗</span>
+                        </a>
+
+                    </article>
+
+
+                    <!-- MYTH 4 -->
+                    <article class="knowledge-card myth-card">
+
+                        <span class="card-index">MYTHOS 04</span>
+
+                        <h4>Light-Produkte sind immer gesünder.</h4>
+
+                        <div class="card-line"></div>
+
+                        <span class="answer-label">DIE WAHRHEIT</span>
+
+                        <p>
+                            Weniger Fett oder Zucker bedeutet nicht automatisch,
+                            dass ein Produkt insgesamt gesünder ist.
+                            Ein Blick auf die Nährwerte lohnt sich.
+                        </p>
+
+                        <a href="https://www.verbraucherzentrale.de/wissen/lebensmittel/schlankheitsmittel-und-diaeten/diaeten-mit-bestimmten-produkten-das-koennen-schlankheitsmittel-13881"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="knowledge-source">
+                            Quelle ansehen <span>↗</span>
+                        </a>
+
+                    </article>
+
+
+                    <!-- MYTH 5 -->
+                    <article class="knowledge-card myth-card">
+
+                        <span class="card-index">MYTHOS 05</span>
+
+                        <h4>Tiefkühlgemüse ist weniger gesund als frisches Gemüse.</h4>
+
+                        <div class="card-line"></div>
+
+                        <span class="answer-label">DIE WAHRHEIT</span>
+
+                        <p>
+                            Das stimmt nicht grundsätzlich. Tiefkühlgemüse
+                            kann viele Vitamine und Mineralstoffe enthalten
+                            und ist eine gute Alternative zu frischem Gemüse.
+                        </p>
+
+                    </article>
+
+                </div>
+
+
+                <!-- RIGHT: FACTS -->
+                <div class="facts-column">
+
+                    <div class="column-heading">
+
+                        <h3>5 Ernährungsfakten</h3>
+
+                        <p>Was wissenschaftlich hinter gesunder Ernährung steckt.</p>
+
+                    </div>
+
+
+                    <!-- FACT 1 -->
+                    <article class="knowledge-card fact-card">
+
+                        <span class="card-index">FAKT 01</span>
+
+                        <h4>Der Nutri-Score ist eine Orientierungshilfe.</h4>
+
+                        <div class="card-line"></div>
+
+                        <span class="answer-label">GUT ZU WISSEN</span>
+
+                        <p>
+                            Er hilft dir, ähnliche Produkte anhand ihrer
+                            Nährwertzusammensetzung zu vergleichen. Er bewertet
+                            jedoch weder alle Inhaltsstoffe noch, ob ein Produkt
+                            frei von Zusatzstoffen ist.
+                        </p>
+
+                    </article>
+
+
+                    <!-- FACT 2 -->
+                    <article class="knowledge-card fact-card">
+
+                        <span class="card-index">FAKT 02</span>
+
+                        <h4>Ballaststoffe sind wichtig.</h4>
+
+                        <div class="card-line"></div>
+
+                        <span class="answer-label">GUT ZU WISSEN</span>
+
+                        <p>
+                            Vollkornprodukte, Gemüse, Obst und Hülsenfrüchte
+                            liefern Ballaststoffe, die unter anderem die
+                            Verdauung unterstützen.
+                        </p>
+
+                    </article>
+
+
+                    <!-- FACT 3 -->
+                    <article class="knowledge-card fact-card">
+
+                        <span class="card-index">FAKT 03</span>
+
+                        <h4>Ausreichend trinken ist wichtig.</h4>
+
+                        <div class="card-line"></div>
+
+                        <span class="answer-label">GUT ZU WISSEN</span>
+
+                        <p>
+                            Wasser ist lebensnotwendig und sollte die
+                            wichtigste Flüssigkeitsquelle im Alltag sein.
+                        </p>
+
+                    </article>
+
+
+                    <!-- FACT 4 -->
+                    <article class="knowledge-card fact-card">
+
+                        <span class="card-index">FAKT 04</span>
+
+                        <h4>Abwechslung macht eine ausgewogene Ernährung aus.</h4>
+
+                        <div class="card-line"></div>
+
+                        <span class="answer-label">GUT ZU WISSEN</span>
+
+                        <p>
+                            Kein einzelnes Lebensmittel liefert alle Nährstoffe,
+                            die dein Körper braucht. Deshalb ist eine
+                            abwechslungsreiche Auswahl wichtig.
+                        </p>
+
+                    </article>
+
+
+                    <!-- FACT 5 -->
+                    <article class="knowledge-card fact-card">
+
+                        <span class="card-index">FAKT 05</span>
+
+                        <h4>Auch Süßigkeiten dürfen dazugehören.</h4>
+
+                        <div class="card-line"></div>
+
+                        <span class="answer-label">GUT ZU WISSEN</span>
+
+                        <p>
+                            Eine ausgewogene Ernährung bedeutet nicht,
+                            dass du auf alles verzichten musst.
+                            Entscheidend sind die gesamte Ernährung
+                            und die Mengen, die du isst.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+
+            <!-- CONCLUSION -->
+            <div class="myths-conclusion">
+
+                <span>DAS WICHTIGSTE</span>
+
+                <h3>Wissen statt Ernährungsmythen.</h3>
+
+                <p>
+                    Eine gesunde Ernährung muss nicht kompliziert sein.
+                    Hinterfrage Ernährungstipps, informiere dich und
+                    finde heraus, was wirklich zu einem ausgewogenen
+                    Lebensstil beiträgt.
+                </p>
+
+            </div>
+
+
+            <a href="#top" class="to-top" aria-label="Zum Seitenanfang">
+                <span aria-hidden="true">↑</span>
+                NACH OBEN
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= FOOTER (wie Startseite) ================= -->
+    <footer class="footer">
+
+        <div class="footer-top">
+            <a href="index.html" class="footer-logo">
+                <img src="Bilder/favicon.png" alt="" class="footer-logo-icon">
+                <span class="footer-logo-text">Uni<span>Bite.</span></span>
+            </a>
+        </div>
+
+        <div class="footer-bottom">
+            <span>© <span id="year">2026</span> UNIBITE</span>
+            <div>
+                <a href="#top">Zurück nach oben</a>
+            </div>
+        </div>
+
+    </footer>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+    <script src="nav.js"></script>
+    <script src="nutriscore.js"></script>
+    <script src="mikrobiom.js"></script>
+    <script src="scroll.js"></script>
+
+</body>
+</html>
