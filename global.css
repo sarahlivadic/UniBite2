@@ -1350,6 +1350,7 @@ fieldset {
     z-index: 4;
     width: 42%;
     padding: 55px 45px;
+    scroll-margin-top: 15vh;                  /* Sprungziel von „Startseite“ (nav.js) */
 
     background: rgba(244, 240, 231, 0.78);
     backdrop-filter: blur(18px);
@@ -1434,6 +1435,7 @@ fieldset {
 .goal-card {
     height: 440px;
     padding: 25px;
+    scroll-margin-top: 15vh;                  /* Sprungziel von „Startseite“ (nav.js) */
     border: 2px solid transparent;
     border-radius: 18px;
     color: var(--cream);
@@ -1505,6 +1507,7 @@ fieldset {
 .planner-cta {
     gap: 25px;
     padding: 18px 25px;
+    scroll-margin-top: 50vh;                  /* Sprungziel von „Startseite“ (nav.js) */
     font-size: 10px;
 }
 
@@ -4667,17 +4670,18 @@ fieldset {
         font-size: 11px;
     }
 
-    /* Ernährungsberater: Mikrobiom untereinander, Darm klein oben */
+    /* Ernährungsberater: Mikrobiom untereinander, Darm steht über dem Text
+       und scrollt normal mit (nicht sticky, sonst liegt er auf den Karten) */
     .microbiome {
         grid-template-columns: minmax(0, 1fr);
         margin-bottom: 50px;
     }
 
     .microbiome-figure {
-        top: 80px;
-        max-width: 150px;
+        position: static;
+        width: 100%;
+        max-width: 190px;
         margin: 0 auto 10px;
-        z-index: 1;
     }
 
     .microbiome-text {
