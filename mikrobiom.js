@@ -13,6 +13,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const fill  = box && box.querySelector(".gut-fill");
     if (!box || !fill) return;
 
+    const figure = box.querySelector(".microbiome-figure");
     const cards = box.querySelectorAll(".microbiome-card");
 
     const length = fill.getTotalLength();
@@ -33,8 +34,16 @@ document.addEventListener("DOMContentLoaded", () => {
         const rect = box.getBoundingClientRect();
         const vh = window.innerHeight;
 
+        // Desktop + Tablet: Darm bleibt neben dem Text stehen (sticky)
         // 0 = Blockanfang erreicht 65 % der Fensterhöhe, 1 = Blockende erreicht 85 %
-        const progress = (vh * 0.65 - rect.top) / (rect.height - vh * 0.2);
+        let progress = (vh * 0.65 - rect.top) / (rect.height - vh * 0.2);
+
+        // Handy: Darm scrollt mit, darum füllt er sich, solange er im Bild ist
+        // 0 = Oberkante des Darms bei 75 % der Fensterhöhe, 1 = bei 20 %
+        if (getComputedStyle(figure).position !== "sticky") {
+            progress = (vh * 0.75 - figure.getBoundingClientRect().top) / (vh * 0.55);
+        }
+
         const p = Math.min(1, Math.max(0, progress));
 
         fill.style.strokeDashoffset = length * (1 - p);
