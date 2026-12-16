@@ -3,6 +3,7 @@
    - Navigation beim Scrollen dunkler (Klasse .scrolled)
    - Handy-Menü öffnen/schließen
    - aktuelles Jahr im Footer
+   - „Startseite“ führt zurück zur Karte, über die man gekommen ist
    In jeder HTML-Datei vor dem seiteneigenen Skript einbinden:
    <script src="nav.js"></script>
 ===================================================================== */
@@ -57,6 +58,34 @@ document.addEventListener("DOMContentLoaded", () => {
         document.addEventListener("keydown", event => {
             if (event.key === "Escape") setMenu(false);
         });
+    }
+
+
+    /* ---------- Zurück zur Karte auf der Startseite ----------
+       Klick auf eine Karte der Startseite merkt sich ihre id (oder die id
+       des Abschnitts). Auf den Unterseiten wird „Startseite“ damit zum
+       Sprunglink, z. B. index.html#karte-ernaehrung.
+       Gilt nur, solange der Browser-Tab offen ist (sessionStorage). */
+
+    const STORAGE_KEY = "startseite-karte";
+    const isHome = document.querySelector("#home") !== null;
+
+    if (isHome) {
+        document.querySelectorAll('main a[href*=".html"]:not([target])').forEach(link => {
+            link.addEventListener("click", () => {
+                sessionStorage.setItem(STORAGE_KEY, link.closest("[id]").id);
+            });
+        });
+
+        // über die Navigation weg: „Startseite“ führt wieder nach ganz oben
+        navLinks.querySelectorAll("a").forEach(link => {
+            link.addEventListener("click", () => sessionStorage.removeItem(STORAGE_KEY));
+        });
+    } else {
+        const card = sessionStorage.getItem(STORAGE_KEY);
+        const homeLink = document.querySelector('.nav-links > a[href="index.html"]');
+
+        if (card && homeLink) homeLink.href = "index.html#" + card;
     }
 
 });
